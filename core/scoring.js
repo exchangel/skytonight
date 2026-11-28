@@ -17,7 +17,7 @@
  * hafifçe etkiler; hangi cismin görüleceğine visibility.js ayrıca karar verir. Aksi hâlde
  * şehirdeki biri için açık ve aysız bir gece bile hiçbir zaman "iyi" çıkmaz.
  *
- * Eşikler Türkiye'nin iklimine göre ayarlandı: kışın 250 hPa jet akımı çoğu gece
+ * Eşikler orta enlemlerin iklimine göre ayarlandı: kışın 250 hPa jet akımı çoğu gece
  * 120–180 km/s eser, gece nemi %70–85 olağandır. Bunlar gezegen ayrıntısını biraz
  * azaltır ama gözlemi engellemez; skor da onları "ceza" değil "küçük düşüş" olarak görür.
  */

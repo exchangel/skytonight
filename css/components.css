@@ -456,3 +456,4 @@
   .orb-score { font-size: 1.8rem; }
   .status-title { font-size: 1.55rem; }
 }
+.row-actions.start { justify-content: flex-start; margin-top: 4px; }

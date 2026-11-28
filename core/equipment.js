@@ -14,7 +14,7 @@ import { t } from './i18n.js';
 import { formatNumber } from './format.js';
 
 /**
- * Hazır ekipmanlar. `omegon130` kullanıcının kendi teleskobu ve varsayılandır.
+ * Hazır ekipmanlar. `omegon130` varsayılandır (yaygın bir başlangıç teleskobu).
  * `name` bir getter: seçili dile göre okunur ("Çıplak göz" / "Naked eye").
  */
 export const EQUIPMENT_PRESETS = [
