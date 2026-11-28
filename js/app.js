@@ -8,6 +8,8 @@
  * Kullanıcı bir şey değiştirdiğinde (gece, ekipman, filtre...) yalnızca gereken kısım
  * yeniden hesaplanır ve ekran tekrar çizilir. 5 dakikada bir "şimdi" konumları tazelenir,
  * 30 dakikada bir hava tahmini yeniden çekilir.
+ *
+ * Dil: önce kayıtlı tercih, yoksa tarayıcının dili (tr/de/en, diğerleri için İngilizce).
  */
 
 import { loadPrefs, savePrefs, makeId } from './state.js';
@@ -23,6 +25,7 @@ import { renderEvents } from './ui/events-list.js';
 import { openSheet, updateSheet } from './ui/sheet.js';
 import { openLocationSheet } from './ui/location-sheet.js';
 import { openSettingsSheet } from './ui/settings-sheet.js';
+import { setLang, getLang, detectLang, normalizeLang, t } from '../core/i18n.js';
 import { fetchWeather } from '../core/weather.js';
 import { evaluateWeek, evaluateNight } from '../core/night.js';
 import { buildTargets, evaluateTargets } from '../core/objects.js';
@@ -75,6 +78,31 @@ const state = {
 const app = {
   get prefs() { return state.prefs; },
   get location() { return state.location; },
+  get timeZone() { return state.timeZone || undefined; },
+
+  /** Dili değiştirir: veri çevirisini yükler, her şeyi yeniden hesaplar ve çizer. */
+  async setLanguage(lang) {
+    state.prefs.lang = normalizeLang(lang);
+    savePrefs(state.prefs);
+    await applyLanguage();
+  },
+
+  /** Olay için e-posta hatırlatıcısını açar/kapatır. `on` verilmezse tersine çevirir. */
+  toggleReminder(id, on) {
+    const list = state.prefs.reminders;
+    const has = list.some((r) => r.id === id);
+    const want = on ?? !has;
+    if (want && !has) {
+      const e = state.events.find((x) => x.id === id);
+      if (!e) return false;
+      state.prefs.reminders = [...list, { id, time: e.time.toISOString(), title: e.title }];
+    } else if (!want && has) {
+      state.prefs.reminders = list.filter((r) => r.id !== id);
+    }
+    savePrefs(state.prefs);
+    if (state.location && state.week.length) renderEventsSection();
+    return want;
+  },
 
   updatePrefs(patch, { recompute = true } = {}) {
     state.prefs = { ...state.prefs, ...patch };
@@ -94,7 +122,7 @@ const app = {
       state.prefs.locations = [...state.prefs.locations, location];
       state.prefs.activeLocationId = location.id;
       savePrefs(state.prefs);
-      toast(`"${loc.name}" kaydedildi.`);
+      toast(t('app.saved', { name: loc.name }));
     }
     setLocation(location);
   },
@@ -131,7 +159,7 @@ function setLocation(location) {
   refresh();
 }
 
-/** Bildirim bağlantısı gibi URL'lerden gelen konum: ?lat=..&lon=..&name=..&bortle=..&date=.. */
+/** E-postadaki bağlantı gibi URL'lerden gelen konum: ?lat=..&lon=..&name=..&bortle=..&date=.. */
 function locationFromUrl() {
   const q = new URLSearchParams(window.location.search);
   const lat = Number(q.get('lat'));
@@ -224,8 +252,17 @@ function render() {
   renderWeekStrip(els.week, { week: state.week, selectedKey: state.selectedKey, todayKey: state.todayKey });
   renderPicks(els.picks, { results: state.results, tz: state.timeZone, conNames: conNames(), equipmentName: state.equipment.name });
   renderList();
-  renderEvents(els.events, { events: state.events, tz: state.timeZone, todayKey: state.todayKey });
+  renderEventsSection();
   if (state.openObjectId) updateSheet(detailHtml());
+}
+
+function renderEventsSection() {
+  renderEvents(els.events, {
+    events: state.events,
+    tz: state.timeZone,
+    todayKey: state.todayKey,
+    reminders: new Set(state.prefs.reminders.map((r) => r.id)),
+  });
 }
 
 function renderList() {
@@ -243,18 +280,18 @@ function renderLocationLabel() {
   const loc = state.location;
   els.locationLabel.innerHTML = loc
     ? `${ICONS.pin}<span class="loc-name">${esc(loc.name)}</span><span class="loc-bortle">B${loc.bortle}</span>`
-    : `${ICONS.pin}<span class="loc-name">Konum seç</span>`;
+    : `${ICONS.pin}<span class="loc-name">${esc(t('loc.choose'))}</span>`;
 }
 
 function renderBanner() {
   const parts = [];
   if (state.weatherError) {
-    parts.push(`<div class="banner warn">${ICONS.info}<span>Hava tahmini alınamadı (internet bağlantısını kontrol et). Gökyüzü hesapları yine de gösteriliyor.</span>
-      <button class="btn btn-ghost small" data-action="retry">Tekrar dene</button></div>`);
+    parts.push(`<div class="banner warn">${ICONS.info}<span>${esc(t('app.weatherError'))}</span>
+      <button class="btn btn-ghost small" data-action="retry">${esc(t('common.retry'))}</button></div>`);
   }
   if (state.location && !state.location.id) {
-    parts.push(`<div class="banner">${ICONS.pin}<span>"${esc(state.location.name)}" kayıtlı değil.</span>
-      <button class="btn btn-ghost small" data-action="save-temp-location">Kaydet</button></div>`);
+    parts.push(`<div class="banner">${ICONS.pin}<span>${esc(t('app.notSaved', { name: state.location.name }))}</span>
+      <button class="btn btn-ghost small" data-action="save-temp-location">${esc(t('common.save'))}</button></div>`);
   }
   els.banner.innerHTML = parts.join('');
 }
@@ -266,15 +303,12 @@ function renderWelcome() {
   for (const key of ['timeline', 'week', 'picks', 'objects', 'events']) els[key].innerHTML = '';
   els.tonight.innerHTML = `
     <article class="card welcome-card">
-      <div class="welcome-art" aria-hidden="true">${ICONS.telescope}</div>
-      <h1>Bu gece gözlem yapmalı mısın?</h1>
-      <p>Bulut, nem, rüzgar, atmosfer titreşimi, Ay ve ışık kirliliğini senin için hesaplar; tek bakışta
-         <span class="tone-good">yeşil</span>, <span class="tone-ok">sarı</span> ya da <span class="tone-bad">kırmızı</span> der.
-         Sonra ekipmanınla neyi, ne zaman ve hangi yönde göreceğini gösterir.</p>
+      <h1>${esc(t('welcome.title'))}</h1>
+      <p>${t('welcome.text')}</p>
       <div class="row-actions">
-        <button class="btn btn-primary" data-action="open-location">${ICONS.locate}<span>Konum seç</span></button>
+        <button class="btn btn-primary" data-action="open-location">${ICONS.locate}<span>${esc(t('loc.choose'))}</span></button>
       </div>
-      <p class="muted small">Konumun yalnızca hesap için kullanılır ve sadece bu tarayıcıda saklanır.</p>
+      <p class="muted small">${esc(t('welcome.privacy'))}</p>
     </article>`;
 }
 
@@ -284,7 +318,7 @@ function renderWelcome() {
 
 function detailHtml() {
   const r = state.results.find((x) => x.target.id === state.openObjectId);
-  if (!r) return '<p class="empty">Cisim bulunamadı.</p>';
+  if (!r) return `<p class="empty">${esc(t('app.objectNotFound'))}</p>`;
   return renderObjectDetail(r, {
     night: state.night,
     equipment: state.equipment,
@@ -317,6 +351,15 @@ function bindHandlers() {
       render();
     },
     'open-object': (el) => openObject(el.dataset.id),
+    'toggle-reminder': (el) => {
+      const on = app.toggleReminder(el.dataset.id);
+      if (on && !state.prefs.notify.email) {
+        toast(t('app.reminderNeedsEmail'));
+        openSettingsSheet(app, { focus: 'email' });
+      } else {
+        toast(t(on ? 'app.reminderAdded' : 'app.reminderRemoved'));
+      }
+    },
     'detail-tab': (el) => {
       state.detailTab = el.dataset.tab;
       updateSheet(detailHtml());
@@ -378,9 +421,47 @@ function applyTheme() {
   const red = state.prefs.theme === 'red';
   document.documentElement.dataset.theme = red ? 'red' : 'dark';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = red ? '#000000' : '#070a14';
+  if (meta) meta.content = red ? '#000000' : '#15161d';
   const toggle = $('[data-action="toggle-red"]');
   if (toggle) toggle.setAttribute('aria-pressed', String(red));
+}
+
+/** index.html'deki sabit metinleri (data-i18n) seçili dile çevirir. */
+function applyStaticTexts() {
+  document.documentElement.lang = getLang();
+  document.title = t('meta.title');
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.content = t('meta.description');
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n-label]')) {
+    const text = t(el.dataset.i18nLabel);
+    el.setAttribute('aria-label', text);
+    if (el.hasAttribute('title')) el.title = text;
+  }
+}
+
+/** Dil değişince: veri çevirisi yüklenir, hedefler ve olaylar yeniden üretilir. */
+async function applyLanguage() {
+  setLang(state.prefs.lang);
+  applyStaticTexts();
+  try {
+    state.data = await loadData(getLang());
+  } catch (err) {
+    toast(err.message);
+    return;
+  }
+  state.targets = buildTargets(state.data);
+  state.eventsKey = null;
+  // Hatırlatıcı başlıkları da yeni dilde görünsün.
+  if (state.location) {
+    computeAll();
+    const titles = new Map(state.events.map((e) => [e.id, e.title]));
+    state.prefs.reminders = state.prefs.reminders.map((r) => ({ ...r, title: titles.get(r.id) || r.title }));
+    savePrefs(state.prefs);
+    render();
+  } else {
+    renderWelcome();
+  }
 }
 
 function registerServiceWorker() {
@@ -394,15 +475,22 @@ function registerServiceWorker() {
 // ---------------------------------------------------------------------------
 
 async function init() {
+  // Tarihi geçmiş hatırlatıcılar listeyi doldurmasın.
+  const cutoff = Date.now() - 2 * 86400e3;
+  state.prefs.reminders = state.prefs.reminders.filter((r) => new Date(r.time).getTime() > cutoff);
   applyTheme();
   bindHandlers();
   registerServiceWorker();
   renderLocationLabel();
 
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  setLang(state.prefs.lang || (urlLang && normalizeLang(urlLang, null)) || detectLang(navigator.languages || [navigator.language]));
+  applyStaticTexts();
+
   try {
-    state.data = await loadData();
+    state.data = await loadData(getLang());
   } catch (err) {
-    els.tonight.innerHTML = `<article class="card"><h1>Veriler yüklenemedi</h1><p>${esc(err.message)}</p></article>`;
+    els.tonight.innerHTML = `<article class="card"><h1>${esc(t('app.dataError'))}</h1><p>${esc(err.message)}</p></article>`;
     return;
   }
   state.targets = buildTargets(state.data);

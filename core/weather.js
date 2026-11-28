@@ -135,13 +135,17 @@ export function normalizeWeather(forecast, air) {
 /**
  * Verilen ana en yakın saatlik kaydı döndürür (en fazla 90 dk uzaklıkta).
  * Tahmin aralığının dışındaysa null — o saat için "veri yok" demektir.
+ *
+ * Kayıtlar saat başına göre bir Map'te tutulur: eksik (null) saatler listeden atıldığı
+ * için "ilk kayıttan bu yana kaç saat geçti" diye dizinle bulmak kaymalara yol açar.
  */
 export function weatherAt(weather, date) {
   if (!weather || !weather.hours.length) return null;
-  const t = date.getTime();
-  const first = weather.hours[0].time.getTime();
-  const index = Math.round((t - first) / 3600e3);
-  const rec = weather.hours[index];
-  if (!rec || Math.abs(rec.time.getTime() - t) > 90 * 60000) return null;
+  if (!weather._byHour) {
+    Object.defineProperty(weather, '_byHour', { value: new Map(weather.hours.map((r) => [Math.round(r.time.getTime() / 3600e3), r])) });
+  }
+  const hour = date.getTime() / 3600e3;
+  const rec = weather._byHour.get(Math.round(hour));
+  if (!rec || Math.abs(rec.time.getTime() - date.getTime()) > 90 * 60000) return null;
   return rec;
 }

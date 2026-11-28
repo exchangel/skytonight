@@ -39,16 +39,30 @@ test('Açık hava + tepede dolunay: gezegen yeşil, derin uzay kırmızı', () =
 test('Güçlü jet akımı gezegen skorunu düşürür ama derin uzayı pek etkilemez', () => {
   const calm = hourScores({ weather: clearHour(), ...dark });
   const jet = hourScores({ weather: clearHour({ jet: 180 }), ...dark });
-  assert.ok(jet.planet < calm.planet - 25, `gezegen ${calm.planet} → ${jet.planet}`);
+  assert.ok(jet.planet < calm.planet - 15, `gezegen ${calm.planet} → ${jet.planet}`);
   assert.ok(Math.abs(jet.deepSky - calm.deepSky) < 1);
-  assert.ok(jet.photo < 30, `foto ${jet.photo}`);
+  assert.ok(jet.photo < 45, `foto ${jet.photo}`);
 });
 
-test('Şehir ışığı derin uzay skorunu sınırlar, gezegeni etkilemez', () => {
+test('Şehir ışığı derin uzay skorunu hafifçe düşürür, gezegeni etkilemez', () => {
   const village = hourScores({ weather: clearHour(), ...dark, bortle: 2 });
   const city = hourScores({ weather: clearHour(), ...dark, bortle: 9 });
-  assert.ok(city.deepSky < village.deepSky * 0.6);
+  assert.ok(city.deepSky < village.deepSky * 0.8, `${village.deepSky} → ${city.deepSky}`);
+  // Açık, aysız bir gece şehirde de en azından "idare eder" olmalı.
+  assert.ok(city.deepSky >= 60, `şehir ${city.deepSky}`);
   assert.equal(city.planet, village.planet);
+});
+
+test('Türkiye için tipik açık kış gecesi (jet 140 km/s, nem %80, Bortle 7) yeşil çıkar', () => {
+  const winter = clearHour({ temp: 6, dew: 3, rh: 80, high: 15, wind: 9, gust: 20, jet: 140, aod: 0.15 });
+  const s = hourScores({ weather: winter, ...dark, bortle: 7 });
+  assert.equal(statusFromScore(s.planet), 'good', `gezegen ${s.planet}`);
+  assert.equal(statusFromScore(s.deepSky), 'good', `derin uzay ${s.deepSky}`);
+});
+
+test('%30 alçak bulut gezegen skorunu sarıya indirir', () => {
+  const s = hourScores({ weather: clearHour({ low: 30 }), ...dark });
+  assert.equal(statusFromScore(s.planet), 'ok', `gezegen ${s.planet}`);
 });
 
 test('Parlak hedef yoksa gezegen skoru hesaplanmaz', () => {

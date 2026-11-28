@@ -1,11 +1,11 @@
-# Her gün öğleden sonra bu gecenin koşullarını hesaplar; eşiği aşan abonelere
-# ntfy (telefon) ve/veya e-posta bildirimi gönderir. Ayrıntılar: notifier/run.mjs
+# Her gün öğleden sonra bu gecenin koşullarını hesaplar; eşiği aşan, önemli bir olayı olan
+# ya da o gün için hatırlatıcı kurmuş abonelere e-posta gönderir. Ayrıntılar: notifier/run.mjs
 #
-# Elle test: Actions sekmesi → "Gece bildirimi" → Run workflow
-#   dry_run = true  → hiçbir şey göndermez, mesajları logda gösterir
+# Elle test: Actions sekmesi → "Gece e-postası" → Run workflow
+#   dry_run = true  → hiçbir şey göndermez, e-postaları logda gösterir
 #   force   = true  → eşiği yok sayar (kurulumun çalıştığını görmek için)
 
-name: Gece bildirimi
+name: Gece e-postası
 
 on:
   schedule:
@@ -38,7 +38,7 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Koşulları hesapla ve bildirim gönder
+      - name: Koşulları hesapla ve e-posta gönder
         env:
           NOTIFY_SUBSCRIBERS: ${{ secrets.NOTIFY_SUBSCRIBERS }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
