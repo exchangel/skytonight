@@ -10,13 +10,11 @@
  *      (bu durumda hava kötü olsa bile gönderilir; e-postada o gecenin skoru da yazar).
  *
  * Ortam değişkenleri (GitHub → Settings → Secrets and variables → Actions):
- *   NOTIFY_SUBSCRIBERS  Abone listesi (JSON dizi, zorunlu). Sitedeki Ayarlar → E-posta
- *                       bölümü satırı hazırlar. Örnek:
- *     [{"name":"Levent","place":"Ev","lat":41.01,"lon":28.97,"bortle":7,
- *       "equipment":"omegon130","threshold":75,"until":2,"lang":"tr",
- *       "email":"ornek@gmail.com","remind":["meteor-geminids-2026"]}]
- *   SMTP_USER, SMTP_PASS  Gmail adresi ve uygulama şifresi
- *   SITE_URL            E-postadaki bağlantı (yoksa GitHub Pages adresi tahmin edilir)
+ *   SUBSCRIBE_API_URL   abonelik sunucusunun adresi (server/Code.gs web app URL'si; variable)
+ *   SUBSCRIBE_API_KEY   sunucudaki ADMIN_KEY ile aynı değer (secret)
+ *   SMTP_USER, SMTP_PASS  gönderen Gmail adresi ve uygulama şifresi (secret)
+ *   SITE_URL            e-postadaki bağlantılar (yoksa GitHub Pages adresi tahmin edilir)
+ *   SUBSCRIBERS_JSON    (isteğe bağlı) sunucu yerine elle verilen abone listesi; yerel deneme için
  *
  * Bayraklar:
  *   --dry-run (ya da DRY_RUN=true)  hiçbir şey göndermez, e-postaları ekrana yazar
@@ -32,7 +30,7 @@ import { upcomingEvents } from '../core/events.js';
 import { resolveEquipment } from '../core/equipment.js';
 import { currentNightKey, dateKey } from '../core/format.js';
 import { setLang, normalizeLang, localizeData } from '../core/i18n.js';
-import { buildMessage, siteLink } from './template.js';
+import { buildMessage, siteLink, unsubscribeLink } from './template.js';
 import { createMailer } from './senders.js';
 
 const args = new Set(process.argv.slice(2));
@@ -57,12 +55,12 @@ const maskEmail = (email) => String(email).replace(/^(.{0,2})[^@]*/, '$1***');
 
 /** Abone listesini okur ve doğrular; hatalı kayıtlar atlanır ama loglanır. */
 export function parseSubscribers(raw) {
-  if (!raw || !raw.trim()) throw new Error('NOTIFY_SUBSCRIBERS boş. README\'deki "E-posta kurulumu" bölümüne bak.');
+  if (!raw || !raw.trim()) throw new Error('Abone listesi boş.');
   let list;
   try {
     list = JSON.parse(raw);
   } catch (err) {
-    throw new Error(`NOTIFY_SUBSCRIBERS geçerli JSON değil: ${err.message}`);
+    throw new Error(`Abone listesi geçerli JSON değil: ${err.message}`);
   }
   if (!Array.isArray(list)) list = [list];
   return list.filter((s, i) => {
@@ -107,18 +105,41 @@ async function evaluateSubscriber(sub, { targets, meteorShowers }) {
   return { night, picks: topPicks(results, 5), events, reminders, key };
 }
 
+/** Onaylı aboneleri abonelik sunucusundan çeker (Apps Script POST'a 302 ile cevap verir; fetch izler). */
+async function fetchSubscribers() {
+  if (process.env.SUBSCRIBERS_JSON) return process.env.SUBSCRIBERS_JSON;
+  const url = process.env.SUBSCRIBE_API_URL;
+  const key = process.env.SUBSCRIBE_API_KEY;
+  if (!url || !key) throw new Error('SUBSCRIBE_API_URL / SUBSCRIBE_API_KEY tanımlı değil. README\'deki kuruluma bak.');
+  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'list', key }) });
+  const body = await res.text();
+  let data;
+  try {
+    data = JSON.parse(body);
+  } catch {
+    throw new Error(`Abonelik sunucusu beklenmeyen bir yanıt verdi (HTTP ${res.status}).`);
+  }
+  if (!data.ok) throw new Error(`Abonelik sunucusu: ${data.error}`);
+  return JSON.stringify(data.subscribers);
+}
+
 async function main() {
-  const subscribers = parseSubscribers(process.env.NOTIFY_SUBSCRIBERS);
+  const raw = await fetchSubscribers();
+  const subscribers = raw.trim() === '[]' ? [] : parseSubscribers(raw);
+  if (!subscribers.length) {
+    console.log('Abone yok.');
+    return;
+  }
   const [catalog, planets, constellations, meteorShowers] = await Promise.all([
     readJson('data/catalog.json'), readJson('data/planets.json'), readJson('data/constellations.json'), readJson('data/meteor-showers.json'),
   ]);
-  const raw = { catalog, planets, constellations, meteorShowers };
+  const base = { catalog, planets, constellations, meteorShowers };
 
   // Her dil için hedef listesi bir kez kurulur.
   const byLang = new Map();
   const dataFor = async (lang) => {
     if (!byLang.has(lang)) {
-      const data = lang === 'tr' ? raw : localizeData(raw, await readJson(`data/i18n/${lang}.json`));
+      const data = lang === 'tr' ? base : localizeData(base, await readJson(`data/i18n/${lang}.json`));
       byLang.set(lang, { targets: buildTargets(data), meteorShowers: data.meteorShowers });
     }
     return byLang.get(lang);
@@ -155,7 +176,7 @@ async function main() {
       }
 
       const link = siteLink(siteUrl, sub, key);
-      const msg = buildMessage({ sub, night, picks, events, reminders, great, link });
+      const msg = buildMessage({ sub, night, picks, events, reminders, great, link, unsubscribe: unsubscribeLink(siteUrl, sub) });
       if (DRY_RUN) {
         console.log(`  [alıcı: ${maskEmail(sub.email)}] ${msg.subject}\n  ${msg.text.split('\n').join('\n  ')}`);
         continue;

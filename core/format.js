@@ -49,7 +49,7 @@ export function localParts(date, timeZone) {
 }
 
 /**
- * Saat diliminin o andaki UTC farkı (dakika). İstanbul için +180.
+ * Saat diliminin o andaki UTC farkı (dakika). Berlin için kışın +60, yazın +120.
  * Yaz/kış saati geçişlerini de doğru verir, çünkü tarihe göre hesaplanır.
  */
 export function tzOffsetMinutes(timeZone, date) {
