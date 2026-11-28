@@ -44,13 +44,12 @@ runs the tests and publishes the site.
 2. Project Settings → Script properties: add `SITE_URL` (your site's URL) and `ADMIN_KEY`
    (a long random string).
 3. Deploy → New deployment → Web app. Execute as *Me*, access *Anyone*. Copy the URL.
-4. Put that URL in [`config.json`](config.json) as `subscribeApi` and push.
 
 **3. Daily emails.** Repository → Settings → Secrets and variables → Actions:
 
 | Name | Type | Value |
 |---|---|---|
-| `SUBSCRIBE_API_URL` | variable | the web app URL |
+| `SUBSCRIBE_API_URL` | variable or secret | the web app URL (the site gets it at deploy time) |
 | `SUBSCRIBE_API_KEY` | secret | the same `ADMIN_KEY` |
 | `SMTP_USER` | secret | the sending Gmail address |
 | `SMTP_PASS` | secret | a Gmail [app password](https://myaccount.google.com/apppasswords) |

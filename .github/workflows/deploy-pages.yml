@@ -44,6 +44,17 @@ jobs:
           mkdir _site
           cp -r index.html manifest.webmanifest sw.js config.json css js core data _site/
           rm -rf _site/data/src
+      # Abonelik sunucusunun adresi config.json'a GitHub ayarlarından yazılır (variable ya da secret);
+      # böylece adres yalnızca bir kez, GitHub'da girilir. Adres zaten herkese açık bir uç noktadır.
+      - name: config.json'u yaz
+        env:
+          SUBSCRIBE_API_URL: ${{ vars.SUBSCRIBE_API_URL || secrets.SUBSCRIBE_API_URL }}
+        run: |
+          if [ -n "$SUBSCRIBE_API_URL" ]; then
+            node -e 'require("fs").writeFileSync("_site/config.json", JSON.stringify({ subscribeApi: process.env.SUBSCRIBE_API_URL }))'
+          else
+            echo "::warning::SUBSCRIBE_API_URL tanımlı değil; sitede e-posta kapalı kalacak."
+          fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
