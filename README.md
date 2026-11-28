@@ -1,5 +1,6 @@
 # SkyTonight
 
+//toto: Kp data from NOAA
 Should you take the telescope out tonight? SkyTonight checks cloud, humidity, wind, seeing,
 moonlight and light pollution for your location and gives the night a score from 0 to 100.
 It then lists what you can see with your equipment, when, and in which direction.
