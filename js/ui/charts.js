@@ -10,6 +10,7 @@
 import { esc } from './dom.js';
 import { formatTime } from '../../core/format.js';
 import { compassPoint } from '../../core/directions.js';
+import { t } from '../../core/i18n.js';
 
 const D2R = Math.PI / 180;
 
@@ -33,9 +34,9 @@ export function skyDome(position, { moon = null, label = '' } = {}) {
     const [x, y] = domePoint(c, c, R, az, 0);
     return `<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" class="dome-spoke"/>`;
   }).join('');
-  const labels = [['K', 0], ['D', 90], ['G', 180], ['B', 270]].map(([t, az]) => {
+  const labels = [0, 90, 180, 270].map((az) => {
     const [x, y] = domePoint(c, c, R + 13, az, 0);
-    return `<text x="${x}" y="${y}" class="dome-label${t === 'K' ? ' north' : ''}" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+    return `<text x="${x}" y="${y}" class="dome-label${az === 0 ? ' north' : ''}" text-anchor="middle" dominant-baseline="central">${esc(compassPoint(az).short)}</text>`;
   }).join('');
 
   let target = '';
@@ -50,7 +51,7 @@ export function skyDome(position, { moon = null, label = '' } = {}) {
   let moonMark = '';
   if (moon && moon.alt > 0) {
     const [x, y] = domePoint(c, c, R, moon.az, moon.alt);
-    moonMark = `<circle cx="${x}" cy="${y}" r="5" class="dome-moon"/><text x="${x + 9}" y="${y + 4}" class="dome-moon-label">Ay</text>`;
+    moonMark = `<circle cx="${x}" cy="${y}" r="5" class="dome-moon"/><text x="${x + 9}" y="${y + 4}" class="dome-moon-label">${esc(t('body.Moon'))}</text>`;
   }
 
   return `<svg class="dome" viewBox="-12 -12 ${size + 24} ${size + 24}" role="img" aria-label="${esc(label)}">
@@ -141,10 +142,10 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
   let nowLine = '';
   if (now.getTime() > t0 && now.getTime() < t1) {
     nowLine = `<line x1="${x(now.getTime())}" x2="${x(now.getTime())}" y1="${pad.t}" y2="${y(0)}" class="chart-now"/>
-      <text x="${x(now.getTime()) + 4}" y="${pad.t + 10}" class="chart-now-label">şimdi</text>`;
+      <text x="${x(now.getTime()) + 4}" y="${pad.t + 10}" class="chart-now-label">${esc(t('chart.now'))}</text>`;
   }
 
-  return `<svg class="alt-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gece boyunca ufuktan yükseklik grafiği">
+  return `<svg class="alt-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t('chart.aria'))}">
     ${darkBand}${late}${grid}${ticks.join('')}
     ${moonCurve ? path(moonCurve, 'chart-moon') : ''}
     ${area}${path(curve, 'chart-line')}

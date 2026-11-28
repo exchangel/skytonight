@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SkyTonight — Bu gece gözlem yapmalı mıyım?</title>
+  <title>SkyTonight</title>
   <meta name="description" content="Konumuna göre bu gecenin gözlem koşulları (bulut, Ay, atmosfer, ışık kirliliği) ve teleskobunla görebileceğin gök cisimleri.">
-  <meta name="theme-color" content="#070a14">
+  <meta name="theme-color" content="#15161d">
 
   <!-- iPhone'da "Ana Ekrana Ekle" ile uygulama gibi açılması için -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SkyTonight">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <!-- Logo yok: tarayıcı varsayılan simgeyi göstermesin diye boş bir favicon. -->
+  <link rel="icon" href="data:,">
   <link rel="manifest" href="manifest.webmanifest">
 
   <link rel="stylesheet" href="css/tokens.css">
@@ -22,7 +22,7 @@
 
   <!--
     Import map: core/ modülleri 'astronomy-engine' adıyla içe aktarır.
-    Tarayıcıda bu ad jsDelivr'daki sabit sürüme, Node'da (bildirim betiği) npm paketine çözülür.
+    Tarayıcıda bu ad jsDelivr'daki sabit sürüme, Node'da (e-posta betiği) npm paketine çözülür.
     Böylece aynı kod iki ortamda da değişmeden çalışır.
   -->
   <script type="importmap">
@@ -35,20 +35,16 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"></div>
   <div class="progress" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a class="brand" href="./" aria-label="SkyTonight ana sayfa">
-      <img src="icons/favicon.svg" alt="" width="28" height="28">
-      <span>Sky<strong>Tonight</strong></span>
-    </a>
-    <button class="location-btn" id="location-label" data-action="open-location" aria-label="Konum seç"></button>
+    <a class="brand" href="./">SkyTonight</a>
+    <button class="location-btn" id="location-label" data-action="open-location" data-i18n-label="loc.choose" aria-label="Konum seç"></button>
     <div class="topbar-actions">
-      <button class="icon-btn" data-action="toggle-red" aria-pressed="false" title="Kırmızı gece modu (gözün karanlığa alışmasını bozmaz)" aria-label="Kırmızı gece modu">
+      <button class="icon-btn" data-action="toggle-red" aria-pressed="false" data-i18n-label="app.redMode" title="Kırmızı gece modu" aria-label="Kırmızı gece modu">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
       </button>
-      <button class="icon-btn" data-action="open-settings" title="Ayarlar" aria-label="Ayarlar">
+      <button class="icon-btn" data-action="open-settings" data-i18n-label="settings.title" title="Ayarlar" aria-label="Ayarlar">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
       </button>
     </div>
@@ -57,7 +53,7 @@
   <main class="page">
     <div id="banner"></div>
     <section id="tonight" aria-live="polite">
-      <article class="card skeleton" aria-label="Yükleniyor"><div class="sk-line w40"></div><div class="sk-line w70"></div><div class="sk-line w55"></div></article>
+      <article class="card skeleton" data-i18n-label="app.loading" aria-label="Yükleniyor"><div class="sk-line w40"></div><div class="sk-line w70"></div><div class="sk-line w55"></div></article>
     </section>
     <section id="timeline" class="section"></section>
     <section id="week" class="section"></section>
@@ -67,11 +63,11 @@
   </main>
 
   <footer class="footer">
-    <p>Hava: Open-Meteo · Gökyüzü: Astronomy Engine · Katalog: OpenNGC (CC-BY-SA 4.0)</p>
-    <p>Tahminler kesin değildir; gökyüzüne bir de kendin bak. ✨</p>
+    <p data-i18n="footer.sources">Hava: Open-Meteo · Gökyüzü: Astronomy Engine · Katalog: OpenNGC (CC-BY-SA 4.0)</p>
+    <p data-i18n="footer.disclaimer">Tahminler kesin değildir; gökyüzüne bir de kendin bak.</p>
   </footer>
 
   <div id="sheet-root" class="sheet-root"></div>
-  <noscript><p class="noscript">SkyTonight çalışmak için JavaScript'e ihtiyaç duyar.</p></noscript>
+  <noscript><p class="noscript">SkyTonight needs JavaScript. · SkyTonight çalışmak için JavaScript'e ihtiyaç duyar.</p></noscript>
 </body>
 </html>

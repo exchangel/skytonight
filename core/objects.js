@@ -6,37 +6,22 @@
  *   - en iyi gözlem anı (görünürlük payı en yüksek, bulutsuz ve yüksekte olduğu an)
  *   - o andaki yön/irtifa ve zorluk derecesi (visibility.js)
  *   - doğuş/batış, en yüksek nokta, irtifa eğrisi (detay panelindeki grafik için)
- *   - göz merceği önerisi ve "📷 telefonla çekilebilir" etiketi
+ *   - göz merceği önerisi ve "telefonla çekilebilir" etiketi
  */
 
 import { PLANET_BODIES, bodyPosition, bodyDetails, skyFrame, fixedPosition, sunAltitude, timeSteps, findCrossings, separationAltAz, bodyJ2000, constellationAt } from './astro.js';
-import { rateTarget, LEVELS } from './visibility.js';
+import { rateTarget, LEVEL_RANK, levelLabel } from './visibility.js';
+import { t } from './i18n.js';
 import { suggestEyepiece } from './equipment.js';
 import { averageSeeing } from './night.js';
 
-export const KIND_LABELS = {
-  moon: 'Uydu',
-  planet: 'Gezegen',
-  galaxy: 'Galaksi',
-  globular: 'Küresel küme',
-  open: 'Açık küme',
-  planetary: 'Gezegenimsi bulutsu',
-  nebula: 'Bulutsu',
-  snr: 'Süpernova kalıntısı',
-  asterism: 'Yıldız grubu',
-  double: 'Çift yıldız',
-  star: 'Yıldız',
-  constellation: 'Takımyıldız',
-};
+/** Cisim türünün seçili dildeki adı: 'galaxy' → "Galaksi". */
+export function kindLabel(kind) {
+  return t(`kind.${kind}`);
+}
 
-export const CATEGORIES = [
-  { id: 'all', label: 'Tümü' },
-  { id: 'solar', label: 'Ay & Gezegenler' },
-  { id: 'deepsky', label: 'Derin uzay' },
-  { id: 'double', label: 'Çift yıldız' },
-  { id: 'star', label: 'Parlak yıldız' },
-  { id: 'constellation', label: 'Takımyıldız' },
-];
+/** Liste filtreleri; etiketler kindLabel gibi çeviriden gelir (t(`cat.${id}`)). */
+export const CATEGORY_IDS = ['all', 'solar', 'deepsky', 'double', 'star', 'constellation'];
 
 const DEEP_SKY_KINDS = new Set(['galaxy', 'globular', 'open', 'planetary', 'nebula', 'snr', 'asterism']);
 
@@ -141,12 +126,12 @@ export function evaluateTargets({ night, targets, equipment, now = new Date(), s
     let rating;
     let best = null;
     if (bestIndex < 0) {
-      rating = { level: 'invisible', label: LEVELS.invisible.label, margin: -99, reasons: ['Bu gece (gözlem saatlerinde) ufkun üstüne çıkmıyor.'] };
+      rating = { level: 'invisible', label: levelLabel('invisible'), margin: -99, reasons: [t('vis.notRising')] };
     } else {
       rating = rateAt(bestIndex);
       best = { time: samples[bestIndex].t, alt: track[bestIndex].alt, az: track[bestIndex].az };
       if (best.alt < 3) {
-        rating = { ...rating, level: 'invisible', label: LEVELS.invisible.label, reasons: ['Ufkun hemen üstünde kalıyor; pratikte görülemez.'] };
+        rating = { ...rating, level: 'invisible', label: levelLabel('invisible'), reasons: [t('vis.grazing')] };
       }
     }
 
@@ -185,7 +170,7 @@ export function evaluateTargets({ night, targets, equipment, now = new Date(), s
       constellation: target.con || (target.body ? constellationOfBody(target.body, best ? best.time : times[0], observer) : null),
       level: rating.level,
       levelLabel: rating.label,
-      rank: LEVELS[rating.level].rank,
+      rank: LEVEL_RANK[rating.level],
       margin: rating.margin,
       reasons: rating.reasons,
       best,
@@ -225,7 +210,10 @@ function constellationOfBody(body, date, observer) {
 export function sortResults(results, mode = 'best') {
   const copy = [...results];
   if (mode === 'time') {
-    return copy.sort((a, b) => (a.best ? a.best.time : Infinity) - (b.best ? b.best.time : Infinity));
+    // Görülemeyenlerin "en iyi anı" yok; listenin sonuna gider. (Infinity − Infinity = NaN
+    // olacağı için doğrudan çıkarma yapılmaz.)
+    const key = (r) => (r.best ? r.best.time.getTime() : Number.MAX_SAFE_INTEGER);
+    return copy.sort((a, b) => key(a) - key(b));
   }
   if (mode === 'mag') {
     return copy.sort((a, b) => (a.target.mag ?? 99) - (b.target.mag ?? 99));
@@ -241,7 +229,7 @@ function pickScore(r) {
 }
 
 /**
- * Bu gecenin en iyi hedefleri (ana sayfadaki "Bu gece bak" ve bildirimler için).
+ * Bu gecenin en iyi hedefleri (ana sayfadaki "Bu gece bak" ve e-postalar için).
  * Takımyıldızlar hariç; en az "Orta" zorlukta olanlar.
  */
 export function topPicks(results, count = 5) {

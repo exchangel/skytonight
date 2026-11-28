@@ -19,36 +19,40 @@
  */
 
 import { limitingMagnitudeGain, resolutionLimitArcsec } from './equipment.js';
+import { t } from './i18n.js';
 
 const D2R = Math.PI / 180;
 
 /**
  * Bortle ölçeği: nelm = çıplak göz limit kadiri, sqm = tepe noktasında gökyüzü
- * parlaklığı (mag/arcsec², büyük sayı = karanlık).
+ * parlaklığı (mag/arcsec², büyük sayı = karanlık). Ad ve açıklama seçili dilde.
  */
-export const BORTLE_SCALE = [
-  { level: 1, nelm: 7.8, sqm: 21.95, name: 'Mükemmel karanlık', hint: 'Samanyolu gölge düşürecek kadar parlak. Türkiye\'de çok nadir.' },
-  { level: 2, nelm: 7.3, sqm: 21.7, name: 'Çok karanlık', hint: 'Samanyolu çok ayrıntılı; ufukta hiç şehir ışığı yok.' },
-  { level: 3, nelm: 6.8, sqm: 21.4, name: 'Kırsal gökyüzü', hint: 'Samanyolu belirgin; ufukta hafif şehir parıltısı.' },
-  { level: 4, nelm: 6.3, sqm: 20.9, name: 'Kırsal / banliyö geçişi', hint: 'Samanyolu görünür ama ayrıntısız; ufukta ışık kubbeleri.' },
-  { level: 5, nelm: 5.8, sqm: 20.1, name: 'Banliyö', hint: 'Samanyolu ancak tepede, çok sönük seçilir.' },
-  { level: 6, nelm: 5.3, sqm: 19.3, name: 'Parlak banliyö', hint: 'Samanyolu görünmez; gökyüzü grimsi.' },
-  { level: 7, nelm: 4.8, sqm: 18.7, name: 'Banliyö / şehir geçişi', hint: 'Gökyüzü gri-turuncu; sadece belirgin takımyıldızlar seçilir.' },
-  { level: 8, nelm: 4.3, sqm: 18.2, name: 'Şehir', hint: 'Sadece en parlak yıldızlar ve gezegenler.' },
-  { level: 9, nelm: 3.8, sqm: 17.8, name: 'Şehir merkezi', hint: 'Bir avuç yıldız. Ay ve gezegenler yine de harika görünür.' },
+const BORTLE_VALUES = [
+  { nelm: 7.8, sqm: 21.95 },
+  { nelm: 7.3, sqm: 21.7 },
+  { nelm: 6.8, sqm: 21.4 },
+  { nelm: 6.3, sqm: 20.9 },
+  { nelm: 5.8, sqm: 20.1 },
+  { nelm: 5.3, sqm: 19.3 },
+  { nelm: 4.8, sqm: 18.7 },
+  { nelm: 4.3, sqm: 18.2 },
+  { nelm: 3.8, sqm: 17.8 },
 ];
 
+/** @returns {{level:number, nelm:number, sqm:number, name:string, hint:string}} */
 export function bortleInfo(bortle) {
   const b = Math.min(9, Math.max(1, Math.round(bortle || 5)));
-  return BORTLE_SCALE[b - 1];
+  return { level: b, ...BORTLE_VALUES[b - 1], name: t(`bortle.${b}.name`), hint: t(`bortle.${b}.hint`) };
 }
 
-export const LEVELS = {
-  easy: { label: 'Kolay', rank: 3 },
-  moderate: { label: 'Orta', rank: 2 },
-  hard: { label: 'Zor', rank: 1 },
-  invisible: { label: 'Görünmez', rank: 0 },
-};
+export const BORTLE_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+/** Zorluk dereceleri: rank büyüdükçe kolay. */
+export const LEVEL_RANK = { easy: 3, moderate: 2, hard: 1, invisible: 0 };
+
+export function levelLabel(level) {
+  return t(`level.${level}`);
+}
 
 const flux = (mag) => Math.pow(10, -0.4 * mag);
 
@@ -141,10 +145,10 @@ const CLUSTER_KINDS = new Set(['open', 'asterism']);
  */
 export function rateTarget(target, ctx) {
   const reasons = [];
-  const result = (level, margin) => ({ level, label: LEVELS[level].label, margin, reasons });
+  const result = (level, margin) => ({ level, label: levelLabel(level), margin, reasons });
 
   if (ctx.alt <= 0) {
-    reasons.push('Bu saatte ufkun altında.');
+    reasons.push(t('vis.belowHorizon'));
     return result('invisible', -99);
   }
 
@@ -157,14 +161,14 @@ export function rateTarget(target, ctx) {
 
   // --- Ay: her koşulda kolay -------------------------------------------------
   if (target.kind === 'moon') {
-    reasons.push('Gökyüzünün en kolay hedefi; ayrıntılar için en iyi bölge gölge sınırı (terminatör).');
+    reasons.push(t('vis.moon'));
     return result('easy', 10);
   }
 
   // --- Takımyıldız: çıplak gözle desenini seçebilir misin? ---------------------
   if (target.kind === 'constellation') {
     const margin = nelm - ext - (target.patternMag ?? 4);
-    if (margin < 0.5) reasons.push('Desenin sönük yıldızları bu gökyüzünde kayboluyor.');
+    if (margin < 0.5) reasons.push(t('vis.patternFaint'));
     return result(levelFromMargin(margin, [1.5, 0.5, 0]), margin);
   }
 
@@ -174,19 +178,17 @@ export function rateTarget(target, ctx) {
     const resLimit = Math.max(resolutionLimitArcsec(eq), seeingLimit);
     const companion = (target.magB ?? target.mag) + ext;
     if (companion > limit) {
-      reasons.push('Eş yıldız bu koşullarda fazla sönük.');
+      reasons.push(t('vis.companionFaint'));
       return result('invisible', limit - companion);
     }
     const dm = Math.max(0, (target.magB ?? target.mag) - target.mag);
     const glare = dm > 2 && target.sep < 10 ? 1 + (dm - 2) * 0.4 : 1; // parlak yıldızın parıltısı
     const ratio = target.sep / resLimit / glare;
     if (ratio < 1) {
-      reasons.push(eq.kind === 'eye'
-        ? 'Çıplak gözle ayrılamayacak kadar yakın; teleskop gerekli.'
-        : `Yıldızlar çok yakın (${target.sep}"): bu ekipman/atmosferle ayrılamaz.`);
+      reasons.push(eq.kind === 'eye' ? t('vis.doubleEye') : t('vis.doubleTight', { sep: target.sep }));
       return result('invisible', ratio - 1);
     }
-    if (ratio < 1.8) reasons.push('Sakin bir anı bekle ve en yüksek büyütmeyi kullan.');
+    if (ratio < 1.8) reasons.push(t('vis.doubleHard'));
     return result(levelFromMargin(ratio, [3, 1.8, 1]), ratio);
   }
 
@@ -196,12 +198,12 @@ export function rateTarget(target, ctx) {
     margin = limit - magEff;
     if (ctx.sunAlt > -4 && (target.mag ?? 0) > -2) {
       margin = Math.min(margin, 0.5);
-      reasons.push('Gökyüzü hâlâ aydınlık; biraz daha kararmasını bekle.');
+      reasons.push(t('vis.twilight'));
     }
     if (target.kind === 'planet' && target.mag > 5) {
       // Uranüs/Neptün: görmek kolay, ama yıldızlardan ayırt edip BULMAK zor.
       margin = Math.min(margin, 1.9);
-      reasons.push('Yıldız gibi küçük görünür; yerini bulmak için yıldız haritası gerekir.');
+      reasons.push(t('vis.iceGiant'));
     }
   } else if (CLUSTER_KINDS.has(target.kind)) {
     // Açık küme: ayrı ayrı yıldızlar; toplam parlaklık ve en parlak üyeler belirleyici.
@@ -214,11 +216,9 @@ export function rateTarget(target, ctx) {
     const sbMargin = sky + 1.0 + apertureBonus - sbEff;
     margin = Math.min(magMargin, sbMargin);
     if (sbMargin < magMargin && sbMargin < 1) {
-      reasons.push(ctx.moonAlt > 0 && ctx.moonIllum > 0.3
-        ? 'Işığı geniş alana yayılmış; Ay ışığı kontrastı düşürüyor.'
-        : 'Işığı geniş alana yayılmış; ışık kirliliği kontrastı düşürüyor.');
+      reasons.push(ctx.moonAlt > 0 && ctx.moonIllum > 0.3 ? t('vis.lowSbMoon') : t('vis.lowSbCity'));
     } else if (magMargin < 1) {
-      reasons.push('Bu ekipman için sönük.');
+      reasons.push(t('vis.faintForEq'));
     }
   } else {
     margin = limit - magEff;
@@ -227,15 +227,15 @@ export function rateTarget(target, ctx) {
   // Ay'a çok yakın sönük cisimler parıltıda kaybolur.
   if (ctx.moonSep != null && ctx.moonAlt > 0 && ctx.moonIllum > 0.3 && ctx.moonSep < 20 && target.kind !== 'planet') {
     margin -= ((20 - ctx.moonSep) / 10) * ctx.moonIllum;
-    reasons.push(`Ay'a çok yakın (${Math.round(ctx.moonSep)}°).`);
+    reasons.push(t('vis.nearMoon', { sep: Math.round(ctx.moonSep) }));
   }
 
   // Ufka çok yakın: binalar, ağaçlar ve kalın hava tabakası.
   if (ctx.alt < 10) {
     margin -= 0.7;
-    reasons.push('Ufka çok yakın: önünün açık olması gerekir, görüntü titrek olur.');
+    reasons.push(t('vis.nearHorizon'));
   }
 
-  if (margin < 0 && !reasons.length) reasons.push('Bu ekipman ve gökyüzü için fazla sönük.');
+  if (margin < 0 && !reasons.length) reasons.push(t('vis.tooFaint'));
   return result(levelFromMargin(margin), margin);
 }

@@ -1,0 +1,1086 @@
+{
+ "planets": {
+  "Moon": {
+   "name": "Moon",
+   "info": "Earth's only natural satellite, on average 384,400 km away. The most striking part in a telescope is the terminator, the line between light and dark, where craters and mountains cast long shadows. At full moon there are no shadows, so the surface looks flat and dazzling.",
+   "see": "Craters (Tycho, Copernicus, Clavius), the dark 'seas' (lava plains), mountain ranges and the shadows along the terminator.",
+   "tip": "The easiest target in the sky. If the glare tires your eyes, use a Moon filter. Hold your phone against the eyepiece (afocal) and you can take great photos."
+  },
+  "Mercury": {
+   "name": "Mercury",
+   "info": "The planet closest to the Sun. It never strays far from the Sun, so you only see it low in twilight. In a telescope it shows a small disc with a phase, like the Moon.",
+   "see": "A small, bright disc and its phase (half or crescent).",
+   "tip": "Around greatest elongation, look about 45 minutes after sunset (or before sunrise) from somewhere with a clear horizon. Never point the telescope anywhere near the Sun while it is above the horizon."
+  },
+  "Venus": {
+   "name": "Venus",
+   "info": "After the Moon, the brightest thing in the night sky (the 'evening star' or 'morning star'). Its thick clouds hide the surface, but it shows phases like the Moon; Galileo saw them and took them as evidence that the planets go around the Sun.",
+   "see": "A brilliant white disc with a phase (crescent, half or gibbous).",
+   "tip": "Look before the sky is fully dark, in twilight: there is less glare and the phase is sharper."
+  },
+  "Mars": {
+   "name": "Mars",
+   "info": "The red planet. Around opposition (roughly every 26 months), when it comes closest to Earth, a telescope shows the polar cap and dark surface markings; the rest of the time it is a small orange disc.",
+   "see": "An orange disc; near opposition, a white polar cap and dark regions such as Syrtis Major.",
+   "tip": "If the disc is smaller than 10 arcseconds, don't expect much detail. Wait for moments when the air is steady."
+  },
+  "Jupiter": {
+   "name": "Jupiter",
+   "info": "The largest planet in the Solar System: about 1,300 Earths would fit inside it. A 130 mm telescope shows two prominent cloud belts, the Great Red Spot on steady nights, and the four big Galilean moons (Io, Europa, Ganymede, Callisto). The moons change position every night, even within hours.",
+   "see": "Cloud belts and the line-up of the four moons; with luck, the Great Red Spot or a moon's shadow on the planet.",
+   "tip": "Find it with the 25 mm first, then switch to the 10 mm. Detail pops out in brief moments of steady air, so keep looking patiently."
+  },
+  "Saturn": {
+   "name": "Saturn",
+   "info": "With its rings, the most impressive sight in the sky, and the moment most people first say 'wow' at a telescope. A 130 mm scope shows the rings, the largest moon Titan and, on steady nights, the Cassini Division in the rings.",
+   "see": "The rings, the planet's shadow on the rings, and Titan (the yellowish 'star' nearby).",
+   "tip": "The 10 mm (92×) is ideal. The ring tilt changes from year to year: in 2025 we saw them almost edge-on, and they open up again in the years that follow."
+  },
+  "Uranus": {
+   "name": "Uranus",
+   "info": "Right at the limit of naked-eye visibility (mag 5.7). An ice giant that spins tipped on its side; in a telescope a small, greenish-blue disc.",
+   "see": "The greenish-blue colour and tiny disc that set it apart from the stars.",
+   "tip": "Use the direction and altitude on this page, then a star chart app, to find it; look for the colour."
+  },
+  "Neptune": {
+   "name": "Neptune",
+   "info": "The most distant planet (mag 7.8), and the first planet found by mathematical prediction (1846). With 130 mm it looks like a bluish 'star'.",
+   "see": "A bluish, star-like point.",
+   "tip": "A star chart is a must. At high magnification it shows as a tiny disc rather than a point like the stars."
+  }
+ },
+ "objects": {
+  "M1": {
+   "name": "Crab Nebula",
+   "info": "The remains of a supernova that Chinese astronomers saw in 1054, bright enough to be visible in daylight. At its centre is a neutron star (pulsar) spinning 30 times a second. The gas cloud is still expanding at about 1,500 km per second.",
+   "tip": "About 1° north-west of Zeta Tauri (ζ Tau), the tip of the bull's southern horn. In a 130 mm scope it is a faint oval glow; it needs a dark sky."
+  },
+  "M2": {
+   "info": "One of the largest known globular clusters; it holds about 150,000 stars and is 13 billion years old."
+  },
+  "M3": {
+   "info": "A bright globular cluster of about half a million stars. It holds the record for variable stars: more than 270 of them.",
+   "tip": "Roughly halfway along the line from Arcturus to Cor Caroli (α CVn), a little closer to Arcturus."
+  },
+  "M4": {
+   "info": "One of the nearest globular clusters. A 'bar' of stars across its centre shows even in small telescopes.",
+   "tip": "Just 1.3° west of Antares; at low power both fit in the same field. Stays low from mid-northern latitudes."
+  },
+  "M5": {
+   "info": "One of the oldest known globular clusters, about 13 billion years old, with a dense, bright core.",
+   "tip": "In the head of Serpens, just north-west of the star 5 Serpentis."
+  },
+  "M6": {
+   "name": "Butterfly Cluster",
+   "info": "An open cluster whose stars are arranged like a butterfly with open wings. Its brightest member is the orange star BM Scorpii.",
+   "tip": "About 5° north of the sting at the end of Scorpius's tail. Very low from mid-northern latitudes; you need a clear southern horizon."
+  },
+  "M7": {
+   "name": "Ptolemy Cluster",
+   "info": "One of the oldest recorded 'nebulae', noted by Ptolemy around AD 130. More than 1° across; best in binoculars.",
+   "tip": "About 4° north-east of the Scorpion's sting, in a bright part of the Milky Way."
+  },
+  "M8": {
+   "name": "Lagoon Nebula",
+   "info": "A huge cloud of gas where new stars are being born. A dark lane of dust across the middle forms the 'lagoon', and the young open cluster NGC 6530 sits inside. Under a dark sky it is visible to the naked eye.",
+   "tip": "About 6° above the spout of the Sagittarius 'Teapot' (Alnasl, γ Sgr), in the Milky Way. From mid-northern latitudes it is low in the south on summer evenings."
+  },
+  "M10": {
+   "info": "One of the bright globular clusters in Ophiuchus; known as a 'twin' of M12."
+  },
+  "M11": {
+   "name": "Wild Duck Cluster",
+   "info": "One of the richest open clusters, with thousands of stars. Its brightest stars form a V, like a flock of ducks in flight.",
+   "tip": "About 2° south-east of Beta Scuti (β Sct), inside a bright patch of the Milky Way."
+  },
+  "M12": {
+   "info": "A looser globular cluster 3° north-west of M10."
+  },
+  "M13": {
+   "name": "Hercules Globular Cluster",
+   "info": "The most famous globular cluster in the northern sky: a ball of about 300,000 stars. In 1974 the Arecibo radio telescope beamed humanity's first deliberate message to aliens towards this cluster.",
+   "tip": "On the western side of the Keystone of Hercules: about a third of the way from Eta Herculis (η Her) to Zeta Herculis (ζ Her), closer to η. Under a dark sky it looks like a fuzzy star even to the naked eye."
+  },
+  "M15": {
+   "name": "Pegasus Globular Cluster",
+   "info": "One of the densest globular clusters in the Milky Way, with a collapsed core. It contains a planetary nebula (Pease 1), the first one ever found in a globular cluster.",
+   "tip": "About 4° north-west of Enif (ε Peg), the horse's nose; it forms a small triangle with two faint stars in the same field."
+  },
+  "M16": {
+   "name": "Eagle Nebula",
+   "info": "Home of Hubble's famous 'Pillars of Creation'. The pillars aren't visible to the eye; a telescope shows an open cluster with a faint glow around it.",
+   "tip": "About 2.5° north of M17."
+  },
+  "M17": {
+   "name": "Omega (Swan) Nebula",
+   "info": "One of the brightest star-forming regions in the Milky Way. In a small telescope it looks like a swan gliding on water, or the number '2'.",
+   "tip": "About 2.5° south of M16, near the southern end of Scutum."
+  },
+  "M20": {
+   "name": "Trifid Nebula",
+   "info": "A nebula that dark dust lanes seem to split into three parts; it contains both a red emission nebula and a blue reflection nebula.",
+   "tip": "About 1.5° north of the Lagoon Nebula (M8)."
+  },
+  "M22": {
+   "name": "Sagittarius Cluster",
+   "info": "One of the brightest globular clusters and one of the closest to us. Impressive even though it stays low from mid-northern latitudes.",
+   "tip": "About 2.5° north-east of Kaus Borealis (λ Sgr), the lid of the Teapot."
+  },
+  "M24": {
+   "name": "Small Sagittarius Star Cloud",
+   "info": "A 'window' between dust clouds that lets us see a more distant arm of the Milky Way. Superb in binoculars."
+  },
+  "M27": {
+   "name": "Dumbbell Nebula",
+   "info": "The first planetary nebula ever discovered (Messier, 1764): a shell of gas blown off by a dying star. In a small telescope it looks like an apple core or a dumbbell.",
+   "tip": "About 3° north of Gamma Sagittae (γ Sge), the tip of the Arrow. Obvious even with the 25 mm (37×)."
+  },
+  "M29": {
+   "info": "A small open cluster in the swan's chest; its 4–5 bright stars form a tiny 'cooling tower'."
+  },
+  "M31": {
+   "name": "Andromeda Galaxy",
+   "info": "The Milky Way's giant neighbour: a spiral galaxy of about a trillion stars. One of the most distant things visible to the naked eye; the light you see set off 2.5 million years ago. M32 and M110 next to it are its satellite galaxies.",
+   "tip": "The deep V of Cassiopeia's 'W' points to it; or hop two stars north-west from Mirach (β And) via μ And to ν And: the oval glow is right next to ν. Use the 25 mm; the galaxy is bigger than the field of view."
+  },
+  "M32": {
+   "info": "A dwarf elliptical satellite of the Andromeda Galaxy. It looks like a small, bright, star-like core.",
+   "tip": "About 0.4° south of the core of M31, in the same field."
+  },
+  "M33": {
+   "name": "Triangulum Galaxy",
+   "info": "The third-largest galaxy in the Local Group. Its light is spread over a large area, so its surface brightness is very low: almost invisible from a city, but a large, faint patch at low power under a dark sky.",
+   "tip": "About 7° south-east of Mirach (β And), in the opposite direction from M31. Use your lowest power and look slightly to one side (averted vision)."
+  },
+  "M34": {
+   "info": "A bright open cluster of about 100 stars, the size of the full Moon.",
+   "tip": "A little north of the midpoint between Algol (β Per) and Almach (γ And)."
+  },
+  "M35": {
+   "info": "A rich open cluster at the feet of Gemini. In the same field you can see the small, hazy cluster NGC 2158, about five times further away (about 11,000 light-years).",
+   "tip": "About 2° north-west of Eta Geminorum (η Gem), at the twins' feet."
+  },
+  "M36": {
+   "info": "The smallest and most compact of the three bright open clusters in Auriga.",
+   "tip": "From the middle of the Auriga pentagon towards Elnath (β Tau); almost in a straight line with M37 and M38."
+  },
+  "M37": {
+   "info": "The richest of the three Auriga clusters: hundreds of faint stars like fine dust, with an orange star in the middle.",
+   "tip": "About 2° east of the midpoint between Theta Aurigae (θ Aur) and Elnath (β Tau)."
+  },
+  "M38": {
+   "info": "An open cluster known for its stars arranged in a cross, or like the Greek letter π.",
+   "tip": "Inside the Auriga pentagon, about 2.5° north-west of M36."
+  },
+  "M39": {
+   "info": "A wide, sparse open cluster of bright stars; best at low power or in binoculars.",
+   "tip": "About 9° east of Deneb, near the swan's tail."
+  },
+  "M41": {
+   "info": "One of the bright open clusters of the winter sky, with a reddish star near its centre.",
+   "tip": "Just 4° south of Sirius, the brightest star in the sky."
+  },
+  "M42": {
+   "name": "Great Orion Nebula",
+   "info": "The nearest large star-forming region: thousands of new stars are being born inside this gas cloud. The four young stars at its heart, known as the Trapezium, light it up. The most impressive nebula in the northern sky.",
+   "tip": "The fuzzy 'star' in the middle of the sword that hangs below Orion's three-star belt. Visible to the naked eye; use the 25 mm to see the gas spread out like wings and the 10 mm for the Trapezium."
+  },
+  "M43": {
+   "name": "De Mairan's Nebula",
+   "info": "The northern part of the Orion Nebula, separated from it by a dark dust lane; shaped like a comma.",
+   "tip": "Just north of M42, in the same field."
+  },
+  "M44": {
+   "name": "Beehive Cluster",
+   "info": "Also called Praesepe, one of the nearest open clusters. Known since antiquity; Galileo was the first to see it as individual stars. It is 1.5° across, so binoculars or your lowest power are ideal.",
+   "tip": "Roughly halfway between Pollux and Regulus, in Cancer. Under a dark sky, a fuzzy patch to the naked eye."
+  },
+  "M45": {
+   "name": "Pleiades",
+   "info": "The most famous star cluster in the sky, called 'Subaru' in Japanese. About 100 million years old, made of young, hot blue stars. The naked eye picks out 6–7 stars, binoculars dozens.",
+   "tip": "The tiny 'dipper' about 14° north-west of Aldebaran. At 2° across it won't fit in the telescope's field: use binoculars or pan around with the 25 mm."
+  },
+  "M46": {
+   "info": "A rich open cluster of hundreds of faint stars. A small planetary nebula (NGC 2438) appears inside it, but it actually lies in front of the cluster, closer to us.",
+   "tip": "About 1° east of M47, roughly 14° east of Sirius."
+  },
+  "M47": {
+   "info": "A bright open cluster with scattered stars; the exact opposite of its neighbour M46.",
+   "tip": "About 1° west of M46."
+  },
+  "M48": {
+   "info": "A large, bright open cluster in Hydra."
+  },
+  "M49": {
+   "info": "The brightest member of the Virgo Cluster: a giant elliptical galaxy."
+  },
+  "M50": {
+   "info": "A heart-shaped open cluster in Monoceros."
+  },
+  "M51": {
+   "name": "Whirlpool Galaxy",
+   "info": "A classic face-on spiral galaxy interacting with its small companion NGC 5195. Lord Rosse first drew its spiral arms in 1845 with his giant telescope. In a 130 mm scope under a dark sky you'll see two cores and, on good nights, hints of the arms.",
+   "tip": "About 3.5° south-west of Alkaid (η UMa), the star at the end of the Big Dipper's handle."
+  },
+  "M52": {
+   "info": "A rich, compact open cluster in Cassiopeia.",
+   "tip": "Extend the line from Schedar (α Cas) to Caph (β Cas) by about 6.5° past Caph."
+  },
+  "M53": {
+   "info": "One of the globular clusters furthest from the centre of the galaxy.",
+   "tip": "About 1° north-east of Alpha Comae (α Com)."
+  },
+  "M57": {
+   "name": "Ring Nebula",
+   "info": "A planetary nebula formed when a dying star blew off its outer layers; it looks like a hollow smoke ring. The Sun will meet a similar end in about 5 billion years.",
+   "tip": "Between Sheliak (β Lyr) and Sulafat (γ Lyr) in Lyra, a little closer to Sheliak. With the 10 mm (92×) it is a small grey doughnut."
+  },
+  "M63": {
+   "name": "Sunflower Galaxy",
+   "info": "A spiral galaxy whose arms look patchy, like the seeds of a sunflower; in a telescope an oval glow with a bright core.",
+   "tip": "About a third of the way from Cor Caroli (α CVn) to Alkaid (η UMa), on the Cor Caroli side."
+  },
+  "M64": {
+   "name": "Black Eye Galaxy",
+   "info": "Known as the 'Black Eye' or 'Evil Eye' for the dark dust lane in front of its core. Its inner and outer parts rotate in opposite directions.",
+   "tip": "In Coma Berenices, about 1° north-east of the star 35 Comae."
+  },
+  "M65": {
+   "info": "A member of the Leo Triplet: a long, oval spiral galaxy seen at a steep angle.",
+   "tip": "On Leo's hind leg, halfway between Chertan (θ Leo) and Iota Leonis (ι Leo). In the same low-power field as M66 and NGC 3628."
+  },
+  "M66": {
+   "info": "The brightest member of the Leo Triplet; gravitational tugs from its neighbours have distorted its arms.",
+   "tip": "About 20′ east of M65."
+  },
+  "M67": {
+   "info": "One of the oldest known open clusters (about 4 billion years, roughly as old as the Sun). Open clusters usually disperse; this one has survived surprisingly well.",
+   "tip": "About 2° west of Acubens (α Cnc) in Cancer."
+  },
+  "M71": {
+   "info": "A globular cluster so loosely packed that it was long thought to be an open cluster.",
+   "tip": "In the shaft of the Arrow, between Delta (δ Sge) and Gamma Sagittae (γ Sge)."
+  },
+  "M74": {
+   "info": "A perfect face-on spiral, but with such low surface brightness that it is nicknamed the 'Phantom Galaxy'. Needs a dark sky."
+  },
+  "M76": {
+   "name": "Little Dumbbell Nebula",
+   "info": "A small, faint copy of M27; one of the hardest objects in the Messier list.",
+   "tip": "On the border of Cassiopeia and Perseus, about 1° north of Phi Persei (φ Per)."
+  },
+  "M77": {
+   "info": "A spiral galaxy with a bright core powered by an active black hole (a Seyfert galaxy)."
+  },
+  "M78": {
+   "info": "The brightest reflection nebula in the sky: a dust cloud reflecting the light of nearby stars."
+  },
+  "M79": {
+   "info": "A globular cluster in Lepus, probably a leftover of a dwarf galaxy swallowed by the Milky Way."
+  },
+  "M81": {
+   "name": "Bode's Galaxy",
+   "info": "A large spiral galaxy with a bright core, locked in a gravitational dance with its neighbour M82. Both fit in the same low-power field, one of the finest galaxy pairs for a 130 mm scope.",
+   "tip": "Draw a line from Phecda (γ UMa) to Dubhe (α UMa) in the bowl of the Big Dipper and continue about 10° past Dubhe."
+  },
+  "M82": {
+   "name": "Cigar Galaxy",
+   "info": "An edge-on galaxy going through a burst of star formation (a 'starburst'). A close encounter with M81 triggered it.",
+   "tip": "About 0.6° north of M81; see both together with the 25 mm."
+  },
+  "M83": {
+   "name": "Southern Pinwheel Galaxy",
+   "info": "A bright barred spiral galaxy. From mid-northern latitudes it stays close to the horizon."
+  },
+  "M87": {
+   "name": "Virgo A",
+   "info": "A giant elliptical galaxy. Humanity's first image of a black hole (Event Horizon Telescope, published in 2019) showed the 6.5-billion-solar-mass black hole at its centre.",
+   "tip": "At the heart of the Virgo Cluster, between Denebola and Vindemiatrix (ε Vir)."
+  },
+  "M92": {
+   "info": "A beautiful globular cluster that lives in the shadow of M13 but is hardly inferior; one of the oldest clusters in the Milky Way.",
+   "tip": "About 6° north of Pi Herculis (π Her), the north-east corner of the Keystone."
+  },
+  "M94": {
+   "info": "A spiral galaxy with a very bright, compact core; visible even from the edge of a city.",
+   "tip": "About 3° north of Cor Caroli (α CVn); it forms a small right-angled triangle with Chara (β CVn) and Cor Caroli."
+  },
+  "M97": {
+   "name": "Owl Nebula",
+   "info": "A planetary nebula with two dark 'eyes' that make it look like an owl's face. Seeing the eyes takes a dark sky and patience.",
+   "tip": "About 2.3° south-east of Merak (β UMa), the bottom corner of the Big Dipper's bowl; the edge-on galaxy M108 is nearby."
+  },
+  "M101": {
+   "name": "Pinwheel Galaxy",
+   "info": "A giant face-on spiral galaxy nearly twice the size of the Milky Way. Its light is spread over a large area, so its surface brightness is low; it needs a dark sky.",
+   "tip": "Forms an equilateral triangle with Mizar and Alkaid in the Big Dipper's handle, towards the north."
+  },
+  "M103": {
+   "info": "An open cluster shaped like an arrowhead or a small fan.",
+   "tip": "About 1° north-east of Ruchbah (δ Cas) in Cassiopeia."
+  },
+  "M104": {
+   "name": "Sombrero Galaxy",
+   "info": "A galaxy we see almost edge-on, with a dark dust lane across the middle; it looks like a Mexican hat. A 130 mm scope can show the lane on steady, dark nights.",
+   "tip": "On the Virgo–Corvus border: follow a chain of faint stars about 5° north-east from Algorab (δ Crv) in Corvus."
+  },
+  "M106": {
+   "info": "A large, bright spiral galaxy with an active black hole at its centre.",
+   "tip": "In Canes Venatici, near the midpoint of the line from Chara (β CVn) to Phecda (γ UMa)."
+  },
+  "M108": {
+   "info": "An edge-on spiral galaxy with a mottled look; in the same area as the Owl Nebula (M97)."
+  },
+  "M110": {
+   "info": "The second bright satellite of the Andromeda Galaxy; larger than M32 but fainter and more diffuse.",
+   "tip": "About 0.6° north-west of the core of M31."
+  },
+  "star:alpheratz": {
+   "name": "Alpheratz",
+   "info": "The north-east corner of the Square of Pegasus, although it actually belongs to Andromeda. The starting point for finding the Andromeda Galaxy."
+  },
+  "star:schedar": {
+   "name": "Schedar",
+   "info": "The brightest star in Cassiopeia's 'W', orange in colour."
+  },
+  "NGC253": {
+   "name": "Sculptor Galaxy",
+   "info": "Also called the 'Silver Coin': a bright, elongated galaxy. It stays close to the horizon from mid-northern latitudes, but it is big and bright enough to be worth it."
+  },
+  "double:eta-cas": {
+   "name": "Achird",
+   "info": "A yellow star with a reddish-purple companion; a Sun-like star only 19 light-years away.",
+   "tip": "Between Schedar (α) and Navi (γ) in Cassiopeia."
+  },
+  "double:psi1-psc": {
+   "name": "Psi-1 Piscium",
+   "info": "Two white stars of almost equal brightness; an easy, elegant pair.",
+   "tip": "About 14° south of Mirach (β And) in Andromeda."
+  },
+  "NGC457": {
+   "name": "ET (Owl) Cluster",
+   "info": "An open cluster whose two bright stars look like eyes and the rest like arms and a body; it resembles ET from the film, or an owl with spread wings.",
+   "tip": "About 2° south-west of Ruchbah (δ Cas) in Cassiopeia."
+  },
+  "double:mesarthim": {
+   "name": "Mesarthim",
+   "info": "Two identical white stars, like a pair of headlights.",
+   "tip": "One of the westernmost bright stars of Aries, just south of Sheratan (β Ari)."
+  },
+  "NGC752": {
+   "info": "A large, old open cluster in Andromeda that looks lovely in binoculars and at the lowest power."
+  },
+  "double:almach": {
+   "name": "Almach",
+   "info": "An orange star with a small blue companion; a tighter version of Albireo.",
+   "tip": "The bright star at the eastern end of Andromeda (about 11° north-east of Mirach)."
+  },
+  "star:hamal": {
+   "name": "Hamal",
+   "info": "The brightest star in Aries, orange in colour."
+  },
+  "NGC869-884": {
+   "name": "Double Cluster (h and χ Persei)",
+   "info": "Two rich young open clusters side by side. Under a dark sky they show as a fuzzy patch in the Milky Way to the naked eye; with a 25 mm eyepiece both fit in the field and hundreds of stars fill the view. One of the finest sights for a small telescope.",
+   "tip": "A little north of the midpoint between Mirfak (α Per) in Perseus and Ruchbah (δ Cas) in Cassiopeia."
+  },
+  "NGC891": {
+   "info": "A graceful but faint edge-on spiral with a dust lane down the middle; needs a dark sky."
+  },
+  "double:polaris": {
+   "name": "Polaris",
+   "info": "The Pole Star has a faint companion: a small dot next to the bright star.",
+   "tip": "Go about five times the distance between the two end stars of the Big Dipper's bowl (Merak → Dubhe), upwards."
+  },
+  "star:polaris-star": {
+   "name": "Polaris (the Pole Star)",
+   "info": "Earth's axis points almost straight at it, so it barely moves in the sky and marks true north. When setting up an EQ mount, you point the polar axis at it."
+  },
+  "double:eta-per": {
+   "name": "Miram",
+   "info": "An orange supergiant with a small blue companion.",
+   "tip": "About 5° east of the Double Cluster."
+  },
+  "star:algol": {
+   "name": "Algol (the Demon Star)",
+   "info": "An eclipsing variable: every 2 days 21 hours its fainter companion passes in front of it, and for a few hours its brightness drops from mag 2.1 to 3.4. You can follow it with the naked eye."
+  },
+  "star:mirfak": {
+   "name": "Mirfak",
+   "info": "The brightest star in Perseus; the Alpha Persei Cluster around it is superb in binoculars."
+  },
+  "Mel20": {
+   "name": "Alpha Persei Cluster",
+   "info": "A large group of stars around Mirfak, the brightest star in Perseus. A perfect binocular target; too big for a telescope.",
+   "tip": "Around Mirfak (α Per); just point your binoculars at Mirfak."
+  },
+  "NGC1535": {
+   "name": "Cleopatra's Eye",
+   "info": "A planetary nebula in Eridanus that looks like a small, blue-grey eye."
+  },
+  "Mel25": {
+   "name": "Hyades",
+   "info": "The nearest open cluster, forming the V-shaped face of Taurus. Bright orange Aldebaran appears in front of it but isn't a member; it is much closer to us (65 light-years).",
+   "tip": "The V shape around Aldebaran; enjoy it with the naked eye and binoculars, it is far too big for a telescope."
+  },
+  "star:aldebaran": {
+   "name": "Aldebaran",
+   "info": "The orange-red eye of Taurus. It appears in front of the Hyades cluster but isn't part of it."
+  },
+  "double:rigel": {
+   "name": "Rigel",
+   "info": "A brilliant blue supergiant with a small companion hidden in its glare. Needs a steady night.",
+   "tip": "The bright blue star at Orion's lower right corner."
+  },
+  "star:rigel-star": {
+   "name": "Rigel",
+   "info": "Orion's blue-white supergiant foot, tens of thousands of times brighter than the Sun."
+  },
+  "star:capella": {
+   "name": "Capella",
+   "info": "Yellowish in colour; actually a system of four stars, two giants and two red dwarfs. High overhead on winter evenings."
+  },
+  "star:bellatrix": {
+   "name": "Bellatrix",
+   "info": "Orion's western shoulder, also known as the 'Amazon Star'."
+  },
+  "double:trapezium": {
+   "name": "Trapezium",
+   "info": "Four young, hot stars at the heart of the Orion Nebula; they are what light it up. Only a few hundred thousand years old, among the youngest stars in the sky.",
+   "tip": "In the bright centre of M42; the 10 mm makes the quadrilateral crisp."
+  },
+  "double:sigma-ori": {
+   "name": "Sigma Orionis",
+   "info": "A multiple star system: at low power, one star surrounded by a 'family' of small companions. The triple Struve 761 is in the same field.",
+   "tip": "Just south-west of Alnitak (ζ Ori) in Orion's belt."
+  },
+  "double:alnitak": {
+   "name": "Alnitak",
+   "info": "The eastern star of Orion's belt; a challenging tight pair with a difference in brightness.",
+   "tip": "The leftmost (eastern) star of the belt."
+  },
+  "star:betelgeuse": {
+   "name": "Betelgeuse",
+   "info": "The red supergiant on Orion's shoulder: if it took the Sun's place, it would reach beyond the orbit of Mars towards Jupiter's. One day it will explode as a supernova (probably within the next few hundred thousand years)."
+  },
+  "NGC2158": {
+   "info": "A much more distant, older and hazier-looking open cluster right next to M35."
+  },
+  "NGC2169": {
+   "name": "'37' Cluster",
+   "info": "A small, fun open cluster whose stars spell out the number '37' in mirror image."
+  },
+  "double:beta-mon": {
+   "name": "Beta Monocerotis",
+   "info": "A triple star William Herschel called 'one of the most beautiful sights in the heavens': one star with a two-star pair right next to it.",
+   "tip": "About 3° south-east of the midpoint between Sirius and Betelgeuse."
+  },
+  "NGC2244": {
+   "name": "Rosette Nebula Cluster",
+   "info": "The young cluster at the centre of the famous Rosette Nebula. The cluster is easy; the surrounding nebula is very faint and needs a filter."
+  },
+  "NGC2264": {
+   "name": "Christmas Tree Cluster",
+   "info": "A cluster whose stars are arranged like an upside-down Christmas tree; at its tip lies the famous Cone Nebula (very hard visually)."
+  },
+  "star:sirius": {
+   "name": "Sirius",
+   "info": "The brightest star of the night. Near the horizon it flashes all colours because of the atmosphere. It has a white dwarf companion (too close to see in a small telescope)."
+  },
+  "NGC2392": {
+   "name": "Eskimo Nebula",
+   "info": "A shell of gas around a bright central star that looks like a fur-lined hood."
+  },
+  "double:castor": {
+   "name": "Castor",
+   "info": "The northern 'head' of Gemini. In a telescope, two white stars; it is actually a six-star system.",
+   "tip": "The northern one of the two bright stars of Gemini (Pollux is brighter and orange)."
+  },
+  "NGC2403": {
+   "info": "A large, fairly bright spiral in Camelopardalis, a member of the M81 group."
+  },
+  "star:procyon": {
+   "name": "Procyon",
+   "info": "The bright star of Canis Minor; it forms the Winter Triangle with Sirius and Betelgeuse."
+  },
+  "star:pollux": {
+   "name": "Pollux",
+   "info": "The orange, brighter twin of Gemini; a planet orbits it."
+  },
+  "double:iota-cnc": {
+   "name": "Iota Cancri",
+   "info": "Yellow and blue: the 'winter Albireo'.",
+   "tip": "About 9° north of the Beehive Cluster (M44)."
+  },
+  "NGC2903": {
+   "info": "A bright spiral galaxy in Leo that Messier missed."
+  },
+  "NGC3115": {
+   "name": "Spindle Galaxy",
+   "info": "A bright, elongated lenticular galaxy in Sextans, seen edge-on."
+  },
+  "star:regulus": {
+   "name": "Regulus",
+   "info": "The heart of Leo, at the bottom of the backwards-question-mark 'Sickle'."
+  },
+  "double:algieba": {
+   "name": "Algieba",
+   "info": "A golden-yellow pair in Leo's mane; they orbit each other in about 510 years.",
+   "tip": "After Regulus, the brightest star of Leo's Sickle (about 8° north of Regulus)."
+  },
+  "NGC3242": {
+   "name": "Ghost of Jupiter",
+   "info": "A planetary nebula that looks like a bright, bluish disc about the size of Jupiter."
+  },
+  "star:dubhe": {
+   "name": "Dubhe",
+   "info": "The end star of the Big Dipper's bowl; with Merak, one of the 'Pointers' to Polaris."
+  },
+  "NGC3628": {
+   "name": "Hamburger Galaxy",
+   "info": "The third member of the Leo Triplet: a faint, edge-on galaxy with a dust lane."
+  },
+  "star:denebola": {
+   "name": "Denebola",
+   "info": "Leo's tail; with Arcturus and Spica it forms the Spring Triangle."
+  },
+  "Mel111": {
+   "name": "Coma Star Cluster",
+   "info": "A large, nearby cluster that shows as a faint sprinkle of stars to the naked eye under a dark sky. Ideal for binoculars.",
+   "tip": "Between Denebola (Leo's tail) and Cor Caroli."
+  },
+  "NGC4449": {
+   "info": "A bright, irregular dwarf galaxy full of star formation."
+  },
+  "double:24-com": {
+   "name": "24 Comae",
+   "info": "Orange and blue: the Albireo of the spring sky.",
+   "tip": "In the south of Coma Berenices, about 12° east of Denebola."
+  },
+  "NGC4565": {
+   "name": "Needle Galaxy",
+   "info": "A spiral galaxy seen exactly edge-on, thin and long like a needle, with a dark dust lane down the middle. Needs a dark sky."
+  },
+  "double:porrima": {
+   "name": "Porrima",
+   "info": "Two identical stars; on their 169-year orbit they are currently drifting further apart.",
+   "tip": "Where the arms of Virgo's Y meet; about 14° north-west of Spica."
+  },
+  "NGC4631": {
+   "name": "Whale Galaxy",
+   "info": "A large edge-on galaxy shaped like a whale or a herring, with a small 'calf', NGC 4627, beside it."
+  },
+  "double:cor-caroli": {
+   "name": "Cor Caroli",
+   "info": "'Charles's Heart': an easy pair, white and slightly yellowish.",
+   "tip": "A lone star about 17° south of the Big Dipper's handle."
+  },
+  "double:mizar-alcor": {
+   "name": "Mizar and Alcor",
+   "info": "The famous 'horse and rider' in the Big Dipper's handle. They were once used as an eye test: a good eye splits them without help.",
+   "tip": "The middle star of the Big Dipper's handle."
+  },
+  "double:mizar-ab": {
+   "name": "Mizar A-B",
+   "info": "In a telescope Mizar itself splits in two: the first double star discovered with a telescope (1617). The system actually has at least six stars.",
+   "tip": "Look at Mizar; at 37× it splits into two white stars."
+  },
+  "star:spica": {
+   "name": "Spica",
+   "info": "The blue-white star of Virgo; two hot stars very close together. Find it with 'arc to Arcturus, speed on to Spica'."
+  },
+  "NGC5139": {
+   "name": "Omega Centauri",
+   "info": "The largest globular cluster of the Milky Way: about 10 million stars. Probably the core of a swallowed dwarf galaxy. Only from southern latitudes (around 35°N and further south) does it briefly clear the horizon."
+  },
+  "star:arcturus": {
+   "name": "Arcturus",
+   "info": "The brightest star in the northern sky: an orange giant. Find it by following the curve of the Big Dipper's handle ('arc to Arcturus')."
+  },
+  "double:izar": {
+   "name": "Izar",
+   "info": "'Pulcherrima' (the loveliest): an orange star with a small greenish-blue companion right beside it. A tight pair; it needs steady air and high power.",
+   "tip": "About 10° north-east of Arcturus, inside the kite of Boötes."
+  },
+  "NGC5866": {
+   "name": "Spindle Galaxy",
+   "info": "A lens-shaped galaxy seen edge-on. Some sources list it as the 'missing' M102."
+  },
+  "double:acrab": {
+   "name": "Acrab",
+   "info": "A bright, bluish-white pair in the Scorpion's claw.",
+   "tip": "The northernmost bright star of the vertical line of stars at the Scorpion's head."
+  },
+  "double:antares": {
+   "name": "Antares",
+   "info": "The greenish little companion of the red supergiant; a very hard target because of the glare and its low altitude.",
+   "tip": "The Scorpion's heart: the red star shining above the southern horizon in summer."
+  },
+  "star:antares-star": {
+   "name": "Antares",
+   "info": "'Rival of Mars': the red supergiant heart of Scorpius. Low in the south on summer evenings from mid-northern latitudes."
+  },
+  "NGC6210": {
+   "name": "Turtle Nebula",
+   "info": "A small, bright, bluish planetary nebula in Hercules."
+  },
+  "double:rasalgethi": {
+   "name": "Rasalgethi",
+   "info": "An orange-red giant with a companion that looks greenish; an optical illusion strengthens the colour contrast.",
+   "tip": "The head of Hercules, about 5° west of Rasalhague, the head of Ophiuchus."
+  },
+  "double:nu-dra": {
+   "name": "Dragon's Eyes",
+   "info": "Two identical white stars; they split even in binoculars.",
+   "tip": "The faintest corner of the quadrilateral that forms Draco's head."
+  },
+  "star:rasalhague": {
+   "name": "Rasalhague",
+   "info": "The head of Ophiuchus; south-west of Vega on summer evenings."
+  },
+  "NGC6543": {
+   "name": "Cat's Eye Nebula",
+   "info": "A small, bright, blue-green planetary nebula; Hubble images show nested shells. It takes high magnification well."
+  },
+  "double:70-oph": {
+   "name": "70 Ophiuchi",
+   "info": "A yellow and an orange star only 16.6 light-years away, orbiting each other every 88 years.",
+   "tip": "On the eastern shoulder of Ophiuchus, about 6° east of Beta Ophiuchi (β Oph)."
+  },
+  "NGC6572": {
+   "info": "A tiny, bright planetary nebula with a striking green-turquoise colour."
+  },
+  "star:vega": {
+   "name": "Vega",
+   "info": "The brightest corner of the Summer Triangle and the historical 'zero point' of the magnitude scale. In about 12,000 years it will be the Pole Star."
+  },
+  "double:eps-lyr-wide": {
+   "name": "Double Double (wide)",
+   "info": "The famous 'Double Double' next to Vega. A good eye splits the pair without help; in a telescope each of them splits in two again.",
+   "tip": "About 1.7° north-east of Vega."
+  },
+  "double:eps-lyr-close": {
+   "name": "Double Double (close pairs)",
+   "info": "Each member of the wide pair splits in two again: four stars in all. A nice test for 130 mm and steady air.",
+   "tip": "Use the 10 mm (92×); when the air settles, two tiny figure eights appear."
+  },
+  "double:zeta-lyr": {
+   "name": "Zeta Lyrae",
+   "info": "An easy, wide pair at the corner of Lyra's parallelogram.",
+   "tip": "About 2° south-east of Vega."
+  },
+  "double:theta-ser": {
+   "name": "Alya",
+   "info": "Two white twins at the tip of the Serpent's tail.",
+   "tip": "About 14° west-southwest of Altair in Aquila."
+  },
+  "Cr399": {
+   "name": "Coathanger",
+   "info": "A line of stars that looks exactly like a coat hanger in binoculars. Not a real cluster: the stars are at different distances and just happen to line up.",
+   "tip": "About 8° south of Albireo (β Cyg), in Vulpecula. Sweep with binoculars."
+  },
+  "double:albireo": {
+   "name": "Albireo",
+   "info": "The most beautiful colour contrast in the sky: a golden-yellow and a sapphire-blue star. Easy to split even at low power.",
+   "tip": "The foot of Cygnus's cross, the swan's beak; near the midpoint of the line from Vega to Altair."
+  },
+  "NGC6826": {
+   "name": "Blinking Planetary",
+   "info": "Look straight at it and the central star overwhelms the nebula; look to the side and the nebula appears. It 'blinks' as you shift your gaze."
+  },
+  "star:altair": {
+   "name": "Altair",
+   "info": "The southern corner of the Summer Triangle. It spins so fast (once every 9 hours or so) that it is visibly flattened."
+  },
+  "NGC6888": {
+   "name": "Crescent Nebula",
+   "info": "A shell of gas inflated by the powerful winds of a giant Wolf-Rayet star. Very hard without an OIII filter."
+  },
+  "NGC6946": {
+   "name": "Fireworks Galaxy",
+   "info": "A face-on spiral in which 10 supernovae have been seen in the last century; faint, needs a dark sky."
+  },
+  "star:deneb": {
+   "name": "Deneb",
+   "info": "The swan's tail and one corner of the Summer Triangle. That it looks this bright despite being so far away makes it one of the most powerful stars known."
+  },
+  "NGC6960": {
+   "name": "Western Veil Nebula (Witch's Broom)",
+   "info": "Fine filaments left by a supernova that exploded 10,000–20,000 years ago; it runs across the bright star 52 Cygni. Superb with an OIII filter, almost invisible without one."
+  },
+  "double:gamma-del": {
+   "name": "Gamma Delphini",
+   "info": "A beautifully coloured pair: golden yellow and greenish white.",
+   "tip": "The eastern corner of the dolphin's small diamond."
+  },
+  "NGC6992": {
+   "name": "Eastern Veil Nebula",
+   "info": "The brightest arc of the Veil supernova remnant. Needs an OIII or UHC filter."
+  },
+  "NGC7000": {
+   "name": "North America Nebula",
+   "info": "A huge gas cloud shaped like the North American continent. More than 2° across: a telescope won't show it, but under a dark sky it shows as a brightening in binoculars or to the naked eye."
+  },
+  "NGC7009": {
+   "name": "Saturn Nebula",
+   "info": "A bright, greenish planetary nebula whose thin side extensions make it look like ringed Saturn."
+  },
+  "double:61-cyg": {
+   "name": "61 Cygni",
+   "info": "The first star to have its distance measured (Bessel, 1838) and one of the nearest naked-eye stars: 11.4 light-years. Two orange dwarfs.",
+   "tip": "About 6° north-east of Epsilon Cygni (ε Cyg) on the swan's eastern wing."
+  },
+  "NGC7027": {
+   "info": "One of the densest and youngest planetary nebulae in the sky; very small and bright."
+  },
+  "double:zeta-aqr": {
+   "name": "Zeta Aquarii",
+   "info": "The tight twin at the centre of the 'Water Jar' asterism in Aquarius.",
+   "tip": "The centre of Aquarius's small Y-shaped 'Water Jar'."
+  },
+  "double:delta-cep": {
+   "name": "Delta Cephei",
+   "info": "A wide yellow and blue pair. The bright component is the prototype of the Cepheid variables used to measure distances in the universe: its brightness changes every 5.4 days.",
+   "tip": "At the tip of a small triangle at the south-east corner of Cepheus's 'house'."
+  },
+  "NGC7293": {
+   "name": "Helix Nebula",
+   "info": "One of the nearest planetary nebulae; about half the size of the Moon but very faint. It needs a dark sky and your lowest power; an OIII filter helps a lot."
+  },
+  "NGC7331": {
+   "info": "A large, bright spiral galaxy often called the Milky Way's 'twin'."
+  },
+  "star:fomalhaut": {
+   "name": "Fomalhaut",
+   "info": "The star that shines alone above the southern horizon on autumn evenings; it is surrounded by a disc of dust."
+  },
+  "NGC7662": {
+   "name": "Blue Snowball Nebula",
+   "info": "A small, bright disc with a distinct blue-green colour. One of the easiest planetary nebulae, visible even from a city."
+  },
+  "NGC7789": {
+   "name": "Caroline's Rose",
+   "info": "A rich cluster of hundreds of faint stars, discovered by Caroline Herschel in 1783; dark gaps between the stars give the impression of rose petals.",
+   "tip": "Between Caph (β Cas) and Rho Cassiopeiae (ρ Cas) in Cassiopeia."
+  }
+ },
+ "constellations": {
+  "names": {
+   "And": "Andromeda",
+   "Ant": "Antlia",
+   "Aps": "Apus",
+   "Aqr": "Aquarius",
+   "Aql": "Aquila",
+   "Ara": "Ara",
+   "Ari": "Aries",
+   "Aur": "Auriga",
+   "Boo": "Boötes",
+   "Cae": "Caelum",
+   "Cam": "Camelopardalis",
+   "Cnc": "Cancer",
+   "CVn": "Canes Venatici",
+   "CMa": "Canis Major",
+   "CMi": "Canis Minor",
+   "Cap": "Capricornus",
+   "Car": "Carina",
+   "Cas": "Cassiopeia",
+   "Cen": "Centaurus",
+   "Cep": "Cepheus",
+   "Cet": "Cetus",
+   "Cha": "Chamaeleon",
+   "Cir": "Circinus",
+   "Col": "Columba",
+   "Com": "Coma Berenices",
+   "CrA": "Corona Australis",
+   "CrB": "Corona Borealis",
+   "Crv": "Corvus",
+   "Crt": "Crater",
+   "Cru": "Crux",
+   "Cyg": "Cygnus",
+   "Del": "Delphinus",
+   "Dor": "Dorado",
+   "Dra": "Draco",
+   "Equ": "Equuleus",
+   "Eri": "Eridanus",
+   "For": "Fornax",
+   "Gem": "Gemini",
+   "Gru": "Grus",
+   "Her": "Hercules",
+   "Hor": "Horologium",
+   "Hya": "Hydra",
+   "Hyi": "Hydrus",
+   "Ind": "Indus",
+   "Lac": "Lacerta",
+   "Leo": "Leo",
+   "LMi": "Leo Minor",
+   "Lep": "Lepus",
+   "Lib": "Libra",
+   "Lup": "Lupus",
+   "Lyn": "Lynx",
+   "Lyr": "Lyra",
+   "Men": "Mensa",
+   "Mic": "Microscopium",
+   "Mon": "Monoceros",
+   "Mus": "Musca",
+   "Nor": "Norma",
+   "Oct": "Octans",
+   "Oph": "Ophiuchus",
+   "Ori": "Orion",
+   "Pav": "Pavo",
+   "Peg": "Pegasus",
+   "Per": "Perseus",
+   "Phe": "Phoenix",
+   "Pic": "Pictor",
+   "Psc": "Pisces",
+   "PsA": "Piscis Austrinus",
+   "Pup": "Puppis",
+   "Pyx": "Pyxis",
+   "Ret": "Reticulum",
+   "Sge": "Sagitta",
+   "Sgr": "Sagittarius",
+   "Sco": "Scorpius",
+   "Scl": "Sculptor",
+   "Sct": "Scutum",
+   "Ser": "Serpens",
+   "Sex": "Sextans",
+   "Tau": "Taurus",
+   "Tel": "Telescopium",
+   "Tri": "Triangulum",
+   "TrA": "Triangulum Australe",
+   "Tuc": "Tucana",
+   "UMa": "Ursa Major",
+   "UMi": "Ursa Minor",
+   "Vel": "Vela",
+   "Vir": "Virgo",
+   "Vol": "Volans",
+   "Vul": "Vulpecula"
+  },
+  "featured": {
+   "UMa": {
+    "name": "Ursa Major (the Big Dipper)",
+    "info": "Its seven brightest stars make the famous Big Dipper (the Plough). From about 40°N and further north it never sets; further south the end of the handle dips briefly below the horizon. The two end stars of the bowl point to Polaris, and the curve of the handle leads to Arcturus.",
+    "tip": "Look north for a big ladle shape, low on the horizon or high overhead depending on the season."
+   },
+   "UMi": {
+    "name": "Ursa Minor",
+    "info": "The 'Little Dipper', with Polaris at the tip of its handle. Its stars are faint, so from a city you'll only see two or three of them.",
+    "tip": "Find Polaris: due north, as many degrees above the horizon as your latitude (about 41° in Istanbul, about 52° in Berlin)."
+   },
+   "Cas": {
+    "name": "Cassiopeia",
+    "info": "An unmistakable 'W' (or 'M') shape on the opposite side of Polaris from the Big Dipper; from mid-northern latitudes it never sets either. The Double Cluster, M52, M103 and the ET Cluster are here.",
+    "tip": "From Polaris, go the same distance away from the Big Dipper."
+   },
+   "Cep": {
+    "name": "Cepheus",
+    "info": "Five stars that look like a child's drawing of a house. Delta Cephei is the prototype of the variable stars that astronomers use to measure cosmic distances.",
+    "tip": "Between Cassiopeia and Polaris, towards Cygnus."
+   },
+   "And": {
+    "name": "Andromeda",
+    "info": "A chain of stars running north-east from the corner of the Great Square of Pegasus; home of the famous Andromeda Galaxy (M31).",
+    "tip": "A two-pronged line of stars starting from the north-east corner of the Square of Pegasus (Alpheratz)."
+   },
+   "Per": {
+    "name": "Perseus",
+    "info": "The hero holding Medusa's head. Algol (the 'Demon Star') is here, and August's Perseid meteors radiate from this area.",
+    "tip": "East of Cassiopeia and north-west of Capella, an upside-down 'λ' shape."
+   },
+   "Ori": {
+    "name": "Orion",
+    "info": "King of the winter sky: red Betelgeuse and Bellatrix at the shoulders, blue Rigel and Saiph at the feet, and the three-star belt in the middle. The Orion Nebula in his sword is visible to the naked eye.",
+    "tip": "In winter, look south for an hourglass shape with three stars in a row across the middle; easy even from a city."
+   },
+   "Tau": {
+    "name": "Taurus",
+    "info": "The bull's V-shaped face is the Hyades cluster, its eye is orange Aldebaran, and the Pleiades (M45) ride on its back.",
+    "tip": "Extend Orion's belt to the north-west (up and to the right): you reach Aldebaran, then the Pleiades."
+   },
+   "Gem": {
+    "name": "Gemini",
+    "info": "The twins' 'heads' are the two bright stars Castor and Pollux; their bodies stretch towards Orion. December's Geminids, the richest meteor shower of the year, come from here.",
+    "tip": "Two bright stars side by side, north-east of Orion."
+   },
+   "Aur": {
+    "name": "Auriga",
+    "info": "A large pentagon led by bright Capella, containing three fine open clusters (M36, M37, M38).",
+    "tip": "On winter evenings, yellowish Capella and the pentagon it belongs to, high overhead."
+   },
+   "CMa": {
+    "name": "Canis Major",
+    "info": "Sirius, the brightest star in the night sky, is the 'Dog Star' of this constellation. From mid-northern latitudes it stays fairly low in the south.",
+    "tip": "Extend Orion's belt to the south-east (down and to the left): you'll land on Sirius."
+   },
+   "CMi": {
+    "name": "Canis Minor",
+    "info": "Little more than two stars: Procyon and Gomeisa. Procyon forms the Winter Triangle with Sirius and Betelgeuse.",
+    "tip": "Bright Procyon, east of Betelgeuse and north of Sirius."
+   },
+   "Leo": {
+    "name": "Leo",
+    "info": "One of the few constellations that really looks like its namesake: a backwards question mark (the 'Sickle') for the head and a triangle for the hindquarters. November's Leonid meteors come from here.",
+    "tip": "Let the bowl of the Big Dipper 'leak' downwards: the water drips onto Leo's back."
+   },
+   "Cnc": {
+    "name": "Cancer",
+    "info": "The faintest constellation of the zodiac, hard to make out from a city. The Beehive Cluster (M44) in the middle is wonderful in binoculars.",
+    "tip": "The faint area between Pollux in Gemini and Regulus in Leo."
+   },
+   "Vir": {
+    "name": "Virgo",
+    "info": "The second-largest constellation in the sky. Apart from bright Spica its stars are faint; its northern part holds the Virgo Cluster of thousands of galaxies.",
+    "tip": "'Arc to Arcturus, then speed on to Spica': follow the curve of the Big Dipper's handle."
+   },
+   "Boo": {
+    "name": "Boötes",
+    "info": "A kite or ice-cream-cone shape led by orange Arcturus.",
+    "tip": "Follow the curve of the Big Dipper's handle to Arcturus."
+   },
+   "CrB": {
+    "name": "Corona Borealis",
+    "info": "A graceful semicircle of stars; its brightest star, Alphecca, is the 'jewel in the crown'.",
+    "tip": "A small arc between Arcturus and Vega, closer to Arcturus."
+   },
+   "Her": {
+    "name": "Hercules",
+    "info": "Known for the 'Keystone', a quadrilateral at its centre; the famous Hercules Cluster (M13) sits on its western side.",
+    "tip": "A faint quadrilateral between Vega and Arcturus, closer to Vega."
+   },
+   "Lyr": {
+    "name": "Lyra",
+    "info": "Small but rich: brilliant Vega, the Double Double and the Ring Nebula (M57).",
+    "tip": "Blue-white Vega shining overhead on summer evenings, with a small parallelogram right next to it."
+   },
+   "Cyg": {
+    "name": "Cygnus",
+    "info": "A swan flying along the Milky Way, also called the 'Northern Cross'. Its tail is Deneb and its beak is the colourful double star Albireo.",
+    "tip": "A large cross along the Milky Way, starting from Deneb, the corner of the Summer Triangle."
+   },
+   "Aql": {
+    "name": "Aquila",
+    "info": "Bright Altair with a star on either side; the flying eagle's body lies in the Milky Way.",
+    "tip": "Altair, at the southern corner of the Summer Triangle."
+   },
+   "Sge": {
+    "name": "Sagitta",
+    "info": "One of the smallest constellations, shaped exactly like an arrow. The cluster M71 and the Dumbbell Nebula (M27) are nearby.",
+    "tip": "A small arrow between Altair and Albireo, closer to Altair."
+   },
+   "Del": {
+    "name": "Delphinus",
+    "info": "A cute dolphin made of a small diamond and a tail.",
+    "tip": "About 15° north-east of Altair; jumps out at you under a dark sky."
+   },
+   "Sco": {
+    "name": "Scorpius",
+    "info": "One of the rare constellations that really looks like its namesake: the red heart Antares and a curling tail. From mid-northern latitudes it skims the southern horizon on summer evenings.",
+    "tip": "In summer, low in the south: red Antares and the tail curving down from it."
+   },
+   "Sgr": {
+    "name": "Sagittarius (the Teapot)",
+    "info": "Its bright stars draw a teapot, and the 'steam' rising from the spout is the centre of the Milky Way. Some of the finest nebulae are here: the Lagoon, the Trifid and the Omega.",
+    "tip": "In summer, a teapot shape above the southern horizon, east of Scorpius."
+   },
+   "Oph": {
+    "name": "Ophiuchus",
+    "info": "The healer holding the serpent; large but sparse. It contains many globular clusters (M10, M12 and more).",
+    "tip": "South of Hercules, north of Scorpius; Rasalhague marks the head."
+   },
+   "Peg": {
+    "name": "Pegasus",
+    "info": "The four-star 'Great Square of Pegasus' is the signpost of the autumn sky. The cluster M15 sits at the horse's nose.",
+    "tip": "On autumn evenings, look south-east or overhead for a large, empty square."
+   },
+   "Ari": {
+    "name": "Aries",
+    "info": "A small kink of a few stars; in antiquity it marked the start of spring.",
+    "tip": "Between the Pleiades and the Square of Pegasus: the pair Hamal and Sheratan."
+   },
+   "Psc": {
+    "name": "Pisces",
+    "info": "A long 'V' of faint stars; the ring shape at its western end is the Circlet asterism. Needs a dark sky.",
+    "tip": "South and east of the Square of Pegasus."
+   },
+   "Aqr": {
+    "name": "Aquarius",
+    "info": "The water carrier, with a small Y-shaped 'Water Jar' in the middle. The Helix Nebula and the Saturn Nebula are here.",
+    "tip": "South-west of the Square of Pegasus, in the south on autumn evenings."
+   },
+   "Cap": {
+    "name": "Capricornus",
+    "info": "A wide triangle or 'smile' shape; the double star Algedi can be split with the naked eye.",
+    "tip": "About 25–30° south-southeast of Altair, in the south on autumn evenings."
+   },
+   "Dra": {
+    "name": "Draco",
+    "info": "A long dragon winding between the two bears; its head is a four-star quadrilateral near Vega.",
+    "tip": "Find the small quadrilateral of the dragon's head north of Vega, then follow the body northwards."
+   },
+   "Lib": {
+    "name": "Libra",
+    "info": "Stars once counted as the claws of the Scorpion; binoculars easily split Zubenelgenubi into two stars.",
+    "tip": "Between Spica and Antares."
+   },
+   "Crv": {
+    "name": "Corvus",
+    "info": "A small four-star trapezium, easy to spot in the south on spring evenings.",
+    "tip": "A small sail shape west-southwest of Spica."
+   },
+   "Com": {
+    "name": "Coma Berenices",
+    "info": "The hair Queen Berenice sacrificed to the gods; it is actually a nearby open cluster (Mel 111). Hundreds of galaxies lie in this area.",
+    "tip": "Between Denebola (Leo's tail) and Arcturus: a dusty sprinkle of stars under a dark sky."
+   }
+  }
+ },
+ "showers": {
+  "quadrantids": {
+   "name": "Quadrantid",
+   "parent": "2003 EH1 (asteroid)"
+  },
+  "lyrids": {
+   "name": "Lyrid",
+   "parent": "Comet C/1861 G1 Thatcher"
+  },
+  "eta-aquariids": {
+   "name": "Eta Aquariid",
+   "parent": "Halley's Comet"
+  },
+  "s-delta-aquariids": {
+   "name": "Southern Delta Aquariid",
+   "parent": "96P/Machholz"
+  },
+  "perseids": {
+   "name": "Perseid",
+   "parent": "109P/Swift-Tuttle"
+  },
+  "draconids": {
+   "name": "Draconid",
+   "parent": "21P/Giacobini-Zinner"
+  },
+  "orionids": {
+   "name": "Orionid",
+   "parent": "Halley's Comet"
+  },
+  "s-taurids": {
+   "name": "Southern Taurid",
+   "parent": "2P/Encke (slow fireballs)"
+  },
+  "n-taurids": {
+   "name": "Northern Taurid",
+   "parent": "2P/Encke (slow fireballs)"
+  },
+  "leonids": {
+   "name": "Leonid",
+   "parent": "55P/Tempel-Tuttle"
+  },
+  "geminids": {
+   "name": "Geminid",
+   "parent": "3200 Phaethon (asteroid)"
+  },
+  "ursids": {
+   "name": "Ursid",
+   "parent": "8P/Tuttle"
+  }
+ }
+}

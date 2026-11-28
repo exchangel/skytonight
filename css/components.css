@@ -14,11 +14,9 @@
   max-width: var(--page-max);
   margin: 0 auto;
   padding: calc(10px + env(safe-area-inset-top)) var(--gutter) 10px;
-  background: linear-gradient(180deg, var(--bg) 55%, transparent);
+  background: var(--bg);
 }
-.brand { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-family: var(--font-display); font-size: 1.05rem; letter-spacing: -0.02em; }
-.brand strong { font-weight: 750; }
-.brand img { border-radius: 8px; }
+.brand { color: var(--text); text-decoration: none; font-family: var(--font-display); font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; }
 .location-btn {
   display: inline-flex;
   align-items: center;
@@ -28,15 +26,13 @@
   margin-left: auto;
   padding: 0 14px 0 10px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
 }
 .location-btn .icon { width: 18px; height: 18px; color: var(--accent); }
-.loc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; font-weight: 600; }
+.loc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; font-weight: 550; }
 .loc-bortle { font-size: 0.72rem; color: var(--text-dim); padding: 1px 6px; border-radius: 999px; background: var(--accent-soft); }
 .topbar-actions { display: flex; gap: 8px; }
 
@@ -57,20 +53,7 @@
 .banner span { flex: 1; }
 
 /* ============================== Bu gece kartı ============================== */
-.tonight { position: relative; overflow: hidden; padding: 22px; }
-.tonight::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(140deg, var(--tone, var(--accent)), transparent 45%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0.8;
-}
+.tonight { position: relative; padding: 22px; }
 .tone-border-good { --tone: var(--good); }
 .tone-border-ok { --tone: var(--ok); }
 .tone-border-bad { --tone: var(--bad); }
@@ -86,16 +69,14 @@
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: conic-gradient(currentColor calc(var(--score, 0) * 1%), rgba(255, 255, 255, 0.08) 0);
-  box-shadow: 0 0 48px -6px currentColor;
+  background: conic-gradient(currentColor calc(var(--score, 0) * 1%), var(--surface-2) 0);
 }
-.orb::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--surface-solid); }
-.orb-score { position: relative; font-family: var(--font-display); font-size: 2.1rem; font-weight: 750; color: var(--text); font-variant-numeric: tabular-nums; }
+.orb::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: var(--surface); }
+.orb-score { position: relative; font-family: var(--font-display); font-size: 2.1rem; font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; }
 .orb-symbol { position: absolute; bottom: 14px; font-size: 0.8rem; font-weight: 700; }
-.orb.tone-none { box-shadow: none; }
 
-.eyebrow { color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-.status-title { font-size: 1.85rem; font-weight: 760; margin: 2px 0 4px; }
+.eyebrow { color: var(--text-dim); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 550; }
+.status-title { font-size: 1.75rem; font-weight: 650; margin: 2px 0 4px; }
 .status-sub { color: var(--text); font-size: 0.98rem; }
 .status-summary { color: var(--text-dim); font-size: 0.9rem; margin-top: 6px; }
 
@@ -108,16 +89,16 @@
   gap: 10px;
   margin: 18px 0 0;
 }
-.facts > div { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
-.facts dt { color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
-.facts dd { margin: 2px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+.facts > div { background: var(--surface-2); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+.facts dt { color: var(--text-dim); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px; }
+.facts dd { margin: 2px 0 0; font-weight: 550; font-variant-numeric: tabular-nums; }
 .facts dd small { display: block; font-weight: 400; color: var(--text-dim); font-size: 0.78rem; }
 .facts.compact { margin-top: 14px; }
 
 .subscores { display: grid; gap: 12px; margin-top: 18px; }
 .subscore-head { display: flex; justify-content: space-between; font-size: 0.88rem; }
 .subscore-head strong { font-variant-numeric: tabular-nums; }
-.bar { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.07); overflow: hidden; margin-top: 5px; }
+.bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin-top: 5px; }
 .bar-fill { display: block; height: 100%; border-radius: inherit; transition: width 0.5s ease; }
 .subscore-hint { color: var(--text-faint); font-size: 0.74rem; margin-top: 3px; }
 
@@ -155,9 +136,11 @@
 }
 .hour.twilight { opacity: 0.72; border-style: dashed; }
 .hour-time { font-size: 0.78rem; color: var(--text-dim); }
-.hour-score { font-size: 1.15rem; font-weight: 750; }
+.hour-score { font-size: 1.1rem; font-weight: 650; }
 .hour-cloud { font-size: 0.72rem; color: var(--text-dim); }
-.hour-moon { font-size: 0.8rem; color: var(--moon); min-height: 1em; }
+.hour-moon { min-height: 8px; display: grid; place-items: center; }
+.moon-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--moon); margin-right: 4px; vertical-align: middle; }
+.hour-moon .moon-dot { margin: 0; }
 
 /* ============================== 7 gecelik şerit ============================== */
 .nights { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: thin; }
@@ -174,15 +157,18 @@
   position: relative;
   transition: border-color 0.15s, transform 0.15s;
 }
-.night::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 6px; height: 3px; border-radius: 2px; background: var(--tone); opacity: 0.85; }
+.night::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 6px; height: 2px; border-radius: 1px; background: var(--tone); opacity: 0.9; }
 .night:hover { border-color: var(--border-strong); }
-.night.selected { border-color: var(--accent); background: var(--surface-2); box-shadow: 0 0 0 3px var(--accent-soft); }
+.night.selected { border-color: var(--accent); background: var(--surface-2); }
 .night.low-confidence { opacity: 0.62; }
 .night.low-confidence.selected { opacity: 1; }
-.night-day { font-weight: 650; font-size: 0.88rem; }
+.night-day { font-weight: 550; font-size: 0.88rem; }
 .night-date { color: var(--text-dim); font-size: 0.74rem; }
-.night-score { font-size: 1.3rem; font-weight: 760; font-variant-numeric: tabular-nums; }
-.night-moon { font-size: 0.95rem; margin-bottom: 6px; }
+.night-score { font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.night-moon { margin-bottom: 6px; color: var(--moon); }
+.night-moon .icon { width: 16px; height: 16px; }
+.icon.moon-phase { color: var(--moon); }
+.icon.moon-phase.inline { width: 14px; height: 14px; }
 
 /* ============================== Cisim kartları ============================== */
 .picks { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
@@ -222,8 +208,6 @@
   background: var(--surface);
   cursor: pointer;
   transition: border-color 0.15s, transform 0.15s, background 0.15s;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 .obj-card:hover { border-color: var(--border-strong); background: var(--surface-2); }
 .obj-card:active { transform: scale(0.99); }
@@ -233,17 +217,18 @@
 .obj-icon.big { width: 54px; height: 54px; border-radius: 16px; }
 .obj-icon.big .icon { width: 30px; height: 30px; }
 .obj-icon.kind-moon, .obj-icon.kind-planet { color: var(--moon); background: color-mix(in srgb, var(--moon) 12%, transparent); }
-.obj-icon.kind-star, .obj-icon.kind-double { color: #ffe3a3; background: rgba(255, 227, 163, 0.1); }
-.obj-icon.kind-nebula, .obj-icon.kind-planetary, .obj-icon.kind-snr { color: #c69bff; background: rgba(198, 155, 255, 0.12); }
+.obj-icon.kind-star, .obj-icon.kind-double { color: var(--sand); background: color-mix(in srgb, var(--sand) 10%, transparent); }
+.obj-icon.kind-nebula, .obj-icon.kind-planetary, .obj-icon.kind-snr { color: var(--lilac); background: color-mix(in srgb, var(--lilac) 11%, transparent); }
 :root[data-theme="red"] .obj-icon { color: var(--accent); background: var(--accent-soft); }
 .obj-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.obj-name { font-weight: 680; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.obj-name { font-weight: 600; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .obj-meta { color: var(--text-dim); font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .obj-pos { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--text); font-variant-numeric: tabular-nums; margin-top: 3px; }
 .obj-side { display: grid; justify-items: end; gap: 6px; }
-.photo-badge { font-size: 0.95rem; }
+.photo-badge { color: var(--text-dim); display: inline-grid; }
+.photo-badge .icon { width: 18px; height: 18px; }
 
-.level { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
+.level { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; }
 .level-easy { color: var(--good); background: var(--good-soft); }
 .level-moderate { color: var(--ok); background: var(--ok-soft); }
 .level-hard { color: var(--hard); background: color-mix(in srgb, var(--hard) 14%, transparent); }
@@ -259,19 +244,39 @@
 /* ============================== Olaylar ============================== */
 .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .event { display: flex; gap: 14px; padding: 14px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
-.event.imp-3 { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.event.imp-3 { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 .event.not-visible { opacity: 0.6; }
 .event-date { flex: none; width: 52px; height: 56px; border-radius: 12px; background: var(--surface-2); display: grid; place-content: center; text-align: center; line-height: 1.1; }
-.event-day { font-size: 1.3rem; font-weight: 760; font-variant-numeric: tabular-nums; }
+.event-day { font-size: 1.25rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .event-month { font-size: 0.72rem; color: var(--text-dim); text-transform: uppercase; }
-.event-body h3 { font-size: 0.98rem; font-weight: 680; display: flex; gap: 6px; align-items: baseline; }
+.event-body { min-width: 0; flex: 1; }
+.event-body h3 { font-size: 0.98rem; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.event-icon { display: inline-grid; color: var(--accent); flex: none; }
+.event-icon .icon { width: 18px; height: 18px; }
 .event-when { color: var(--accent); font-size: 0.8rem; margin: 2px 0 4px; }
 .event-text { color: var(--text-dim); font-size: 0.86rem; }
+.remind-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.remind-btn .icon { width: 15px; height: 15px; }
+.remind-btn:hover { color: var(--text); border-color: var(--accent); }
+.remind-btn.on { color: var(--accent-ink); background: var(--accent); border-color: transparent; }
 
 /* ============================== Panel (sheet) ============================== */
 .sheet-root { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
 .sheet-root.open { pointer-events: auto; }
-.sheet-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: fade 0.2s ease; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(8, 8, 12, 0.6); animation: fade 0.2s ease; }
 .sheet {
   position: absolute;
   left: 0;
@@ -283,9 +288,8 @@
   background: var(--surface-solid);
   border: 1px solid var(--border-strong);
   border-bottom: 0;
-  border-radius: 24px 24px 0 0;
+  border-radius: 20px 20px 0 0;
   padding: 18px var(--gutter) calc(24px + env(safe-area-inset-bottom));
-  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.5);
   animation: slide-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
   outline: none;
 }
@@ -312,6 +316,11 @@
 .setting { padding: 16px 0; border-top: 1px solid var(--border); }
 .setting h3 { font-size: 1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 .setting h3 .icon { color: var(--accent); }
+.setting-sub { font-size: 0.88rem; color: var(--text-dim); font-weight: 550; margin: 18px 0 8px; }
+.reminder-list { list-style: none; padding: 0; margin: 0 0 6px; display: grid; gap: 6px; }
+.reminder-list li { display: flex; align-items: center; gap: 10px; font-size: 0.88rem; padding: 6px 6px 6px 12px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.reminder-list li span { color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+.reminder-list li button { margin-left: auto; }
 .setting-locations { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .setting-location { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
 .setting-location small { display: block; color: var(--text-dim); font-size: 0.75rem; }
@@ -327,14 +336,14 @@
 .detail-head > div { flex: 1; min-width: 0; }
 .tabs { display: flex; gap: 6px; padding: 4px; border-radius: 999px; background: var(--surface-2); margin-bottom: 16px; }
 .tab { flex: 1; height: 38px; border-radius: 999px; border: 0; background: transparent; color: var(--text-dim); font-weight: 600; cursor: pointer; }
-.tab.active { background: var(--surface-solid); color: var(--text); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+.tab.active { background: var(--surface); color: var(--text); }
 .instruction { font-size: 1.12rem; line-height: 1.45; }
 .instruction strong { color: var(--accent); }
 .instruction-sub { color: var(--text-dim); font-size: 0.88rem; margin-top: 4px; }
 .detail-visuals { display: grid; gap: 14px; margin-top: 16px; }
-.detail-visuals figure { margin: 0; padding: 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.detail-visuals figure { margin: 0; padding: 12px; border-radius: var(--radius); background: var(--surface-2); }
 .detail-visuals figcaption { color: var(--text-faint); font-size: 0.74rem; text-align: center; margin-top: 6px; }
-.tip { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--border); }
+.tip { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); }
 .tip h4 { font-size: 0.86rem; margin-bottom: 4px; }
 .tip p { color: var(--text-dim); font-size: 0.9rem; }
 .info-text { font-size: 0.98rem; margin-bottom: 10px; }
@@ -355,7 +364,7 @@
 
 /* İrtifa grafiği */
 .alt-chart { display: block; width: 100%; height: auto; border-radius: 10px; background: color-mix(in srgb, var(--accent) 7%, transparent); }
-.chart-dark { fill: rgba(2, 4, 12, 0.55); }
+.chart-dark { fill: rgba(5, 5, 10, 0.4); }
 .chart-late { fill: rgba(0, 0, 0, 0.35); }
 .chart-grid { stroke: var(--border); stroke-width: 1; }
 .chart-grid.horizon { stroke: var(--border-strong); stroke-width: 1.5; }
@@ -370,14 +379,12 @@
 .chart-now-label { fill: var(--text-dim); font-size: 11px; }
 
 /* Karşılama kartı */
-.welcome-card { text-align: center; padding: 36px 22px; display: grid; gap: 14px; justify-items: center; }
-.welcome-card h1 { font-size: 1.7rem; }
+.welcome-card { text-align: center; padding: 40px 22px; display: grid; gap: 14px; justify-items: center; }
+.welcome-card h1 { font-size: 1.6rem; font-weight: 650; }
 .welcome-card p { max-width: 520px; color: var(--text-dim); }
-.welcome-art { width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
-.welcome-art .icon { width: 40px; height: 40px; }
 .welcome-card .row-actions { justify-content: center; }
 
-/* Bildirim tostu */
+/* Kısa mesaj (tost) */
 .toast {
   position: fixed;
   left: 50%;
@@ -386,18 +393,18 @@
   z-index: 60;
   padding: 10px 18px;
   border-radius: 999px;
-  background: var(--surface-solid);
+  background: var(--surface-2);
   border: 1px solid var(--border-strong);
-  box-shadow: var(--shadow);
   font-size: 0.88rem;
+  max-width: calc(100vw - 32px);
+  text-align: center;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s, transform 0.2s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-/* Kırmızı modda emojiler ve görseller de kırmızıya boyanır (renkli ışık gece görüşünü bozar). */
-:root[data-theme="red"] .emoji,
+/* Kırmızı modda görseller de kırmızıya boyanır (renkli ışık gece görüşünü bozar). */
 :root[data-theme="red"] img {
   filter: grayscale(1) sepia(1) saturate(10) hue-rotate(-40deg) brightness(0.7);
 }
@@ -432,14 +439,15 @@
   .tonight { padding: 28px; }
   .orb { --size: 116px; }
   .orb-score { font-size: 2.6rem; }
-  .status-title { font-size: 2.2rem; }
+  .status-title { font-size: 2.05rem; }
   .nights { display: grid; grid-template-columns: repeat(7, 1fr); overflow: visible; }
 }
 @keyframes pop { from { transform: translate(-50%, -46%); opacity: 0; } to { transform: translate(-50%, -50%); opacity: 1; } }
 
-/* Telefon genişliğinde logo yazısı gizlenir; konum adına yer kalır. */
+/* Telefon genişliğinde site adı gizlenir; konum adına yer kalır. */
 @media (max-width: 440px) {
-  .brand span { display: none; }
+  .brand { display: none; }
+  .location-btn { margin-left: 0; margin-right: auto; }
   .loc-name { max-width: 46vw; }
 }
 

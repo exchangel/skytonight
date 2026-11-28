@@ -1,16 +1,17 @@
 /**
- * format.js — Türkçe tarih/saat/sayı biçimlendirme ve saat dilimi yardımcıları.
+ * format.js — Tarih/saat/sayı biçimlendirme ve saat dilimi yardımcıları.
+ * Ekrana yazılan biçimler seçili dile göre değişir (i18n.js).
  *
  * Kural: Program içinde bütün anlar UTC tabanlı `Date` nesneleri olarak dolaşır.
  * Ekrana yazarken her zaman GÖZLEM KONUMUNUN saat dilimine (ör. "Europe/Istanbul")
  * çevrilir. Böylece başka şehirde/ülkede olan bir arkadaş da kendi yerel saatini görür,
- * bildirim betiği de (GitHub sunucusu UTC'de çalışsa bile) doğru saati yazar.
+ * e-posta betiği de (GitHub sunucusu UTC'de çalışsa bile) doğru saati yazar.
  *
  * "Gece anahtarı" (nightKey): "2026-10-20" biçiminde, gecenin BAŞLADIĞI akşamın
  * yerel tarihi. 21 Ekim 02:00'deki gözlem, "2026-10-20" gecesine aittir.
  */
 
-const LOCALE = 'tr-TR';
+import { getLang, getLocale, t } from './i18n.js';
 
 /** Intl nesneleri pahalıdır; aynı ayarları tekrar tekrar oluşturmamak için önbellek. */
 const formatterCache = new Map();
@@ -121,7 +122,7 @@ export function nightNoon(key, timeZone) {
 /** "22:30" */
 export function formatTime(date, timeZone) {
   if (!date) return '—';
-  return getFormatter(LOCALE, timeZone, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date);
+  return getFormatter(getLocale(), timeZone, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(date);
 }
 
 /**
@@ -138,31 +139,42 @@ function locativeSuffix(n) {
   return TENS_LOCATIVE[n / 10];
 }
 
-/** "22:30'da", "21:40'ta", "23:00'te" — tam saatlerde saat, diğerlerinde dakika okunur. */
+/**
+ * "Saat şu kaçta" ifadesi. Türkçe: "22:30'da", "21:40'ta", "23:00'te" — tam saatlerde saat,
+ * diğerlerinde dakika okunur. İngilizce "At 22:30,", Almanca "Um 22:30".
+ */
 export function formatTimeAt(date, timeZone) {
   const text = formatTime(date, timeZone);
+  if (getLang() !== 'tr') return t('time.at', { time: text });
   const [h, m] = text.split(':').map(Number);
   return `${text}'${locativeSuffix(m === 0 ? h : m)}`;
 }
 
-/** "21 Ekim Çarşamba" */
+/** "21 Ekim Çarşamba" / "Wednesday 21 October" */
 export function formatDate(date, timeZone) {
-  return getFormatter(LOCALE, timeZone, { day: 'numeric', month: 'long', weekday: 'long' }).format(date);
+  return getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'long', weekday: 'long' }).format(date);
 }
 
 /** "21 Ekim 2027" */
 export function formatDateLong(date, timeZone) {
-  return getFormatter(LOCALE, timeZone, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+  return getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
 
 /** "21 Eki" */
 export function formatDayMonth(date, timeZone) {
-  return getFormatter(LOCALE, timeZone, { day: 'numeric', month: 'short' }).format(date);
+  return getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'short' }).format(date);
+}
+
+/** Takvim yaprağı için gün ve ay ayrı ayrı: { day: "21", month: "Eki" }. */
+export function dayMonthParts(date, timeZone) {
+  const parts = getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'short' }).formatToParts(date);
+  const get = (type) => (parts.find((p) => p.type === type) || {}).value || '';
+  return { day: get('day'), month: get('month').replace(/\.$/, '') };
 }
 
 /** "Çar" */
 export function formatWeekdayShort(date, timeZone) {
-  return getFormatter(LOCALE, timeZone, { weekday: 'short' }).format(date);
+  return getFormatter(getLocale(), timeZone, { weekday: 'short' }).format(date);
 }
 
 /** Gece anahtarını okunur yapar: "20 Ekim Salı gecesi" gibi metinler için. */
@@ -170,33 +182,29 @@ export function formatNightKey(key, timeZone) {
   return formatDate(nightNoon(key, timeZone), timeZone);
 }
 
-/** 320 → "5 sa 20 dk" */
+/** 320 → "5 sa 20 dk" / "5 h 20 min" */
 export function formatDuration(minutes) {
   if (minutes == null || !Number.isFinite(minutes)) return '—';
   const m = Math.max(0, Math.round(minutes));
-  const h = Math.floor(m / 60);
-  const rest = m % 60;
-  if (h === 0) return `${rest} dk`;
-  if (rest === 0) return `${h} sa`;
-  return `${h} sa ${rest} dk`;
+  return t('duration', { h: Math.floor(m / 60), m: m % 60 });
 }
 
-/** Türkçe ondalık virgülüyle sayı: 3.5 → "3,5" */
+/** Dile uygun ondalık ayırıcıyla sayı: 3.5 → "3,5" (tr, de) ya da "3.5" (en) */
 export function formatNumber(value, maximumFractionDigits = 1) {
   if (value == null || !Number.isFinite(value)) return '—';
-  return new Intl.NumberFormat(LOCALE, { maximumFractionDigits }).format(value);
+  return new Intl.NumberFormat(getLocale(), { maximumFractionDigits }).format(value);
 }
 
-/** Yüzde: 0.42 → "%42" (Türkçede yüzde işareti başa gelir). */
+/** Yüzde: 0.42 → "%42" (tr), "42%" (en), "42 %" (de). */
 export function formatPercent(fraction) {
   if (fraction == null || !Number.isFinite(fraction)) return '—';
-  return `%${Math.round(fraction * 100)}`;
+  return t('percent', { n: Math.round(fraction * 100) });
 }
 
 /** Işık yılı mesafesini okunur yazar: 2500000 → "2,5 milyon ışık yılı" */
 export function formatLightYears(ly) {
   if (!ly) return null;
-  if (ly >= 1e9) return `${formatNumber(ly / 1e9, 1)} milyar ışık yılı`;
-  if (ly >= 1e6) return `${formatNumber(ly / 1e6, 1)} milyon ışık yılı`;
-  return `${formatNumber(ly, 0)} ışık yılı`;
+  if (ly >= 1e9) return t('ly.billion', { n: formatNumber(ly / 1e9, 1) });
+  if (ly >= 1e6) return t('ly.million', { n: formatNumber(ly / 1e6, 1) });
+  return t('ly', { n: formatNumber(ly, 0) });
 }
