@@ -11,7 +11,7 @@
  * olur, yıldızlar titrer ("seeing" kötüleşir) ve gezegen ayrıntısı kaybolur.
  *
  * Hava kalitesi API'sinden aerosol optik derinliği ve toz da alınır (Sahra tozu
- * Türkiye'de şeffaflığı ciddi düşürür). Bu ikinci istek başarısız olursa sorun değil.
+ * Akdeniz çevresinde şeffaflığı ciddi düşürür). Bu ikinci istek başarısız olursa sorun değil.
  */
 
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';

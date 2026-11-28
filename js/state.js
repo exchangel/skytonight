@@ -22,6 +22,7 @@ export const DEFAULT_PREFS = {
   list: { category: 'all', onlyVisible: true, sort: 'best' },
   notify: { name: '', email: '', threshold: 75 },
   reminders: [], // [{ id, time (ISO), title }] — e-postayla hatırlatılacak olaylar
+  subscription: { token: '', email: '', settings: null }, // abonelik sunucusundaki kayıt
 };
 
 export function loadPrefs() {
@@ -39,6 +40,7 @@ export function loadPrefs() {
       notify: { ...DEFAULT_PREFS.notify, ...notify },
       customEquipment: { ...DEFAULT_PREFS.customEquipment, ...(saved.customEquipment || {}) },
       reminders: Array.isArray(saved.reminders) ? saved.reminders : [],
+      subscription: { ...DEFAULT_PREFS.subscription, ...(saved.subscription || {}) },
     };
   } catch {
     return structuredClone(DEFAULT_PREFS);
