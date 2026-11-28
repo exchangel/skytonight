@@ -10,18 +10,24 @@
  *  - Limit kadir kazancı ≈ 5·log10(D / 7mm)  (göz bebeği ~7 mm'ye göre topladığı ışık)
  */
 
-/** Hazır ekipmanlar. `omegon130` kullanıcının kendi teleskobu ve varsayılandır. */
+import { t } from './i18n.js';
+import { formatNumber } from './format.js';
+
+/**
+ * Hazır ekipmanlar. `omegon130` kullanıcının kendi teleskobu ve varsayılandır.
+ * `name` bir getter: seçili dile göre okunur ("Çıplak göz" / "Naked eye").
+ */
 export const EQUIPMENT_PRESETS = [
   {
     id: 'eye',
-    name: 'Çıplak göz',
-    short: 'Göz',
+    get name() { return t('eq.eye'); },
+    get short() { return t('eq.eye.short'); },
     kind: 'eye',
     aperture: 7,
   },
   {
     id: 'bino10x50',
-    name: 'Dürbün 10×50',
+    get name() { return t('eq.bino'); },
     short: '10×50',
     kind: 'binocular',
     aperture: 50,
@@ -30,7 +36,7 @@ export const EQUIPMENT_PRESETS = [
   },
   {
     id: 'refractor80',
-    name: '80 mm refraktör (80/600)',
+    get name() { return t('eq.refractor'); },
     short: '80 mm',
     kind: 'refractor',
     aperture: 80,
@@ -49,7 +55,7 @@ export const EQUIPMENT_PRESETS = [
   },
   {
     id: 'dob200',
-    name: '200 mm Dobson (200/1200)',
+    get name() { return t('eq.dobson'); },
     short: '200 mm',
     kind: 'dobson',
     aperture: 200,
@@ -72,7 +78,7 @@ export function resolveEquipment(id, custom) {
   if (id === 'custom' && custom && custom.aperture > 0) {
     return {
       id: 'custom',
-      name: `Özel teleskop (${custom.aperture}/${custom.focalLength || '?'})`,
+      name: t('eq.custom.named', { aperture: custom.aperture, focal: custom.focalLength || '?' }),
       short: `${custom.aperture} mm`,
       kind: 'telescope',
       aperture: Number(custom.aperture),
@@ -148,8 +154,8 @@ export function suggestEyepiece(eq, target) {
     return {
       fits,
       text: fits
-        ? `${eq.magnification}× büyütme, ${eq.fov}° görüş alanı. Dürbünü bir yere dayayarak titremeyi azalt.`
-        : `Cisim dürbünün ${eq.fov}° alanından bile büyük; çıplak gözle bütününe, dürbünle parçalarına bak.`,
+        ? t('ep.bino', { mag: eq.magnification, fov: eq.fov })
+        : t('ep.binoTooBig', { fov: eq.fov }),
     };
   }
 
@@ -158,28 +164,26 @@ export function suggestEyepiece(eq, target) {
   const low = views[0];
   const high = views[views.length - 1];
   const fmt = (v) => `${v.eyepiece} mm (${Math.round(v.magnification)}×)`;
+  const fmtDeg = (d) => formatNumber(d, 1);
 
   if (sizeDeg > low.fovDeg * 0.9) {
     return {
       fits: false,
-      text: `Cisim ${sizeDeg.toFixed(1)}°, en geniş alan ise ${low.fovDeg.toFixed(1)}°: görüş alanına sığmaz. `
-        + `${fmt(low)} ile gezin; bütününü görmek için dürbün daha iyi.`,
+      text: t('ep.tooBig', { size: fmtDeg(sizeDeg), fov: fmtDeg(low.fovDeg), low: fmt(low) }),
     };
   }
 
   if (HIGH_POWER_KINDS.has(target.kind) || (sizeDeg > 0 && sizeDeg < 4 / 60)) {
     const limit = maxUsefulMagnification(eq);
-    const barlow = high.magnification * 2 <= limit
-      ? ` 2× Barlow varsa ${Math.round(high.magnification * 2)}× denenebilir (yalnızca çok sakin havada).`
-      : '';
+    const barlow = high.magnification * 2 <= limit ? Math.round(high.magnification * 2) : null;
     return {
       fits: true,
-      text: `Önce ${fmt(low)} ile bul ve ortala, sonra ${fmt(high)} merceğe geç.${barlow}`,
+      text: t('ep.highPower', { low: fmt(low), high: fmt(high), barlow }),
     };
   }
 
   return {
     fits: true,
-    text: `${fmt(low)} en iyisi: geniş alan ve parlak görüntü. Küçük ayrıntı için ${fmt(high)} dene.`,
+    text: t('ep.lowPower', { low: fmt(low), high: fmt(high) }),
   };
 }

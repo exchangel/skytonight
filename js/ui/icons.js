@@ -23,6 +23,39 @@ export const ICONS = {
   refresh: svg('<path d="M20 11a8 8 0 0 0-14.3-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.5L20 16"/><path d="M20 20v-4h-4"/>'),
   sunset: svg('<path d="M4 18h16M7 14a5 5 0 0 1 10 0"/><path d="M12 3v4m0 0-2-2m2 2 2-2"/>'),
   info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+  mail: svg('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'),
+  check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+};
+
+/**
+ * Ay evresi simgesi (emoji yerine). Kuzey yarımküreden görünüş: büyüyen Ay'ın sağı aydınlık.
+ * Aydınlık kısım, yarım daire + "terminatör" elipsinden oluşan tek bir yol olarak çizilir.
+ * @param {number} phaseAngle 0 = yeni ay, 90 = ilk dördün, 180 = dolunay, 270 = son dördün
+ */
+export function moonPhaseIcon(phaseAngle, cls = '') {
+  const a = ((phaseAngle % 360) + 360) % 360;
+  const r = 8;
+  const illum = (1 - Math.cos((a * Math.PI) / 180)) / 2; // aydınlık oran 0–1
+  const waxing = a < 180;
+  // Terminatör elipsinin yatay yarıçapı: yarım Ay'da 0, hilalde/şişkinde r'ye yaklaşır.
+  const rx = Math.abs(1 - 2 * illum) * r;
+  const outerSweep = waxing ? 1 : 0; // aydınlık kenar: büyürken sağ, küçülürken sol
+  const innerSweep = illum < 0.5 ? (waxing ? 0 : 1) : (waxing ? 1 : 0);
+  let lit = '';
+  if (illum > 0.985) lit = `<circle cx="12" cy="12" r="${r}" fill="currentColor" stroke="none"/>`;
+  else if (illum > 0.015) {
+    lit = `<path d="M12 ${12 - r} A${r} ${r} 0 0 ${outerSweep} 12 ${12 + r} A${rx.toFixed(2)} ${r} 0 0 ${innerSweep} 12 ${12 - r}Z" fill="currentColor" stroke="none"/>`;
+  }
+  return `<svg class="icon moon-phase ${cls}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>${lit}</svg>`;
+}
+
+/** Olay listesindeki simgeler. */
+export const EVENT_ICONS = {
+  meteor: svg('<path d="M4 4l10 10"/><path d="M8 3.5l7.5 7.5" opacity=".55"/><path d="M3.5 8l7.5 7.5" opacity=".55"/><circle cx="17" cy="17" r="3" fill="currentColor"/>'),
+  'eclipse-lunar': svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16a10 10 0 0 0 0-16z" fill="currentColor" stroke="none" opacity=".55"/>'),
+  'eclipse-solar': svg('<circle cx="12" cy="12" r="6.5"/><circle cx="14.5" cy="11" r="6.5" fill="currentColor" stroke="none" opacity=".6"/><path d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.9 4.9l1 1M18.1 18.1l1 1M4.9 19.1l1-1M18.1 5.9l1-1"/>'),
+  planet: svg('<circle cx="12" cy="12" r="5"/><path d="M3 15.5c3 2 15-3 18-7.5"/>'),
+  conjunction: svg('<circle cx="9" cy="12" r="3.6"/><circle cx="16.5" cy="10" r="2.2" fill="currentColor" stroke="none"/>'),
 };
 
 /** Gök cismi türlerine özel küçük simgeler. */

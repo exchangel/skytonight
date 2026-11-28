@@ -7,15 +7,16 @@
 import { esc, delegate } from './dom.js';
 import { ICONS } from './icons.js';
 import { openSheet, updateSheet, closeSheet } from './sheet.js';
-import { BORTLE_SCALE } from '../../core/visibility.js';
+import { BORTLE_LEVELS, bortleInfo } from '../../core/visibility.js';
+import { t } from '../../core/i18n.js';
 import { searchPlaces, getCurrentPosition, reverseGeocode, guessBortle, lightPollutionMapUrl } from '../services/geo.js';
 
 export function bortleOptions(selected) {
-  return BORTLE_SCALE.map((b) => `<option value="${b.level}"${b.level === selected ? ' selected' : ''}>${b.level} — ${esc(b.name)}</option>`).join('');
+  return BORTLE_LEVELS.map((level) => `<option value="${level}"${level === selected ? ' selected' : ''}>${level} — ${esc(bortleInfo(level).name)}</option>`).join('');
 }
 
 function savedList(prefs) {
-  if (!prefs.locations.length) return '<p class="empty small">Henüz kayıtlı konum yok.</p>';
+  if (!prefs.locations.length) return `<p class="empty small">${esc(t('loc.noSaved'))}</p>`;
   return `<ul class="saved-locations">${prefs.locations.map((l) => `
       <li><button class="saved-location${l.id === prefs.activeLocationId ? ' active' : ''}" data-action="pick-saved" data-id="${esc(l.id)}">
         ${ICONS.pin}<span><strong>${esc(l.name)}</strong><small>Bortle ${l.bortle} · ${l.lat.toFixed(2)}, ${l.lon.toFixed(2)}</small></span>
@@ -24,40 +25,40 @@ function savedList(prefs) {
 
 function listView(prefs, status = '') {
   return `
-    <h2 id="sheet-title">Konum seç</h2>
-    <button class="btn btn-primary wide" data-action="locate">${ICONS.locate}<span>Konumumu otomatik bul</span></button>
+    <h2 id="sheet-title">${esc(t('loc.title'))}</h2>
+    <button class="btn btn-primary wide" data-action="locate">${ICONS.locate}<span>${esc(t('loc.locate'))}</span></button>
     <p class="status-line" aria-live="polite">${esc(status)}</p>
     <label class="search">
       ${ICONS.search}
-      <input type="search" data-input="search" placeholder="Şehir ya da yer ara (ör. Eskişehir)" autocomplete="off" enterkeyhint="search">
+      <input type="search" data-input="search" placeholder="${esc(t('loc.searchPlaceholder'))}" aria-label="${esc(t('loc.searchPlaceholder'))}" autocomplete="off" enterkeyhint="search">
     </label>
     <ul class="search-results" data-results></ul>
-    <h3 class="sub-title">Kayıtlı konumlar</h3>
+    <h3 class="sub-title">${esc(t('loc.saved'))}</h3>
     ${savedList(prefs)}`;
 }
 
 function confirmView(p) {
-  const b = BORTLE_SCALE[p.bortle - 1];
+  const b = bortleInfo(p.bortle);
   return `
-    <h2 id="sheet-title">Konumu onayla</h2>
+    <h2 id="sheet-title">${esc(t('loc.confirmTitle'))}</h2>
     <p class="muted small">${p.lat.toFixed(3)}, ${p.lon.toFixed(3)}${p.detail ? ` · ${esc(p.detail)}` : ''}</p>
     <label class="field block">
-      <span>Konum adı</span>
+      <span>${esc(t('loc.name'))}</span>
       <input type="text" data-input="name" value="${esc(p.name)}" maxlength="40">
     </label>
     <label class="field block">
-      <span>Işık kirliliği (Bortle ölçeği)</span>
+      <span>${esc(t('loc.bortle'))}</span>
       <select data-input="bortle">${bortleOptions(p.bortle)}</select>
     </label>
     <p class="hint" data-bortle-hint>${esc(b.hint)}</p>
-    <p class="hint">Emin değil misin? <a href="${lightPollutionMapUrl(p.lat, p.lon)}" target="_blank" rel="noopener">Işık kirliliği haritasında bu noktaya bak</a>: renk sarı/turuncu ise 5–6, kırmızı/beyaz ise 7–9, yeşil/mavi ise 3–4 civarıdır.</p>
+    <p class="hint">${t('loc.mapHint', { link: `<a href="${lightPollutionMapUrl(p.lat, p.lon)}" target="_blank" rel="noopener">${esc(t('loc.mapLink'))}</a>` })}</p>
     <label class="toggle">
       <input type="checkbox" data-input="save" checked>
-      <span>Bu konumu kaydet</span>
+      <span>${esc(t('loc.save'))}</span>
     </label>
     <div class="row-actions">
-      <button class="btn btn-ghost" data-action="back">Geri</button>
-      <button class="btn btn-primary" data-action="confirm">Bu konumu kullan</button>
+      <button class="btn btn-ghost" data-action="back">${esc(t('common.back'))}</button>
+      <button class="btn btn-primary" data-action="confirm">${esc(t('loc.use'))}</button>
     </div>`;
 }
 
@@ -86,7 +87,7 @@ export function openLocationSheet(app) {
       showConfirm({ ...r, bortle: guessBortle(r.population) });
     },
     locate: async () => {
-      updateSheet(listView(app.prefs, 'Konum alınıyor…'));
+      updateSheet(listView(app.prefs, t('loc.locating')));
       try {
         const pos = await getCurrentPosition();
         const name = await reverseGeocode(pos.lat, pos.lon);
@@ -114,13 +115,13 @@ export function openLocationSheet(app) {
       const list = sheet.querySelector('[data-results]');
       if (!list) return;
       if (query.trim().length < 2) { list.innerHTML = ''; return; }
-      list.innerHTML = '<li class="muted small">Aranıyor…</li>';
+      list.innerHTML = `<li class="muted small">${esc(t('loc.searching'))}</li>`;
       try {
         lastResults = await searchPlaces(query);
         list.innerHTML = lastResults.length
           ? lastResults.map((r, i) => `<li><button class="search-result" data-action="pick-result" data-index="${i}">
               <strong>${esc(r.name)}</strong><small>${esc(r.detail)}</small></button></li>`).join('')
-          : '<li class="muted small">Sonuç bulunamadı.</li>';
+          : `<li class="muted small">${esc(t('loc.noResults'))}</li>`;
       } catch (err) {
         list.innerHTML = `<li class="muted small">${esc(err.message)}</li>`;
       }
@@ -131,6 +132,6 @@ export function openLocationSheet(app) {
   sheet.addEventListener('change', (event) => {
     if (event.target.dataset.input !== 'bortle') return;
     const hint = sheet.querySelector('[data-bortle-hint]');
-    if (hint) hint.textContent = BORTLE_SCALE[Number(event.target.value) - 1].hint;
+    if (hint) hint.textContent = bortleInfo(Number(event.target.value)).hint;
   });
 }

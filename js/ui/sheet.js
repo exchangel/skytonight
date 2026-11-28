@@ -4,6 +4,7 @@
  */
 
 import { ICONS } from './icons.js';
+import { t } from '../../core/i18n.js';
 
 let current = null;
 
@@ -29,7 +30,7 @@ export function openSheet(html, { className = '', onClose = null } = {}) {
     <div class="sheet-backdrop" data-sheet-close></div>
     <div class="sheet ${className}" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
       <div class="sheet-grip" aria-hidden="true"></div>
-      <button class="icon-btn sheet-close" data-sheet-close aria-label="Kapat">${ICONS.close}</button>
+      <button class="icon-btn sheet-close" data-sheet-close aria-label="${t('common.close')}">${ICONS.close}</button>
       <div class="sheet-body">${html}</div>
     </div>`;
   r.classList.add('open');

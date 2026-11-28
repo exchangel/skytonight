@@ -7,8 +7,8 @@
  *        ├─ saat saat: Güneş/Ay irtifası, parlak gezegen var mı, hava → hourScores()
  *        └─ summarizeNight(): iki alt skor, genel renk, özet, gerekçeler
  *
- * Hem tarayıcı (js/app.js) hem bildirim betiği (notifier/run.mjs) bu dosyayı kullanır;
- * böylece sitede gördüğün skorla telefonuna gelen bildirimdeki skor hep aynıdır.
+ * Hem tarayıcı (js/app.js) hem e-posta betiği (notifier/run.mjs) bu dosyayı kullanır;
+ * böylece sitede gördüğün skorla e-postadaki skor hep aynıdır.
  */
 
 import { Astronomy, makeObserver, nightWindow, moonInfo, bodyPosition, sunAltitude } from './astro.js';

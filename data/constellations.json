@@ -19,7 +19,7 @@
   },
   "featured": [
     { "id": "con:UMa", "con": "UMa", "name": "Büyükayı (Büyük Kepçe)", "ra": 12.0, "dec": 56, "patternMag": 3.3,
-      "info": "Yedi parlak yıldızı ünlü 'Büyük Kepçe'yi oluşturur. Türkiye'den hiç batmaz (kutup çevresi). Kasenin uç iki yıldızı Kutup Yıldızı'nı, sapının kavisi Arcturus'u gösterir.",
+      "info": "Yedi parlak yıldızı ünlü 'Büyük Kepçe'yi oluşturur. Türkiye'nin kuzeyinden neredeyse hiç batmaz; güneyde sapın ucu kısa süre ufkun altına iner. Kasenin uç iki yıldızı Kutup Yıldızı'nı, sapının kavisi Arcturus'u gösterir.",
       "tip": "Kuzey yönünde, mevsime göre ufka yakın ya da tepede büyük bir kepçe ara." },
     { "id": "con:UMi", "con": "UMi", "name": "Küçükayı", "ra": 15.6, "dec": 77, "patternMag": 4.4,
       "info": "Ucundaki Kutup Yıldızı ile 'Küçük Kepçe'. Sönük yıldızları yüzünden şehirde sadece iki-üç yıldızı görülür.",
@@ -115,7 +115,7 @@
       "info": "Büyükayı ile Küçükayı arasında kıvrılan uzun ejderha; başı Vega'nın yakınında dört yıldızlı bir dörtgen.",
       "tip": "Vega'nın kuzeyinde, Ejderha'nın başını oluşturan küçük dörtgeni bul, gövdeyi kuzeye doğru izle." },
     { "id": "con:Lib", "con": "Lib", "name": "Terazi", "ra": 15.2, "dec": -14, "patternMag": 3.3,
-      "info": "Eskiden Akrep'in kıskaçları sayılan yıldızlar; Zubenelgenubi çıplak gözle iki yıldıza ayrılır.",
+      "info": "Eskiden Akrep'in kıskaçları sayılan yıldızlar; Zubenelgenubi dürbünle kolayca iki yıldıza ayrılır.",
       "tip": "Spica ile Antares arasında." },
     { "id": "con:Crv", "con": "Crv", "name": "Karga", "ra": 12.4, "dec": -18, "patternMag": 3.0,
       "info": "Dört yıldızlı küçük bir yamuk; bahar akşamları güneyde kolayca seçilir.",

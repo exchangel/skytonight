@@ -1,165 +1,219 @@
-# 🔭 SkyTonight — Bu gece gözlem yapmalı mıyım?
+# SkyTonight
 
-Konumuna ve tarihe göre gecenin gözlem koşullarını hesaplayan, tek bakışta
-**🟢 yeşil / 🟡 sarı / 🔴 kırmızı** karar veren ve teleskobunla (ya da çıplak gözle)
-**neyi, ne zaman, hangi yönde** görebileceğini gösteren ücretsiz bir site.
-Çok iyi gecelerde telefonuna **ntfy** bildirimi ve **e-posta** gönderir.
+Teleskobu çıkarmaya değer mi, yoksa bu gece de mi bulutlu? Bu soruyu her akşam hava
+durumu uygulaması, Ay takvimi ve bir yıldız haritası arasında gidip gelerek cevaplamaktan
+sıkıldığım için bu siteyi yaptım.
+
+Konumunu seçiyorsun; site o gecenin bulutunu, nemini, rüzgarını, atmosferin ne kadar
+titrek olduğunu, Ay'ı ve ışık kirliliğini hesaba katıp 0–100 arası bir puan veriyor. Altında da
+elindeki ekipmanla neyi, saat kaçta ve hangi yöne bakarak görebileceğin yazıyor. İyi bir gece
+geldiğinde ya da hatırlatıcı kurduğun bir olayın günü geldiğinde e-posta atıyor.
+
+Site Türkçe, İngilizce ve Almanca. Dil, tarayıcının diline göre seçiliyor; Ayarlar'dan
+değiştirilebiliyor.
 
 <p align="center">
-  <img src="docs/mobil.jpg" width="260" alt="Mobil görünüm: bu gecenin skoru">
-  <img src="docs/detay.jpg" width="260" alt="Satürn detay paneli: yön tarifi, pusula ve irtifa grafiği">
+  <img src="docs/mobil.jpg" width="260" alt="Telefonda bu gecenin puanı">
+  <img src="docs/detay.jpg" width="260" alt="Satürn için yön tarifi ve irtifa grafiği">
 </p>
 
-## Özellikler
+## Neler yapıyor
 
-- **Gece skoru (0–100)** iki ayrı alt skorla:
-  - *Ay & Gezegenler*: bulut, atmosfer titreşimi (jet akımından tahmini seeing), rüzgar, çiğ
-  - *Derin uzay*: bulut, Ay ışığı, şeffaflık (nem, toz, ince bulut), ışık kirliliği, karanlık süre
-  - Dolunay gecesi gezegenler için harika, galaksiler için kötü olabilir; site bunu ayırt eder ve **nedenini** yazar.
-- **Saat saat şerit** ve **7 gecelik tahmin** (3+ gün sonrası "düşük güven" olarak işaretli).
-- **Görülebilecekler listesi**: Ay, gezegenler, 109 Messier cismi, seçilmiş parlak NGC'ler, çift yıldızlar,
-  parlak yıldızlar ve takımyıldızlar. Ekipmana göre filtrelenir: çıplak göz, 10×50 dürbün, 80 mm refraktör,
-  **Omegon N 130/920 EQ-2**, 200 mm Dobson ya da kendi teleskobun.
-- Her cisim için **Kolay / Orta / Zor / Görünmez** derecesi; ışık kirliliği, Ay ve yüksekliğe göre.
-- **Nasıl gözlemlerim?** "22:30'da Güneydoğuya (135°) dön, ufkun 35° üstüne bak (≈3,5 yumruk)", gökyüzü kubbesi,
-  gece boyunca irtifa grafiği, göz merceği önerisi, yıldızdan yıldıza bulma tarifi, EQ kundak ipucu.
-- **Astronomi bilgisi**: ne olduğu, uzaklığı, boyutu; gezegenlerde o geceki parlaklık, çap, evre ve halka eğimi.
-- **📷 Telefonla çekilebilir** etiketi: Ay ve parlak gezegenler için hava sakin ve açıksa.
-- **Yaklaşan olaylar**: tutulmalar (buradan görünüp görünmeyeceği dahil), meteor yağmurları (+ Ay'ın etkisi),
-  karşı konumlar, kavuşumlar, Merkür/Venüs uzanımları.
-- **Kırmızı gece modu**: gözün karanlığa alışmasını bozmaz.
-- **Konum**: otomatik bulma, şehir arama, birden çok konum kaydetme (her biri kendi ışık kirliliği değeriyle).
-- **PWA**: iPhone'da Safari → Paylaş → *Ana Ekrana Ekle* ile uygulama gibi açılır, çevrimdışı da çalışır.
+Puan aslında iki ayrı puandan geliyor, çünkü aynı gece gezegenler için harika, galaksiler için
+berbat olabilir. Dolunaylı ama sakin bir gecede Satürn'ün halkaları çok net görünür, ama
+Andromeda'yı unutman gerekir. Site bu farkı gösteriyor ve her puanın yanına nedenini yazıyor
+("Parlak Ay gecenin çoğunda gökyüzünde", "Jet akımı güçlü" gibi).
+
+Bunların dışında:
+
+- Gün batımından şafağa saat saat puan, önümüzdeki 7 gece için kısa bir tahmin şeridi.
+- Ay, gezegenler, 109 Messier cismi, seçilmiş NGC'ler, çift yıldızlar, parlak yıldızlar ve
+  takımyıldızlardan oluşan bir liste. Her biri seçtiğin ekipmana ve gökyüzüne göre Kolay / Orta /
+  Zor / Görünmez diye işaretleniyor. Hazır ekipmanlar: çıplak göz, 10×50 dürbün, 80 mm
+  refraktör, Omegon N 130/920 EQ-2 (benim teleskobum), 200 mm Dobson; kendi teleskobunu da
+  girebilirsin.
+- Bir cisme dokununca: "22:30'da Güneydoğuya dön, ufkun 35° üstüne bak (≈3,5 yumruk)" gibi bir
+  tarif, gökyüzü kubbesi, gece boyunca yükseklik grafiği, hangi göz merceğinin kullanılacağı ve
+  yıldızdan yıldıza nasıl bulunacağı.
+- Yaklaşan olaylar: tutulmalar (senin konumundan görünüp görünmeyeceğiyle birlikte), meteor
+  yağmurları ve o gece Ay'ın onları ne kadar bastıracağı, gezegenlerin karşı konumları,
+  Merkür ve Venüs uzanımları, Ay ile gezegenlerin yaklaşmaları. Her olayın altında "E-postayla
+  hatırlat" düğmesi var.
+- Kırmızı gece modu. Gözlem sırasında telefona baktığında gözünün karanlığa alışması bozulmasın
+  diye.
+- Telefonda Safari → Paylaş → Ana Ekrana Ekle ile uygulama gibi açılıyor, internet yokken de
+  son verilerle çalışıyor.
 
 ![Masaüstü görünüm](docs/masaustu.jpg)
 
-## Nasıl çalışıyor?
+## Veriler nereden geliyor
 
-| Parça | Kaynak |
+Gökyüzüyle ilgili her şey (gezegen ve Ay konumları, doğuş-batış saatleri, alacakaranlık,
+tutulmalar, karşı konumlar, kavuşumlar) [Astronomy Engine](https://github.com/cosinekitty/astronomy)
+ile doğrudan tarayıcında hesaplanıyor; bunun için internetten bir şey çekilmiyor. Testler
+sonuçları NASA JPL Horizons ve USNO değerleriyle karşılaştırıyor. Meteor yağmurlarının zirve
+tarihleri ve radyantları `data/meteor-showers.json` içinde sabit duruyor (IMO takvimi).
+
+İnternetten gelenler şunlar:
+
+| Ne | Nereden |
 |---|---|
-| Gezegen/Ay/yıldız konumları, doğuş-batış, alacakaranlık, tutulmalar | [Astronomy Engine](https://github.com/cosinekitty/astronomy) (NASA JPL ile doğrulanmış; testlerde JPL Horizons ve USNO ile karşılaştırılıyor) |
-| Hava tahmini (bulut katmanları, nem, çiy noktası, rüzgar, jet akımı) | [Open-Meteo](https://open-meteo.com) — ücretsiz, anahtarsız |
-| Toz/aerosol (şeffaflık) | Open-Meteo Air Quality |
-| Derin uzay kataloğu | [OpenNGC](https://github.com/mattiaverga/OpenNGC) + elle yazılmış Türkçe metinler |
-| Şehir arama / konum adı | Open-Meteo Geocoding, BigDataCloud |
+| Saatlik hava tahmini (bulut katmanları, nem, çiy noktası, rüzgar, 250 hPa jet akımı) | [Open-Meteo](https://open-meteo.com), anahtar gerektirmiyor |
+| Toz ve aerosol (şeffaflık için) | Open-Meteo Air Quality |
+| Şehir arama ve konum adı | Open-Meteo Geocoding, BigDataCloud |
+| Derin uzay kataloğu | [OpenNGC](https://github.com/mattiaverga/OpenNGC), üzerine elle yazılmış açıklamalar |
 
-Yapay zekâ kullanılmaz: bütün değerler kesin hesaplamadır. Sunucu yoktur: site GitHub Pages'te statik
-olarak durur, bildirimleri GitHub Actions her gün çalıştırır. **Tamamen bedava.**
+Sunucu yok. Site GitHub Pages'te duruyor, e-postaları her gün GitHub Actions gönderiyor; ikisi de
+ücretsiz. Site ile e-posta betiği aynı hesaplama kodunu (`core/`) kullandığı için e-postadaki
+puanla sitede gördüğün puan hep aynı.
 
-Site ve bildirim betiği aynı hesap kodunu (`core/`) kullanır; sitede gördüğün skorla telefonuna gelen
-skor her zaman aynıdır.
+### Puan nasıl hesaplanıyor
+
+Her saat için bulut, yağış ihtimali, jet akımı, rüzgar, çiğ, nem, toz, Ay ve Güneş'in
+yüksekliği 0 ile 1 arasında birer çarpana dönüşüyor. Bulut ve yağış kapı gibi çalışıyor:
+gökyüzü kapalıysa geri kalan her şey mükemmel olsa da puan düşük. Gecenin puanı, en iyi üç
+saatin ortalaması; sabaha karşı gelen birkaç bulutlu saat akşamki iyi pencereyi silmesin diye.
+
+Eşikleri Türkiye'nin iklimine göre ayarladım. Kışın jet akımı çoğu gece 120–180 km/s eser,
+gece nemi %75–85 olağandır. Bunlar gezegen ayrıntısını biraz azaltır ama gözlemi engellemez.
+İlk sürüm bunları fazla cezalandırıyordu ve açık bir kış gecesi bile 65'te kalıyordu; şimdi
+böyle bir gece 85–90 civarında çıkıyor. Işık kirliliği de puanı yalnızca hafifçe etkiliyor;
+şehirde hangi galaksinin kaybolduğuna cisim listesi ayrıca karar veriyor. Bütün eşikler
+`core/scoring.js` içinde, tek yerde.
 
 ## Kurulum
 
-### 1. Siteyi yayınla (GitHub Pages)
+### Siteyi yayınlamak
 
-1. Repo → **Settings → Pages → Build and deployment → Source: GitHub Actions** seç.
-2. `main` dalına her push'ta testler çalışır ve site yayınlanır.
-   Adres: `https://<kullanıcı-adın>.github.io/skytonight/`
+Repo → Settings → Pages → Build and deployment altında Source olarak **GitHub Actions** seç.
+Bundan sonra `main` dalına her push'ta testler çalışıyor, geçerse site
+`https://<kullanıcı-adın>.github.io/skytonight/` adresinde yayınlanıyor.
 
-### 2. Telefona bildirim (ntfy)
+### E-posta
 
-1. iPhone'a App Store'dan ücretsiz **ntfy** uygulamasını kur.
-2. Sitede **Ayarlar → Çok iyi gecelerde bildirim** bölümünde adını yaz, **Rastgele oluştur** ile bir kanal adı al.
-3. ntfy uygulamasında **+** → aynı kanal adına abone ol.
-4. Ayarlardaki **Satırı kopyala** düğmesiyle abone satırını kopyala.
+E-postalar bir Gmail hesabından gidiyor. Bunun için:
 
-> ⚠️ ntfy kanalları herkese açıktır; adı bilen herkes bildirimleri görebilir. Bu yüzden tahmin edilemez,
-> rastgele bir ad kullan. Konumun ve e-postan kodda değil, GitHub Secret'ta saklanır.
-
-### 3. Abone listesini GitHub'a ekle
-
-Repo → **Settings → Secrets and variables → Actions → New repository secret**
-
-- **Name:** `NOTIFY_SUBSCRIBERS`
-- **Secret:** kopyaladığın satırları köşeli parantez içinde, virgülle ayırarak yapıştır:
+1. Gmail hesabında 2 Adımlı Doğrulama açık olmalı. Sonra bir
+   [uygulama şifresi](https://myaccount.google.com/apppasswords) oluştur. Bu 16 harfli bir şifre;
+   normal Gmail şifren değil.
+2. Repo → Settings → Secrets and variables → Actions → New repository secret ile iki secret ekle:
+   `SMTP_USER` (Gmail adresin) ve `SMTP_PASS` (uygulama şifresi; aradaki boşluklar sorun değil).
+3. Sitede Ayarlar → E-posta bölümüne adını ve e-posta adresini yaz, eşiği seç. Alttaki satırı
+   kopyala.
+4. `NOTIFY_SUBSCRIBERS` adında bir secret daha oluştur ve kopyaladığın satırı köşeli parantez
+   içine yapıştır. Birden fazla kişi varsa satırları virgülle ayır:
 
 ```json
 [
-  {"name":"Ben","place":"Ev","lat":41.01,"lon":28.97,"bortle":7,"equipment":"omegon130","threshold":80,"until":2,"ntfy":"skytonight-ben-x8k2q7ab"},
-  {"name":"Arkadaşım","place":"Yazlık","lat":37.03,"lon":27.43,"bortle":4,"equipment":"eye","threshold":75,"email":"arkadas@ornek.com"}
+  {"name":"Ben","place":"Ev","lat":41.01,"lon":28.97,"bortle":7,"equipment":"omegon130","threshold":75,"until":2,"lang":"tr","email":"ben@ornek.com","remind":["meteor-geminids-2026"]},
+  {"name":"Anna","place":"Garten","lat":52.52,"lon":13.40,"bortle":6,"equipment":"eye","threshold":70,"lang":"de","email":"anna@example.com"}
 ]
 ```
 
-| Alan | Açıklama |
+Satırdaki alanlar:
+
+| Alan | Anlamı |
 |---|---|
 | `lat`, `lon` | Konum (zorunlu) |
-| `bortle` | Işık kirliliği 1 (çok karanlık) – 9 (şehir merkezi) |
+| `email` | E-postanın gideceği adres (zorunlu) |
+| `bortle` | Işık kirliliği, 1 (çok karanlık) ile 9 (şehir merkezi) arası |
 | `equipment` | `eye`, `bino10x50`, `refractor80`, `omegon130`, `dob200` |
-| `threshold` | Bildirim eşiği (varsayılan 80) |
-| `until` | En geç saat (ör. `2` = 02:00, `23` = 23:00, `null` = sabaha kadar) |
-| `ntfy` / `email` | En az biri gerekli |
+| `threshold` | Puan bu değeri geçince e-posta gelir (varsayılan 75) |
+| `until` | En geç saat: `2` = 02:00, `23` = 23:00, `null` = sabaha kadar |
+| `lang` | `tr`, `en` ya da `de`; yoksa Türkçe |
+| `remind` | Hatırlatıcı kurulan olayların kimlikleri (site doldurur) |
 
-Eşik aşılmasa bile o gece önemli bir olay (meteor zirvesi, tutulma, yakın kavuşum) varsa ve hava
-"idare eder" seviyesindeyse (≥ 50) de bildirim gelir.
+Konumun ve e-posta adresin kodda değil, GitHub Secret'ta duruyor; repo herkese açık olsa da
+kimse göremiyor.
 
-### 4. (İsteğe bağlı) E-posta
+### E-posta ne zaman gelir
 
-Gmail'de **2 Adımlı Doğrulama** açık olmalı. Sonra [uygulama şifresi](https://myaccount.google.com/apppasswords)
-oluştur ve iki secret daha ekle:
+İş akışı her gün 16:00 (TR) civarında çalışıyor ve her abone için şu üç durumdan birine bakıyor:
 
-- `SMTP_USER` → Gmail adresin
-- `SMTP_PASS` → 16 haneli uygulama şifresi (normal şifren değil)
+1. Bu gecenin puanı abonenin eşiğini geçiyorsa.
+2. Bu gece önemli bir olay varsa (parlak bir meteor yağmuru, tutulma, çok yakın bir kavuşum)
+   ve hava en azından idare ediyorsa (puan 50 ve üstü).
+3. Abonenin hatırlatıcı kurduğu bir olay bugün 16:00 ile yarın 16:00 arasındaysa. Bu durumda
+   hava kötü olsa bile e-posta gider: olayın açıklaması ve o gecenin puanı birlikte yazar. Gündüz
+   gerçekleşen olaylar (Güneş tutulması gibi) böylece bir gün önceden haber verilmiş oluyor.
 
-### 5. Test et
+Hatırlatıcılar hakkında bir not: site sunucusuz olduğu için düğmeye basmak tek başına yetmiyor.
+Düğme olayı Ayarlar'daki satıra ekliyor; o satırı GitHub'daki secret'a yeniden yapıştırınca
+hatırlatıcı aktif oluyor.
 
-**Actions → Gece bildirimi → Run workflow**
+### Deneme
 
-- `dry_run` açık: hiçbir şey göndermez, mesajları logda gösterir.
-- `dry_run` kapalı + `force` açık: eşiği yok sayıp gerçekten gönderir. Telefonuna gelirse kurulum tamam.
+Actions → Gece e-postası → Run workflow:
 
-Sonrasında iş akışı her gün **16:00 (TR)** civarında kendiliğinden çalışır.
+- `dry_run` açıkken hiçbir şey gönderilmiyor, e-postaların metni logda görünüyor.
+- `dry_run` kapalı, `force` açıkken eşik yok sayılıp herkese gerçekten gönderiliyor. E-posta
+  geldiyse kurulum tamam.
 
-> GitHub, public repolarda 60 gün boyunca hiç değişiklik olmazsa zamanlanmış işleri durdurabilir. İş akışı
-> bunu önlemek için kendini her gün "etkin" olarak işaretler; yine de durursa GitHub sana e-posta atar,
-> **Actions → Gece bildirimi → Enable workflow** ile tekrar açman yeterli.
+GitHub, herkese açık repolarda 60 gün hiç değişiklik olmazsa zamanlanmış işleri durdurabiliyor.
+İş akışı bunu önlemek için her çalıştığında kendini yeniden etkinleştiriyor; yine de durursa
+GitHub sana e-posta atıyor, Actions → Gece e-postası → Enable workflow ile tekrar açman yeterli.
 
-## Yerel geliştirme
+## Geliştirme
 
-Gereken: Node.js 20+ (testler ve bildirim betiği için). Site için derleme adımı yoktur.
+Node.js 20 ya da üstü gerekiyor (testler ve e-posta betiği için). Sitenin derleme adımı yok.
 
 ```bash
-npm install          # astronomy-engine + nodemailer
-npm test             # 44 test: astronomi doğruluğu, skor mantığı, görünürlük, olaylar
-npm run serve        # http://localhost:8000
-npm run notify:dry   # bildirim betiğini deneme modunda çalıştır (NOTIFY_SUBSCRIBERS gerekli)
+npm install
 ```
 
-Kataloğu yeniden üretmek için (yalnızca `data/src/` değişirse; Python 3 gerekir):
+```bash
+npm test
+```
+
+```bash
+npm run serve
+```
+
+Bu sonuncusu siteyi http://localhost:8000 adresinde açıyor. E-posta betiğini deneme modunda
+çalıştırmak için `NOTIFY_SUBSCRIBERS` ortam değişkenini ayarlayıp şunu kullan:
+
+```bash
+npm run notify:dry
+```
+
+`data/src/` altındaki katalog kaynaklarını değiştirirsen kataloğu yeniden üretmek gerekiyor
+(Python 3):
 
 ```bash
 python scripts/build_catalog.py
 ```
 
-### Klasör yapısı
+Klasörler kabaca şöyle:
 
 ```
-core/       Tarayıcı + Node ortak hesap kodu (DOM yok, saf fonksiyonlar)
-  astro.js       konumlar, gece penceresi, Ay
-  weather.js     Open-Meteo hava tahmini
-  scoring.js     gece skoru ve gerekçeler
-  visibility.js  ekipman + ışık kirliliği → Kolay/Orta/Zor/Görünmez
-  objects.js     "bu gece neler görülür" listesi
-  events.js      tutulma, meteor, karşı konum, kavuşum
-  night.js       bir gecenin bütün değerlendirmesi
-js/         Yalnızca tarayıcı: arayüz bileşenleri, tercihler, konum servisleri
-css/        Tasarım (tokens.css: renkler ve kırmızı gece modu)
-data/       Katalog, gezegen metinleri, takımyıldızlar, meteor yağmurları
-notifier/   Günlük bildirim betiği (GitHub Actions)
-scripts/    Katalog/ikon üretimi, geliştirme sunucusu
-tests/      node:test testleri
+core/         tarayıcı ve Node'un ortak kullandığı hesaplama kodu
+  locales/    arayüz metinleri (tr, en, de)
+js/           yalnızca tarayıcı: arayüz, tercihler, konum servisleri
+css/          görünüm; renkler tokens.css içinde
+data/         katalog, gezegen ve takımyıldız metinleri, meteor yağmurları
+  i18n/       gök cismi açıklamalarının İngilizce ve Almanca çevirileri
+notifier/     günlük e-posta betiği
+tests/        node:test testleri
 ```
 
-## Bilinen sınırlamalar
+Yeni bir arayüz metni eklerken önce `core/locales/tr.js`'e, sonra `en.js` ve `de.js`'e ekle; testler
+üç dosyanın aynı anahtarları taşıdığını kontrol ediyor. Gök cismi açıklamaları için de aynısı
+geçerli: `data/` altındaki Türkçe metne bir alan eklersen `data/i18n/` dosyalarına çevirisini
+eklemeyi unutma.
 
-- Hava tahmini kesin değildir; bulut saatleri kayabilir. Son karar için gökyüzüne bir de kendin bak.
-- Seeing (atmosfer titreşimi) jet akımı rüzgarından **tahmin** edilir; özel astronomi modelleri kadar ince değildir.
-- Işık kirliliği (Bortle) konum başına elle seçilir; Ayarlar'daki bağlantıyla haritadan bakabilirsin.
-- Kuyruklu yıldızlar ve ISS geçişleri henüz yok.
+## Bilinen eksikler
 
-## Lisans ve atıflar
+- Hava tahmini kesin değil; bulutlu saatler kayabiliyor. Son kararı gökyüzüne bakarak ver.
+- Seeing (atmosfer titreşimi) yalnızca jet akımından tahmin ediliyor. Özel astronomi
+  modelleri kadar ince değil.
+- Işık kirliliği her konum için elle seçiliyor. Emin değilsen konum panelindeki ışık kirliliği
+  haritası bağlantısına bak.
+- Kuyruklu yıldızlar ve ISS geçişleri yok.
+
+## Lisans
 
 - Kod: [MIT](LICENSE)
-- `data/catalog.json`, [OpenNGC](https://github.com/mattiaverga/OpenNGC) verisinden türetilmiştir ve
-  **CC-BY-SA 4.0** lisansı altındadır.
-- Hava: [Open-Meteo](https://open-meteo.com) (CC-BY 4.0) · Gökyüzü hesabı: [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT)
+- `data/catalog.json`, [OpenNGC](https://github.com/mattiaverga/OpenNGC) verisinden türetildi ve
+  **CC-BY-SA 4.0** lisansıyla dağıtılıyor.
+- Hava: [Open-Meteo](https://open-meteo.com) (CC-BY 4.0). Gökyüzü hesabı:
+  [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT).

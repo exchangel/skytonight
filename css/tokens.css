@@ -3,62 +3,64 @@
  * Bütün bileşenler renkleri buradan alır; "kırmızı gece modu" sadece bu değişkenleri
  * değiştirir. Kırmızı ışık, gözün karanlığa alışmasını (rodopsin) bozmaz: gözlem
  * sırasında telefona bakıp tekrar teleskoba döndüğünde sönük cisimleri kaybetmezsin.
+ *
+ * Palet: koyu, hafif mor-gri bir zemin üstünde pastel tonlar. Durum renkleri (iyi/orta/
+ * kötü) de pastel; ayrım yalnızca renge bırakılmaz, ✓ ~ ✕ işaretleri ayrıca gösterilir.
  */
 
 :root {
   color-scheme: dark;
 
-  --bg: #070a14;
-  --bg-deep: #03050b;
-  --surface: rgba(19, 25, 46, 0.66);
-  --surface-2: rgba(32, 41, 72, 0.55);
-  --surface-solid: #0f1528;
-  --border: rgba(150, 165, 220, 0.13);
-  --border-strong: rgba(150, 165, 220, 0.28);
+  --bg: #15161d;
+  --bg-deep: #111218;
+  --surface: #1b1c25;
+  --surface-2: #22232e;
+  --surface-solid: #1b1c25;
+  --border: rgba(225, 222, 245, 0.08);
+  --border-strong: rgba(225, 222, 245, 0.16);
 
-  --text: #eaeef9;
-  --text-dim: #a5aeca;
-  --text-faint: #6e799a;
+  --text: #ebe9f3;
+  --text-dim: #aaa8bb;
+  --text-faint: #737184;
 
-  --accent: #8d9fff;
-  --accent-strong: #6f82f7;
-  --accent-soft: rgba(141, 159, 255, 0.14);
+  --accent: #b8bdf2;       /* lavanta */
+  --accent-strong: #a9aeea;
+  --accent-ink: #1c1d2a;   /* accent üstündeki yazı */
+  --accent-soft: rgba(184, 189, 242, 0.12);
 
-  --good: #3ee39a;
-  --ok: #ffca52;
-  --bad: #ff6b6b;
-  --none: #7d879f;
-  --hard: #ff9f5a;
-  --good-soft: rgba(62, 227, 154, 0.13);
-  --ok-soft: rgba(255, 202, 82, 0.13);
-  --bad-soft: rgba(255, 107, 107, 0.13);
-  --none-soft: rgba(125, 135, 159, 0.12);
+  --good: #a6dcbf;         /* nane */
+  --ok: #f0d9a0;           /* tereyağı */
+  --bad: #efaeae;          /* gül */
+  --none: #8d8b9c;
+  --hard: #f2c4a2;         /* şeftali */
+  --good-soft: rgba(166, 220, 191, 0.12);
+  --ok-soft: rgba(240, 217, 160, 0.12);
+  --bad-soft: rgba(239, 174, 174, 0.12);
+  --none-soft: rgba(141, 139, 156, 0.12);
 
-  --moon: #ece6c8;
-  --sky-glow-1: rgba(88, 101, 242, 0.2);
-  --sky-glow-2: rgba(168, 85, 247, 0.12);
-  --star-opacity: 1;
+  --moon: #ece4c9;
+  --lilac: #d5bdf0;
+  --sand: #f1e2bd;
 
-  --radius-lg: 22px;
-  --radius: 16px;
+  --radius-lg: 18px;
+  --radius: 14px;
   --radius-sm: 10px;
-  --shadow: 0 12px 40px rgba(0, 0, 0, 0.38);
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --gutter: 16px;
-  --page-max: 1120px;
+  --page-max: 1040px;
 }
 
 :root[data-theme="red"] {
   --bg: #000;
   --bg-deep: #000;
-  --surface: rgba(38, 0, 0, 0.6);
-  --surface-2: rgba(58, 4, 2, 0.55);
+  --surface: #120201;
+  --surface-2: #1c0503;
   --surface-solid: #120201;
-  --border: rgba(255, 64, 44, 0.18);
-  --border-strong: rgba(255, 64, 44, 0.36);
+  --border: rgba(255, 64, 44, 0.16);
+  --border-strong: rgba(255, 64, 44, 0.32);
 
   --text: #ff4f40;
   --text-dim: #c9382c;
@@ -66,6 +68,7 @@
 
   --accent: #ff4f40;
   --accent-strong: #e23d2f;
+  --accent-ink: #000;
   --accent-soft: rgba(255, 79, 64, 0.12);
 
   /* Renk ayrımı kırmızı modda parlaklıkla yapılır; ✓ ~ ✕ sembolleri de ayrıca gösterilir. */
@@ -80,7 +83,6 @@
   --none-soft: rgba(107, 31, 24, 0.14);
 
   --moon: #ff6b5d;
-  --sky-glow-1: transparent;
-  --sky-glow-2: transparent;
-  --star-opacity: 0;
+  --lilac: #ff6b5d;
+  --sand: #ff6b5d;
 }
