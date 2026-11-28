@@ -9,7 +9,7 @@
  * Dosya listesini değiştirdiğinde CACHE sürümünü artır ki eski önbellek temizlensin.
  */
 
-const CACHE = 'skytonight-v1';
+const CACHE = 'skytonight-v2';
 const CDN_ASSETS = ['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/esm/astronomy.js'];
 const APP_SHELL = [
   './',
@@ -34,6 +34,10 @@ const APP_SHELL = [
   'js/ui/events-list.js',
   'js/ui/location-sheet.js',
   'js/ui/settings-sheet.js',
+  'core/i18n.js',
+  'core/locales/tr.js',
+  'core/locales/en.js',
+  'core/locales/de.js',
   'core/format.js',
   'core/directions.js',
   'core/equipment.js',
@@ -48,10 +52,8 @@ const APP_SHELL = [
   'data/planets.json',
   'data/constellations.json',
   'data/meteor-showers.json',
-  'icons/favicon.svg',
-  'icons/apple-touch-icon.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
+  'data/i18n/en.json',
+  'data/i18n/de.json',
 ];
 
 self.addEventListener('install', (event) => {

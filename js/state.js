@@ -18,8 +18,10 @@ export const DEFAULT_PREFS = {
   customEquipment: { aperture: 150, focalLength: 750, eyepieces: [25, 10] },
   untilHour: null, // null = sabaha kadar
   theme: 'dark', // 'dark' | 'red'
+  lang: null, // null = tarayıcının diline göre otomatik
   list: { category: 'all', onlyVisible: true, sort: 'best' },
-  notify: { name: '', ntfy: '', email: '', threshold: 80 },
+  notify: { name: '', email: '', threshold: 75 },
+  reminders: [], // [{ id, time (ISO), title }] — e-postayla hatırlatılacak olaylar
 };
 
 export function loadPrefs() {
@@ -28,12 +30,15 @@ export function loadPrefs() {
     if (!raw) return structuredClone(DEFAULT_PREFS);
     const saved = JSON.parse(raw);
     // Yeni sürümlerde eklenen alanlar eksik kalmasın diye varsayılanlarla birleştir.
+    // Eski sürümün ntfy alanı artık kullanılmıyor; atılır.
+    const { ntfy, ...notify } = saved.notify || {};
     return {
       ...structuredClone(DEFAULT_PREFS),
       ...saved,
       list: { ...DEFAULT_PREFS.list, ...(saved.list || {}) },
-      notify: { ...DEFAULT_PREFS.notify, ...(saved.notify || {}) },
+      notify: { ...DEFAULT_PREFS.notify, ...notify },
       customEquipment: { ...DEFAULT_PREFS.customEquipment, ...(saved.customEquipment || {}) },
+      reminders: Array.isArray(saved.reminders) ? saved.reminders : [],
     };
   } catch {
     return structuredClone(DEFAULT_PREFS);
@@ -51,22 +56,4 @@ export function savePrefs(prefs) {
 /** Kısa, benzersiz kimlik (konumlar için). */
 export function makeId() {
   return Math.random().toString(36).slice(2, 10);
-}
-
-/**
- * Tahmin edilmesi zor bir ntfy kanal adı üretir. ntfy kanalları herkese açıktır:
- * adı bilen herkes bildirimleri okuyabilir, bu yüzden rastgele bir ek şart.
- */
-export function randomTopic(name) {
-  const slug = (name || 'gozlem')
-    .toLowerCase()
-    .normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/ı/g, 'i')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 16) || 'gozlem';
-  const bytes = new Uint8Array(5);
-  crypto.getRandomValues(bytes);
-  const suffix = Array.from(bytes, (b) => b.toString(36).padStart(2, '0')).join('').slice(0, 8);
-  return `skytonight-${slug}-${suffix}`;
 }

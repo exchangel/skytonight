@@ -15,22 +15,15 @@
 
 import * as Astronomy from 'astronomy-engine';
 import { nightNoon } from './format.js';
+import { t } from './i18n.js';
 
 /** Gezegenler (Plüton hariç: 14,4 kadirle küçük teleskoplar için pratik değil). */
 export const PLANET_BODIES = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'];
 
-/** Gök cisimlerinin Türkçe adları. */
-export const BODY_NAMES_TR = {
-  Sun: 'Güneş',
-  Moon: 'Ay',
-  Mercury: 'Merkür',
-  Venus: 'Venüs',
-  Mars: 'Mars',
-  Jupiter: 'Jüpiter',
-  Saturn: 'Satürn',
-  Uranus: 'Uranüs',
-  Neptune: 'Neptün',
-};
+/** Gök cisminin seçili dildeki adı ('Saturn' → "Satürn"). */
+export function bodyName(body) {
+  return t(`body.${body}`);
+}
 
 /** Ekvator çapları (km) — açısal çap hesabı için. */
 const BODY_DIAMETERS_KM = {
@@ -144,31 +137,27 @@ export function nightWindow(key, observer, timeZone) {
 }
 
 /**
- * Ay evresi açısına göre Türkçe ad.
+ * Ay evresi açısına göre ad.
  * MoonPhase(): 0° yeni ay, 90° ilk dördün, 180° dolunay, 270° son dördün.
+ * Dördün ve dolunay gibi "anlık" evreler ±7° (yaklaşık ±14 saat) içinde kabul edilir.
  */
 export function moonPhaseName(angle) {
   const a = ((angle % 360) + 360) % 360;
-  if (a < 7 || a >= 353) return 'Yeni ay';
-  if (a < 83) return 'Büyüyen hilal';
-  if (a < 97) return 'İlk dördün';
-  if (a < 173) return 'Büyüyen şişkin ay';
-  if (a < 187) return 'Dolunay';
-  if (a < 263) return 'Küçülen şişkin ay';
-  if (a < 277) return 'Son dördün';
-  return 'Küçülen hilal';
-}
-
-/** Kuzey yarımkürede görünüşe uygun Ay emojisi. */
-export function moonPhaseEmoji(angle) {
-  const icons = ['🌑', '🌒', '🌓', '🌔', '🌕', '🌖', '🌗', '🌘'];
-  const a = ((angle % 360) + 360) % 360;
-  return icons[Math.round(a / 45) % 8];
+  let i;
+  if (a < 7 || a >= 353) i = 0;
+  else if (a < 83) i = 1;
+  else if (a < 97) i = 2;
+  else if (a < 173) i = 3;
+  else if (a < 187) i = 4;
+  else if (a < 263) i = 5;
+  else if (a < 277) i = 6;
+  else i = 7;
+  return t(`moon.phase.${i}`);
 }
 
 /**
  * Ay'ın evresi ve aydınlık oranı.
- * @returns {{phaseAngle:number, illumination:number, phaseName:string, emoji:string, waxing:boolean, ageDays:number}}
+ * @returns {{phaseAngle:number, illumination:number, phaseName:string, waxing:boolean, ageDays:number}}
  */
 export function moonInfo(date) {
   const phaseAngle = Astronomy.MoonPhase(date);
@@ -177,7 +166,6 @@ export function moonInfo(date) {
     phaseAngle,
     illumination: illum.phase_fraction,
     phaseName: moonPhaseName(phaseAngle),
-    emoji: moonPhaseEmoji(phaseAngle),
     waxing: phaseAngle < 180,
     ageDays: (phaseAngle / 360) * SYNODIC_MONTH_DAYS,
   };

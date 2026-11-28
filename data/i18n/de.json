@@ -1,0 +1,1086 @@
+{
+ "planets": {
+  "Moon": {
+   "name": "Mond",
+   "info": "Der einzige natürliche Begleiter der Erde, im Mittel 384.400 km entfernt. Am eindrucksvollsten ist im Teleskop der Terminator, die Grenze zwischen Licht und Schatten: Dort werfen Krater und Berge lange Schatten. Bei Vollmond fehlen die Schatten, die Oberfläche wirkt flach und blendend hell.",
+   "see": "Krater (Tycho, Kopernikus, Clavius), die dunklen „Meere“ (Lavaebenen), Gebirgszüge und die Schatten entlang des Terminators.",
+   "tip": "Das einfachste Ziel am Himmel. Wenn die Helligkeit blendet, hilft ein Mondfilter. Halt dein Handy ans Okular (afokal), dann gelingen tolle Fotos."
+  },
+  "Mercury": {
+   "name": "Merkur",
+   "info": "Der sonnennächste Planet. Er entfernt sich nie weit von der Sonne und ist deshalb nur tief in der Dämmerung zu sehen. Im Teleskop zeigt er ein kleines Scheibchen mit einer Phase wie der Mond.",
+   "see": "Ein kleines, helles Scheibchen und seine Phase (halb oder sichelförmig).",
+   "tip": "Schau um die größte Elongation herum etwa 45 Minuten nach Sonnenuntergang (oder vor Sonnenaufgang) von einem Platz mit freiem Horizont. Richte das Teleskop niemals in die Nähe der Sonne, solange sie über dem Horizont steht."
+  },
+  "Venus": {
+   "name": "Venus",
+   "info": "Nach dem Mond das hellste Objekt am Nachthimmel (der „Abend-“ bzw. „Morgenstern“). Ihre dichten Wolken verbergen die Oberfläche, aber sie zeigt Phasen wie der Mond; Galilei sah sie und wertete sie als Beleg dafür, dass die Planeten die Sonne umkreisen.",
+   "see": "Ein strahlend weißes Scheibchen mit Phase (Sichel, halb oder dreiviertel).",
+   "tip": "Beobachte sie in der Dämmerung, bevor der Himmel ganz dunkel ist: Sie blendet dann weniger und die Phase ist schärfer."
+  },
+  "Mars": {
+   "name": "Mars",
+   "info": "Der rote Planet. Um die Opposition herum (etwa alle 26 Monate), wenn er der Erde am nächsten kommt, zeigt das Teleskop die Polkappe und dunkle Oberflächenmerkmale; sonst ist er ein kleines, oranges Scheibchen.",
+   "see": "Ein oranges Scheibchen; nahe der Opposition eine weiße Polkappe und dunkle Gebiete wie Syrtis Major.",
+   "tip": "Ist das Scheibchen kleiner als 10 Bogensekunden, darfst du kaum Details erwarten. Warte auf Momente mit ruhiger Luft."
+  },
+  "Jupiter": {
+   "name": "Jupiter",
+   "info": "Der größte Planet des Sonnensystems: Rund 1.300 Erden hätten in ihm Platz. Ein 130-mm-Teleskop zeigt zwei deutliche Wolkenbänder, in ruhigen Nächten den Großen Roten Fleck und die vier großen Galileischen Monde (Io, Europa, Ganymed, Kallisto). Die Stellung der Monde ändert sich jede Nacht, sogar innerhalb von Stunden.",
+   "see": "Wolkenbänder und die Anordnung der vier Monde; mit etwas Glück der Große Rote Fleck oder der Schatten eines Mondes auf dem Planeten.",
+   "tip": "Erst mit dem 25-mm-Okular finden, dann zum 10 mm wechseln. Details zeigen sich in kurzen ruhigen Momenten, also geduldig weiterschauen."
+  },
+  "Saturn": {
+   "name": "Saturn",
+   "info": "Mit seinen Ringen der eindrucksvollste Anblick am Himmel, für viele der erste „Wow“-Moment am Teleskop. Mit 130 mm siehst du die Ringe, den größten Mond Titan und in ruhigen Nächten die Cassinische Teilung in den Ringen.",
+   "see": "Die Ringe, den Schatten des Planeten auf den Ringen und Titan (den gelblichen „Stern“ daneben).",
+   "tip": "Das 10-mm-Okular (92×) ist ideal. Die Neigung der Ringe ändert sich von Jahr zu Jahr: 2025 sahen wir sie fast genau von der Kante, in den folgenden Jahren öffnen sie sich wieder."
+  },
+  "Uranus": {
+   "name": "Uranus",
+   "info": "Genau an der Grenze der Sichtbarkeit mit bloßem Auge (5,7 mag). Ein Eisriese, der auf der Seite liegend rotiert; im Teleskop ein kleines, grünlich-blaues Scheibchen.",
+   "see": "Die grünlich-blaue Farbe und das winzige Scheibchen, die ihn von den Sternen unterscheiden.",
+   "tip": "Nutz zum Aufsuchen die Richtung und Höhe auf dieser Seite und dann eine Sternkarten-App; achte auf die Farbe."
+  },
+  "Neptune": {
+   "name": "Neptun",
+   "info": "Der fernste Planet (7,8 mag) und der erste, der durch eine mathematische Vorhersage entdeckt wurde (1846). Mit 130 mm sieht er aus wie ein bläulicher „Stern“.",
+   "see": "Ein bläulicher, sternartiger Punkt.",
+   "tip": "Ohne Sternkarte geht es nicht. Bei hoher Vergrößerung erscheint er als winziges Scheibchen statt als Punkt wie die Sterne."
+  }
+ },
+ "objects": {
+  "M1": {
+   "name": "Krebsnebel",
+   "info": "Der Überrest einer Supernova, die chinesische Astronomen 1054 sogar bei Tag sahen. In seinem Zentrum rotiert ein Neutronenstern (Pulsar) 30-mal pro Sekunde. Die Gaswolke dehnt sich noch immer mit rund 1.500 km pro Sekunde aus.",
+   "tip": "Etwa 1° nordwestlich von Zeta Tauri (ζ Tau), der Spitze des südlichen Stierhorns. Mit 130 mm ein schwacher, ovaler Lichtfleck; braucht dunklen Himmel."
+  },
+  "M2": {
+   "info": "Einer der größten bekannten Kugelsternhaufen; er enthält rund 150.000 Sterne und ist 13 Milliarden Jahre alt."
+  },
+  "M3": {
+   "info": "Ein heller Kugelsternhaufen aus etwa einer halben Million Sternen. Rekordhalter bei veränderlichen Sternen: mehr als 270 davon.",
+   "tip": "Etwa auf halber Strecke zwischen Arktur und Cor Caroli (α CVn), etwas näher an Arktur."
+  },
+  "M4": {
+   "info": "Einer der nächstgelegenen Kugelsternhaufen. Ein „Balken“ aus Sternen quer durch das Zentrum ist schon in kleinen Teleskopen zu sehen.",
+   "tip": "Nur 1,3° westlich von Antares; bei kleiner Vergrößerung passen beide ins selbe Feld. Aus mittleren nördlichen Breiten steht er tief."
+  },
+  "M5": {
+   "info": "Einer der ältesten bekannten Kugelsternhaufen, etwa 13 Milliarden Jahre alt, mit dichtem, hellem Kern.",
+   "tip": "Im Kopf der Schlange, knapp nordwestlich des Sterns 5 Serpentis."
+  },
+  "M6": {
+   "name": "Schmetterlingshaufen",
+   "info": "Ein offener Sternhaufen, dessen Sterne wie ein Schmetterling mit ausgebreiteten Flügeln angeordnet sind. Sein hellstes Mitglied ist der orange Stern BM Scorpii.",
+   "tip": "Etwa 5° nördlich des Stachels am Schwanzende des Skorpions. Aus mittleren nördlichen Breiten sehr tief; du brauchst freie Sicht nach Süden."
+  },
+  "M7": {
+   "name": "Ptolemäus-Haufen",
+   "info": "Einer der ältesten überlieferten „Nebel“, um 130 n. Chr. von Ptolemäus notiert. Größer als 1°; am schönsten im Fernglas.",
+   "tip": "Etwa 4° nordöstlich des Skorpionstachels, in einer hellen Region der Milchstraße."
+  },
+  "M8": {
+   "name": "Lagunennebel",
+   "info": "Eine riesige Gaswolke, in der neue Sterne entstehen. Ein dunkles Staubband quer durch die Mitte bildet die „Lagune“, darin liegt der junge offene Haufen NGC 6530. Unter dunklem Himmel schon mit bloßem Auge sichtbar.",
+   "tip": "Etwa 6° über der Tülle der „Teekanne“ im Schützen (Alnasl, γ Sgr), mitten in der Milchstraße. Aus mittleren nördlichen Breiten an Sommerabenden tief im Süden."
+  },
+  "M10": {
+   "info": "Einer der hellen Kugelsternhaufen im Schlangenträger; bekannt als „Zwilling“ von M12."
+  },
+  "M11": {
+   "name": "Wildentenhaufen",
+   "info": "Einer der reichsten offenen Sternhaufen mit Tausenden von Sternen. Seine hellsten Sterne bilden ein V wie ein fliegender Entenschwarm.",
+   "tip": "Etwa 2° südöstlich von Beta Scuti (β Sct), in einem hellen Abschnitt der Milchstraße."
+  },
+  "M12": {
+   "info": "Ein lockerer gebauter Kugelsternhaufen 3° nordwestlich von M10."
+  },
+  "M13": {
+   "name": "Herkuleshaufen",
+   "info": "Der berühmteste Kugelsternhaufen des Nordhimmels: eine Kugel aus etwa 300.000 Sternen. 1974 schickte das Arecibo-Radioteleskop die erste bewusste Botschaft der Menschheit an Außerirdische in Richtung dieses Haufens.",
+   "tip": "An der Westseite des „Schlusssteins“ im Herkules: etwa ein Drittel des Wegs von Eta Herculis (η Her) zu Zeta Herculis (ζ Her), näher an η. Unter dunklem Himmel schon mit bloßem Auge ein verwaschener Stern."
+  },
+  "M15": {
+   "name": "Pegasus-Kugelsternhaufen",
+   "info": "Einer der dichtesten Kugelsternhaufen der Milchstraße, mit kollabiertem Kern. Er enthält einen planetarischen Nebel (Pease 1), den ersten, der je in einem Kugelsternhaufen gefunden wurde.",
+   "tip": "Etwa 4° nordwestlich von Enif (ε Peg), der Nase des Pferdes; bildet im selben Feld mit zwei schwachen Sternen ein kleines Dreieck."
+  },
+  "M16": {
+   "name": "Adlernebel",
+   "info": "Hier entstand Hubbles berühmtes Bild der „Säulen der Schöpfung“. Die Säulen sieht man mit dem Auge nicht; im Teleskop zeigen sich ein offener Haufen und ein schwaches Leuchten darum.",
+   "tip": "Etwa 2,5° nördlich von M17."
+  },
+  "M17": {
+   "name": "Omeganebel (Schwanennebel)",
+   "info": "Eines der hellsten Sternentstehungsgebiete der Milchstraße. Im kleinen Teleskop sieht er aus wie ein Schwan auf dem Wasser oder wie die Ziffer „2“.",
+   "tip": "Etwa 2,5° südlich von M16, nahe dem Südende des Schilds (Scutum)."
+  },
+  "M20": {
+   "name": "Trifidnebel",
+   "info": "Ein Nebel, den dunkle Staubbänder scheinbar in drei Teile teilen; er enthält sowohl einen roten Emissions- als auch einen blauen Reflexionsnebel.",
+   "tip": "Etwa 1,5° nördlich des Lagunennebels (M8)."
+  },
+  "M22": {
+   "name": "Schütze-Kugelsternhaufen",
+   "info": "Einer der hellsten Kugelsternhaufen und einer der uns nächsten. Beeindruckend, auch wenn er aus mittleren nördlichen Breiten tief steht.",
+   "tip": "Etwa 2,5° nordöstlich von Kaus Borealis (λ Sgr), dem Deckel der Teekanne."
+  },
+  "M24": {
+   "name": "Kleine Sagittarius-Sternwolke",
+   "info": "Ein „Fenster“ zwischen Staubwolken, durch das wir einen weiter entfernten Arm der Milchstraße sehen. Im Fernglas großartig."
+  },
+  "M27": {
+   "name": "Hantelnebel",
+   "info": "Der erste entdeckte planetarische Nebel (Messier, 1764): eine Gashülle, die ein sterbender Stern abgestoßen hat. Im kleinen Teleskop sieht er aus wie ein abgenagter Apfel oder eine Hantel.",
+   "tip": "Etwa 3° nördlich von Gamma Sagittae (γ Sge), der Spitze des Pfeils. Schon mit dem 25-mm-Okular (37×) deutlich."
+  },
+  "M29": {
+   "info": "Ein kleiner offener Haufen in der Brust des Schwans; seine 4–5 hellen Sterne bilden einen winzigen „Kühlturm“."
+  },
+  "M31": {
+   "name": "Andromedagalaxie",
+   "info": "Die riesige Nachbarin der Milchstraße: eine Spiralgalaxie aus etwa einer Billion Sternen. Eines der fernsten Objekte, die mit bloßem Auge sichtbar sind; das Licht, das du siehst, ist vor 2,5 Millionen Jahren losgeflogen. M32 und M110 daneben sind ihre Begleitgalaxien.",
+   "tip": "Das tiefe V im „W“ der Kassiopeia zeigt auf sie; oder spring von Mirach (β And) zwei Sterne nach Nordwesten über μ And zu ν And: Gleich neben ν liegt der ovale Schimmer. Nimm das 25-mm-Okular; die Galaxie ist größer als das Gesichtsfeld."
+  },
+  "M32": {
+   "info": "Eine elliptische Zwerggalaxie, Begleiterin der Andromedagalaxie. Sie sieht aus wie ein kleiner, heller, sternartiger Kern.",
+   "tip": "Etwa 0,4° südlich des Kerns von M31, im selben Feld."
+  },
+  "M33": {
+   "name": "Dreiecksgalaxie",
+   "info": "Die drittgrößte Galaxie der Lokalen Gruppe. Ihr Licht verteilt sich auf eine große Fläche, deshalb ist ihre Flächenhelligkeit sehr gering: aus der Stadt fast unsichtbar, unter dunklem Himmel bei kleiner Vergrößerung ein großer, schwacher Fleck.",
+   "tip": "Etwa 7° südöstlich von Mirach (β And), in die Gegenrichtung von M31. Nimm die kleinste Vergrößerung und schau leicht daneben (indirektes Sehen)."
+  },
+  "M34": {
+   "info": "Ein heller offener Haufen aus etwa 100 Sternen, so groß wie der Vollmond.",
+   "tip": "Etwas nördlich der Mitte zwischen Algol (β Per) und Alamak (γ And)."
+  },
+  "M35": {
+   "info": "Ein reicher offener Haufen an den Füßen der Zwillinge. Im selben Feld siehst du den kleinen, nebligen Haufen NGC 2158, der etwa fünfmal weiter entfernt ist (rund 11.000 Lichtjahre).",
+   "tip": "Etwa 2° nordwestlich von Eta Geminorum (η Gem), am Fuß der Zwillinge."
+  },
+  "M36": {
+   "info": "Der kleinste und kompakteste der drei hellen offenen Haufen im Fuhrmann.",
+   "tip": "Von der Mitte des Fuhrmann-Fünfecks in Richtung Elnath (β Tau); fast auf einer Linie mit M37 und M38."
+  },
+  "M37": {
+   "info": "Der reichste der drei Fuhrmann-Haufen: Hunderte schwacher Sterne wie feiner Staub, in der Mitte ein oranger Stern.",
+   "tip": "Etwa 2° östlich der Mitte zwischen Theta Aurigae (θ Aur) und Elnath (β Tau)."
+  },
+  "M38": {
+   "info": "Ein offener Haufen, dessen Sterne ein Kreuz oder den griechischen Buchstaben π bilden.",
+   "tip": "Im Fuhrmann-Fünfeck, etwa 2,5° nordwestlich von M36."
+  },
+  "M39": {
+   "info": "Ein großer, lockerer offener Haufen heller Sterne; am besten bei kleiner Vergrößerung oder im Fernglas.",
+   "tip": "Etwa 9° östlich von Deneb, nahe dem Schwanz des Schwans."
+  },
+  "M41": {
+   "info": "Einer der hellen offenen Haufen des Winterhimmels, mit einem rötlichen Stern nahe der Mitte.",
+   "tip": "Nur 4° südlich von Sirius, dem hellsten Stern am Himmel."
+  },
+  "M42": {
+   "name": "Großer Orionnebel",
+   "info": "Das nächstgelegene große Sternentstehungsgebiet: In dieser Gaswolke entstehen Tausende neuer Sterne. Die vier jungen Sterne in ihrem Herzen, das Trapez, bringen sie zum Leuchten. Der eindrucksvollste Nebel des Nordhimmels.",
+   "tip": "Der verwaschene „Stern“ in der Mitte des Schwerts, das unter den drei Gürtelsternen des Orion hängt. Mit bloßem Auge sichtbar; mit dem 25-mm-Okular siehst du das Gas wie Flügel ausgebreitet, mit dem 10 mm das Trapez."
+  },
+  "M43": {
+   "name": "De-Mairan-Nebel",
+   "info": "Der nördliche Teil des Orionnebels, durch ein dunkles Staubband abgetrennt; kommaförmig.",
+   "tip": "Gleich nördlich von M42, im selben Feld."
+  },
+  "M44": {
+   "name": "Krippe (Praesepe)",
+   "info": "Auch Bienenstock genannt, einer der nächsten offenen Sternhaufen. Seit der Antike bekannt; Galilei löste ihn als Erster in Einzelsterne auf. Er ist 1,5° groß, ideal für Fernglas oder kleinste Vergrößerung.",
+   "tip": "Etwa in der Mitte zwischen Pollux und Regulus, im Krebs. Unter dunklem Himmel mit bloßem Auge ein Nebelfleck."
+  },
+  "M45": {
+   "name": "Plejaden (Siebengestirn)",
+   "info": "Der berühmteste Sternhaufen am Himmel, auf Japanisch „Subaru“. Rund 100 Millionen Jahre alt, aus jungen, heißen blauen Sternen. Mit bloßem Auge erkennt man 6–7 Sterne, im Fernglas Dutzende.",
+   "tip": "Der winzige „Wagen“ etwa 14° nordwestlich von Aldebaran. Mit 2° Durchmesser passt er nicht ins Teleskopfeld: Fernglas nehmen oder mit dem 25-mm-Okular darüberschwenken."
+  },
+  "M46": {
+   "info": "Ein reicher offener Haufen aus Hunderten schwacher Sterne. In ihm erscheint ein kleiner planetarischer Nebel (NGC 2438), der aber tatsächlich vor dem Haufen liegt, näher bei uns.",
+   "tip": "Etwa 1° östlich von M47, rund 14° östlich von Sirius."
+  },
+  "M47": {
+   "info": "Ein heller offener Haufen mit verstreuten Sternen; das genaue Gegenteil seines Nachbarn M46.",
+   "tip": "Etwa 1° westlich von M46."
+  },
+  "M48": {
+   "info": "Ein großer, heller offener Haufen in der Wasserschlange."
+  },
+  "M49": {
+   "info": "Das hellste Mitglied des Virgo-Haufens: eine riesige elliptische Galaxie."
+  },
+  "M50": {
+   "info": "Ein herzförmiger offener Haufen im Einhorn."
+  },
+  "M51": {
+   "name": "Whirlpool-Galaxie",
+   "info": "Eine klassische Spiralgalaxie, auf die wir von oben blicken; sie wechselwirkt mit ihrer kleinen Begleiterin NGC 5195. Lord Rosse zeichnete ihre Spiralarme 1845 erstmals mit seinem Riesenteleskop. Mit 130 mm unter dunklem Himmel siehst du zwei Kerne und in guten Nächten Andeutungen der Arme.",
+   "tip": "Etwa 3,5° südwestlich von Alkaid (η UMa), dem letzten Deichselstern des Großen Wagens."
+  },
+  "M52": {
+   "info": "Ein reicher, kompakter offener Haufen in der Kassiopeia.",
+   "tip": "Verlängere die Linie von Schedir (α Cas) nach Caph (β Cas) um etwa 6,5° über Caph hinaus."
+  },
+  "M53": {
+   "info": "Einer der Kugelsternhaufen, die am weitesten vom Zentrum der Galaxis entfernt sind.",
+   "tip": "Etwa 1° nordöstlich von Alpha Comae (α Com)."
+  },
+  "M57": {
+   "name": "Ringnebel",
+   "info": "Ein planetarischer Nebel, entstanden, als ein sterbender Stern seine äußeren Schichten abstieß; er sieht aus wie ein hohler Rauchring. Der Sonne steht in etwa 5 Milliarden Jahren ein ähnliches Ende bevor.",
+   "tip": "Zwischen Sheliak (β Lyr) und Sulafat (γ Lyr) in der Leier, etwas näher an Sheliak. Mit dem 10-mm-Okular (92×) ein kleiner grauer Donut."
+  },
+  "M63": {
+   "name": "Sonnenblumengalaxie",
+   "info": "Eine Spiralgalaxie, deren Arme fleckig wirken wie die Kerne einer Sonnenblume; im Teleskop ein ovaler Schimmer mit hellem Kern.",
+   "tip": "Etwa ein Drittel des Wegs von Cor Caroli (α CVn) zu Alkaid (η UMa), auf der Seite von Cor Caroli."
+  },
+  "M64": {
+   "name": "Black-Eye-Galaxie",
+   "info": "Wegen des dunklen Staubbands vor ihrem Kern „Schwarzes Auge“ oder „Böses Auge“ genannt. Ihre inneren und äußeren Bereiche rotieren in entgegengesetzte Richtungen.",
+   "tip": "Im Haar der Berenike, etwa 1° nordöstlich des Sterns 35 Comae."
+  },
+  "M65": {
+   "info": "Ein Mitglied des Leo-Tripletts: eine lang gestreckte, ovale Spiralgalaxie, die wir schräg sehen.",
+   "tip": "Am Hinterbein des Löwen, auf halber Strecke zwischen Chertan (θ Leo) und Iota Leonis (ι Leo). Im selben Feld bei kleiner Vergrößerung wie M66 und NGC 3628."
+  },
+  "M66": {
+   "info": "Das hellste Mitglied des Leo-Tripletts; die Schwerkraft der Nachbarn hat seine Arme verformt.",
+   "tip": "Etwa 20′ östlich von M65."
+  },
+  "M67": {
+   "info": "Einer der ältesten bekannten offenen Sternhaufen (etwa 4 Milliarden Jahre, ungefähr so alt wie die Sonne). Offene Haufen lösen sich meist auf; dieser hat erstaunlich gut überlebt.",
+   "tip": "Etwa 2° westlich von Acubens (α Cnc) im Krebs."
+  },
+  "M71": {
+   "info": "Ein so locker gebauter Kugelsternhaufen, dass man ihn lange für einen offenen Haufen hielt.",
+   "tip": "Im Schaft des Pfeils, zwischen Delta (δ Sge) und Gamma Sagittae (γ Sge)."
+  },
+  "M74": {
+   "info": "Eine perfekte Spirale, auf die wir von oben blicken, aber mit so geringer Flächenhelligkeit, dass sie „Phantomgalaxie“ genannt wird. Braucht dunklen Himmel."
+  },
+  "M76": {
+   "name": "Kleiner Hantelnebel",
+   "info": "Eine kleine, schwache Kopie von M27; eines der schwierigsten Objekte der Messier-Liste.",
+   "tip": "An der Grenze von Kassiopeia und Perseus, etwa 1° nördlich von Phi Persei (φ Per)."
+  },
+  "M77": {
+   "info": "Eine Spiralgalaxie mit hellem Kern, in dem ein aktives Schwarzes Loch sitzt (eine Seyfert-Galaxie)."
+  },
+  "M78": {
+   "info": "Der hellste Reflexionsnebel am Himmel: eine Staubwolke, die das Licht naher Sterne zurückwirft."
+  },
+  "M79": {
+   "info": "Ein Kugelsternhaufen im Hasen, vermutlich ein Überbleibsel einer Zwerggalaxie, die die Milchstraße verschluckt hat."
+  },
+  "M81": {
+   "name": "Bodes Galaxie",
+   "info": "Eine große Spiralgalaxie mit hellem Kern, in einem Schwerkrafttanz mit ihrer Nachbarin M82. Beide passen bei kleiner Vergrößerung ins selbe Feld, eines der schönsten Galaxienpaare für 130 mm.",
+   "tip": "Zieh im Kasten des Großen Wagens eine Linie von Phekda (γ UMa) zu Dubhe (α UMa) und verlängere sie etwa 10° über Dubhe hinaus."
+  },
+  "M82": {
+   "name": "Zigarrengalaxie",
+   "info": "Eine Galaxie, die wir von der Kante sehen und in der gerade sehr viele Sterne entstehen (eine „Starburst-Galaxie“). Ausgelöst hat das eine nahe Begegnung mit M81.",
+   "tip": "Etwa 0,6° nördlich von M81; mit dem 25-mm-Okular siehst du beide zusammen."
+  },
+  "M83": {
+   "name": "Südliche Feuerradgalaxie",
+   "info": "Eine helle Balkenspiralgalaxie. Aus mittleren nördlichen Breiten bleibt sie nah am Horizont."
+  },
+  "M87": {
+   "name": "Virgo A",
+   "info": "Eine riesige elliptische Galaxie. Das erste Bild eines Schwarzen Lochs (Event Horizon Telescope, veröffentlicht 2019) zeigte das 6,5 Milliarden Sonnenmassen schwere Schwarze Loch in ihrem Zentrum.",
+   "tip": "Im Herzen des Virgo-Haufens, zwischen Denebola und Vindemiatrix (ε Vir)."
+  },
+  "M92": {
+   "info": "Ein schöner Kugelsternhaufen, der im Schatten von M13 steht, ihm aber kaum nachsteht; einer der ältesten Haufen der Milchstraße.",
+   "tip": "Etwa 6° nördlich von Pi Herculis (π Her), der Nordostecke des Schlusssteins."
+  },
+  "M94": {
+   "info": "Eine Spiralgalaxie mit sehr hellem, kompaktem Kern; selbst vom Stadtrand aus erkennbar.",
+   "tip": "Etwa 3° nördlich von Cor Caroli (α CVn); bildet mit Chara (β CVn) und Cor Caroli ein kleines rechtwinkliges Dreieck."
+  },
+  "M97": {
+   "name": "Eulennebel",
+   "info": "Ein planetarischer Nebel mit zwei dunklen „Augen“, die ihn wie ein Eulengesicht aussehen lassen. Für die Augen brauchst du dunklen Himmel und Geduld.",
+   "tip": "Etwa 2,3° südöstlich von Merak (β UMa), der unteren Ecke des Wagenkastens; die Kantengalaxie M108 ist in der Nähe."
+  },
+  "M101": {
+   "name": "Feuerradgalaxie",
+   "info": "Eine riesige Spiralgalaxie, auf die wir von oben blicken, fast doppelt so groß wie die Milchstraße. Ihr Licht verteilt sich auf eine große Fläche, deshalb ist ihre Flächenhelligkeit gering; sie braucht dunklen Himmel.",
+   "tip": "Bildet mit Mizar und Alkaid in der Deichsel des Großen Wagens ein gleichseitiges Dreieck nach Norden."
+  },
+  "M103": {
+   "info": "Ein offener Haufen in Form einer Pfeilspitze oder eines kleinen Fächers.",
+   "tip": "Etwa 1° nordöstlich von Ruchbah (δ Cas) in der Kassiopeia."
+  },
+  "M104": {
+   "name": "Sombrerogalaxie",
+   "info": "Eine Galaxie, die wir fast genau von der Kante sehen, mit einem dunklen Staubband quer durch die Mitte; sie sieht aus wie ein mexikanischer Hut. In ruhigen, dunklen Nächten zeigt ein 130-mm-Teleskop das Band.",
+   "tip": "An der Grenze von Jungfrau und Rabe: Folge von Algorab (δ Crv) im Raben einer Kette schwacher Sterne etwa 5° nach Nordosten."
+  },
+  "M106": {
+   "info": "Eine große, helle Spiralgalaxie mit einem aktiven Schwarzen Loch im Zentrum.",
+   "tip": "In den Jagdhunden, nahe der Mitte der Linie von Chara (β CVn) zu Phekda (γ UMa)."
+  },
+  "M108": {
+   "info": "Eine Spiralgalaxie, die wir von der Kante sehen und die gefleckt wirkt; in derselben Gegend wie der Eulennebel (M97)."
+  },
+  "M110": {
+   "info": "Die zweite helle Begleitgalaxie der Andromedagalaxie; größer als M32, aber schwächer und diffuser.",
+   "tip": "Etwa 0,6° nordwestlich des Kerns von M31."
+  },
+  "star:alpheratz": {
+   "name": "Alpheratz",
+   "info": "Die Nordostecke des Pegasusquadrats, obwohl der Stern eigentlich zur Andromeda gehört. Der Startpunkt auf dem Weg zur Andromedagalaxie."
+  },
+  "star:schedar": {
+   "name": "Schedir",
+   "info": "Der hellste Stern im „W“ der Kassiopeia, von oranger Farbe."
+  },
+  "NGC253": {
+   "name": "Sculptor-Galaxie",
+   "info": "Auch „Silbermünze“ genannt: eine helle, lang gestreckte Galaxie. Aus mittleren nördlichen Breiten bleibt sie nah am Horizont, ist aber groß und hell genug, um sich zu lohnen."
+  },
+  "double:eta-cas": {
+   "name": "Achird",
+   "info": "Ein gelber Stern mit rötlich-violettem Begleiter; ein sonnenähnlicher Stern in nur 19 Lichtjahren Entfernung.",
+   "tip": "Zwischen Schedir (α) und Navi (γ) in der Kassiopeia."
+  },
+  "double:psi1-psc": {
+   "name": "Psi-1 Piscium",
+   "info": "Zwei fast gleich helle weiße Sterne; ein leichtes, elegantes Paar.",
+   "tip": "Etwa 14° südlich von Mirach (β And) in der Andromeda."
+  },
+  "NGC457": {
+   "name": "ET-Haufen (Eulenhaufen)",
+   "info": "Ein offener Haufen, dessen zwei helle Sterne wie Augen wirken und der Rest wie Arme und Körper; er erinnert an E.T. aus dem Film oder an eine Eule mit ausgebreiteten Flügeln.",
+   "tip": "Etwa 2° südwestlich von Ruchbah (δ Cas) in der Kassiopeia."
+  },
+  "double:mesarthim": {
+   "name": "Mesarthim",
+   "info": "Zwei identische weiße Sterne, wie ein Paar Scheinwerfer.",
+   "tip": "Einer der westlichsten hellen Sterne des Widders, gleich südlich von Sheratan (β Ari)."
+  },
+  "NGC752": {
+   "info": "Ein großer, alter offener Haufen in der Andromeda, der im Fernglas und bei kleinster Vergrößerung schön aussieht."
+  },
+  "double:almach": {
+   "name": "Alamak",
+   "info": "Ein oranger Stern mit kleinem blauem Begleiter; eine engere Version von Albireo.",
+   "tip": "Der helle Stern am Ostende der Andromeda (etwa 11° nordöstlich von Mirach)."
+  },
+  "star:hamal": {
+   "name": "Hamal",
+   "info": "Der hellste Stern des Widders, von oranger Farbe."
+  },
+  "NGC869-884": {
+   "name": "Doppelsternhaufen (h und χ Persei)",
+   "info": "Zwei reiche, junge offene Haufen nebeneinander. Unter dunklem Himmel mit bloßem Auge ein Nebelfleck in der Milchstraße; mit einem 25-mm-Okular passen beide ins Feld und Hunderte Sterne füllen den Blick. Einer der schönsten Anblicke für ein kleines Teleskop.",
+   "tip": "Etwas nördlich der Mitte zwischen Mirfak (α Per) im Perseus und Ruchbah (δ Cas) in der Kassiopeia."
+  },
+  "NGC891": {
+   "info": "Eine elegante, aber schwache Spirale, die wir von der Kante sehen, mit einem Staubband in der Mitte; braucht dunklen Himmel."
+  },
+  "double:polaris": {
+   "name": "Polarstern",
+   "info": "Der Polarstern hat einen schwachen Begleiter: ein kleiner Punkt neben dem hellen Stern.",
+   "tip": "Geh etwa das Fünffache des Abstands der beiden hinteren Kastensterne des Großen Wagens (Merak → Dubhe) nach oben."
+  },
+  "star:polaris-star": {
+   "name": "Polarstern (Polaris)",
+   "info": "Die Erdachse zeigt fast genau auf ihn, deshalb bewegt er sich am Himmel kaum und markiert geografisch Norden. Beim Aufbau einer EQ-Montierung richtest du die Polachse auf ihn aus."
+  },
+  "double:eta-per": {
+   "name": "Miram",
+   "info": "Ein oranger Überriese mit kleinem blauem Begleiter.",
+   "tip": "Etwa 5° östlich des Doppelsternhaufens."
+  },
+  "star:algol": {
+   "name": "Algol (Teufelsstern)",
+   "info": "Ein Bedeckungsveränderlicher: Alle 2 Tage und 21 Stunden zieht sein schwächerer Begleiter vor ihm vorbei, und für einige Stunden sinkt seine Helligkeit von 2,1 auf 3,4 mag. Das lässt sich mit bloßem Auge verfolgen."
+  },
+  "star:mirfak": {
+   "name": "Mirfak",
+   "info": "Der hellste Stern im Perseus; der Alpha-Persei-Haufen um ihn herum ist im Fernglas großartig."
+  },
+  "Mel20": {
+   "name": "Alpha-Persei-Haufen",
+   "info": "Eine große Sterngruppe um Mirfak, den hellsten Stern im Perseus. Ein perfektes Fernglasziel; zu groß fürs Teleskop.",
+   "tip": "Rund um Mirfak (α Per); richte das Fernglas einfach auf Mirfak."
+  },
+  "NGC1535": {
+   "name": "Kleopatras Auge",
+   "info": "Ein planetarischer Nebel im Eridanus, der wie ein kleines, blaugraues Auge aussieht."
+  },
+  "Mel25": {
+   "name": "Hyaden",
+   "info": "Der nächstgelegene offene Sternhaufen; er bildet das V-förmige Gesicht des Stiers. Das helle, orange Aldebaran steht davor, gehört aber nicht dazu; er ist uns viel näher (65 Lichtjahre).",
+   "tip": "Die V-Form um Aldebaran; mit bloßem Auge und Fernglas genießen, für ein Teleskop viel zu groß."
+  },
+  "star:aldebaran": {
+   "name": "Aldebaran",
+   "info": "Das orangerote Auge des Stiers. Er steht vor den Hyaden, gehört aber nicht zu ihnen."
+  },
+  "double:rigel": {
+   "name": "Rigel",
+   "info": "Ein strahlender blauer Überriese mit einem kleinen Begleiter, der sich in seinem Glanz versteckt. Braucht eine ruhige Nacht.",
+   "tip": "Der helle blaue Stern unten rechts im Orion."
+  },
+  "star:rigel-star": {
+   "name": "Rigel",
+   "info": "Der blauweiße Überriesen-Fuß des Orion, Zehntausende Male heller als die Sonne."
+  },
+  "star:capella": {
+   "name": "Kapella",
+   "info": "Gelblich; in Wirklichkeit ein System aus vier Sternen, zwei Riesen und zwei Roten Zwergen. An Winterabenden hoch über dir."
+  },
+  "star:bellatrix": {
+   "name": "Bellatrix",
+   "info": "Die westliche Schulter des Orion, auch „Amazonenstern“ genannt."
+  },
+  "double:trapezium": {
+   "name": "Trapez",
+   "info": "Vier junge, heiße Sterne im Herzen des Orionnebels; sie bringen ihn zum Leuchten. Erst einige Hunderttausend Jahre alt, gehören sie zu den jüngsten Sternen am Himmel.",
+   "tip": "In der hellen Mitte von M42; mit dem 10-mm-Okular wird das Viereck scharf."
+  },
+  "double:sigma-ori": {
+   "name": "Sigma Orionis",
+   "info": "Ein Mehrfachsternsystem: bei kleiner Vergrößerung ein Stern mit einer „Familie“ kleiner Begleiter. Im selben Feld liegt das Dreifachsystem Struve 761.",
+   "tip": "Gleich südwestlich von Alnitak (ζ Ori) im Oriongürtel."
+  },
+  "double:alnitak": {
+   "name": "Alnitak",
+   "info": "Der östliche Stern des Oriongürtels; ein anspruchsvolles enges Paar mit Helligkeitsunterschied.",
+   "tip": "Der linke (östliche) Stern des Gürtels."
+  },
+  "star:betelgeuse": {
+   "name": "Beteigeuze",
+   "info": "Der rote Überriese an Orions Schulter: An die Stelle der Sonne gesetzt, würde er über die Marsbahn hinaus bis in Richtung Jupiterbahn reichen. Eines Tages wird er als Supernova explodieren (wahrscheinlich innerhalb der nächsten paar Hunderttausend Jahre)."
+  },
+  "NGC2158": {
+   "info": "Ein viel weiter entfernter, älterer und nebliger wirkender offener Haufen direkt neben M35."
+  },
+  "NGC2169": {
+   "name": "„37“-Haufen",
+   "info": "Ein kleiner, lustiger offener Haufen, dessen Sterne spiegelverkehrt die Zahl „37“ bilden."
+  },
+  "double:beta-mon": {
+   "name": "Beta Monocerotis",
+   "info": "Ein Dreifachstern, den William Herschel „einen der schönsten Anblicke am Himmel“ nannte: ein Stern und gleich daneben ein Paar aus zwei Sternen.",
+   "tip": "Etwa 3° südöstlich der Mitte zwischen Sirius und Beteigeuze."
+  },
+  "NGC2244": {
+   "name": "Rosettennebel-Haufen",
+   "info": "Der junge Haufen im Zentrum des berühmten Rosettennebels. Der Haufen ist leicht zu sehen; der Nebel darum ist sehr schwach und braucht einen Filter."
+  },
+  "NGC2264": {
+   "name": "Weihnachtsbaumhaufen",
+   "info": "Ein Haufen, dessen Sterne wie ein auf dem Kopf stehender Weihnachtsbaum angeordnet sind; an seiner Spitze liegt der berühmte Konusnebel (visuell sehr schwierig)."
+  },
+  "star:sirius": {
+   "name": "Sirius",
+   "info": "Der hellste Stern der Nacht. In Horizontnähe funkelt er wegen der Atmosphäre in allen Farben. Er hat einen Weißen Zwerg als Begleiter (zu eng für ein kleines Teleskop)."
+  },
+  "NGC2392": {
+   "name": "Eskimonebel",
+   "info": "Eine Gashülle um einen hellen Zentralstern, die wie eine pelzbesetzte Kapuze aussieht."
+  },
+  "double:castor": {
+   "name": "Kastor",
+   "info": "Der nördliche „Kopf“ der Zwillinge. Im Teleskop zwei weiße Sterne; tatsächlich ein System aus sechs Sternen.",
+   "tip": "Der nördliche der beiden hellen Zwillingssterne (Pollux ist heller und orange)."
+  },
+  "NGC2403": {
+   "info": "Eine große, recht helle Spirale in der Giraffe, ein Mitglied der M81-Gruppe."
+  },
+  "star:procyon": {
+   "name": "Prokyon",
+   "info": "Der helle Stern im Kleinen Hund; bildet mit Sirius und Beteigeuze das Winterdreieck."
+  },
+  "star:pollux": {
+   "name": "Pollux",
+   "info": "Der orange, hellere Zwilling; ihn umkreist ein Planet."
+  },
+  "double:iota-cnc": {
+   "name": "Iota Cancri",
+   "info": "Gelb und blau: der „Albireo des Winters“.",
+   "tip": "Etwa 9° nördlich der Krippe (M44)."
+  },
+  "NGC2903": {
+   "info": "Eine helle Spiralgalaxie im Löwen, die Messier übersehen hat."
+  },
+  "NGC3115": {
+   "name": "Spindelgalaxie",
+   "info": "Eine helle, lang gestreckte linsenförmige Galaxie im Sextanten, die wir von der Kante sehen."
+  },
+  "star:regulus": {
+   "name": "Regulus",
+   "info": "Das Herz des Löwen, am unteren Ende der „Sichel“ in Form eines umgedrehten Fragezeichens."
+  },
+  "double:algieba": {
+   "name": "Algieba",
+   "info": "Ein goldgelbes Paar in der Mähne des Löwen; die beiden umkreisen einander in etwa 510 Jahren.",
+   "tip": "Nach Regulus der hellste Stern der Löwensichel (etwa 8° nördlich von Regulus)."
+  },
+  "NGC3242": {
+   "name": "Jupiters Geist",
+   "info": "Ein planetarischer Nebel, der wie ein helles, bläuliches Scheibchen von etwa Jupitergröße aussieht."
+  },
+  "star:dubhe": {
+   "name": "Dubhe",
+   "info": "Der hintere obere Kastenstern des Großen Wagens; mit Merak einer der „Zeiger“ zum Polarstern."
+  },
+  "NGC3628": {
+   "name": "Hamburger-Galaxie",
+   "info": "Das dritte Mitglied des Leo-Tripletts: eine schwache Galaxie, die wir von der Kante sehen, mit Staubband."
+  },
+  "star:denebola": {
+   "name": "Denebola",
+   "info": "Der Schwanz des Löwen; bildet mit Arktur und Spica das Frühlingsdreieck."
+  },
+  "Mel111": {
+   "name": "Coma-Sternhaufen",
+   "info": "Ein großer, naher Haufen, der unter dunklem Himmel mit bloßem Auge als schwaches Sterngestöber erscheint. Ideal fürs Fernglas.",
+   "tip": "Zwischen Denebola (dem Schwanz des Löwen) und Cor Caroli."
+  },
+  "NGC4449": {
+   "info": "Eine helle, unregelmäßige Zwerggalaxie voller Sternentstehung."
+  },
+  "double:24-com": {
+   "name": "24 Comae",
+   "info": "Orange und blau: der Albireo des Frühlingshimmels.",
+   "tip": "Im Süden des Haars der Berenike, etwa 12° östlich von Denebola."
+  },
+  "NGC4565": {
+   "name": "Nadelgalaxie",
+   "info": "Eine Spiralgalaxie, die wir genau von der Kante sehen, dünn und lang wie eine Nadel, mit dunklem Staubband in der Mitte. Braucht dunklen Himmel."
+  },
+  "double:porrima": {
+   "name": "Porrima",
+   "info": "Zwei identische Sterne; auf ihrer 169-jährigen Bahn rücken sie derzeit immer weiter auseinander.",
+   "tip": "Der Knotenpunkt des Y in der Jungfrau; etwa 14° nordwestlich von Spica."
+  },
+  "NGC4631": {
+   "name": "Walgalaxie",
+   "info": "Eine große Galaxie, die wir von der Kante sehen, geformt wie ein Wal oder Hering, mit einem kleinen „Kalb“, NGC 4627, daneben."
+  },
+  "double:cor-caroli": {
+   "name": "Cor Caroli",
+   "info": "„Karls Herz“: ein leichtes Paar, weiß und leicht gelblich.",
+   "tip": "Ein einzeln stehender Stern etwa 17° südlich der Deichsel des Großen Wagens."
+  },
+  "double:mizar-alcor": {
+   "name": "Mizar und Alkor",
+   "info": "Das berühmte „Reiterlein“ in der Deichsel des Großen Wagens. Früher ein Augentest: Ein gutes Auge trennt beide ohne Hilfsmittel.",
+   "tip": "Der mittlere Stern der Deichsel des Großen Wagens."
+  },
+  "double:mizar-ab": {
+   "name": "Mizar A-B",
+   "info": "Im Teleskop zerfällt auch Mizar selbst in zwei Sterne: der erste mit einem Teleskop entdeckte Doppelstern (1617). Tatsächlich besteht das System aus mindestens sechs Sternen.",
+   "tip": "Schau auf Mizar; bei 37× zerfällt er in zwei weiße Sterne."
+  },
+  "star:spica": {
+   "name": "Spica",
+   "info": "Der blauweiße Stern der Jungfrau; zwei heiße Sterne, die sich sehr nah umkreisen. Zu finden über den Bogen der Wagendeichsel: erst Arktur, dann weiter zu Spica."
+  },
+  "NGC5139": {
+   "name": "Omega Centauri",
+   "info": "Der größte Kugelsternhaufen der Milchstraße: etwa 10 Millionen Sterne. Vermutlich der Kern einer verschluckten Zwerggalaxie. Erst südlich von etwa 35° nördlicher Breite steigt er kurz über den Horizont; aus Mitteleuropa ist er nicht zu sehen."
+  },
+  "star:arcturus": {
+   "name": "Arktur",
+   "info": "Der hellste Stern des Nordhimmels: ein oranger Riese. Zu finden, indem du dem Bogen der Deichsel des Großen Wagens folgst."
+  },
+  "double:izar": {
+   "name": "Izar",
+   "info": "„Pulcherrima“ (die Schönste): ein oranger Stern mit einem kleinen, grünlich-blauen Begleiter direkt daneben. Ein enges Paar; braucht ruhige Luft und hohe Vergrößerung.",
+   "tip": "Etwa 10° nordöstlich von Arktur, im Drachen des Bärenhüters."
+  },
+  "NGC5866": {
+   "name": "Spindelgalaxie",
+   "info": "Eine linsenförmige Galaxie, die wir von der Kante sehen. Manche Quellen führen sie als das „verschollene“ M102."
+  },
+  "double:acrab": {
+   "name": "Acrab",
+   "info": "Ein helles, bläulich-weißes Paar in der Schere des Skorpions.",
+   "tip": "Der nördlichste helle Stern der senkrechten Sternenreihe am Kopf des Skorpions."
+  },
+  "double:antares": {
+   "name": "Antares",
+   "info": "Der grünliche kleine Begleiter des roten Überriesen; wegen der Überstrahlung und der geringen Höhe ein sehr schwieriges Ziel.",
+   "tip": "Das Herz des Skorpions: der rote Stern, der im Sommer über dem Südhorizont leuchtet."
+  },
+  "star:antares-star": {
+   "name": "Antares",
+   "info": "„Gegenspieler des Mars“: das rote Überriesen-Herz des Skorpions. An Sommerabenden aus mittleren nördlichen Breiten tief im Süden."
+  },
+  "NGC6210": {
+   "name": "Schildkrötennebel",
+   "info": "Ein kleiner, heller, bläulicher planetarischer Nebel im Herkules."
+  },
+  "double:rasalgethi": {
+   "name": "Ras Algethi",
+   "info": "Ein orangeroter Riese mit einem Begleiter, der grünlich wirkt; eine optische Täuschung verstärkt den Farbkontrast.",
+   "tip": "Der Kopf des Herkules, etwa 5° westlich von Ras Alhague, dem Kopf des Schlangenträgers."
+  },
+  "double:nu-dra": {
+   "name": "Drachenaugen",
+   "info": "Zwei identische weiße Sterne; sie trennen sich schon im Fernglas.",
+   "tip": "Die schwächste Ecke des Vierecks, das den Kopf des Drachen bildet."
+  },
+  "star:rasalhague": {
+   "name": "Ras Alhague",
+   "info": "Der Kopf des Schlangenträgers; an Sommerabenden südwestlich der Wega."
+  },
+  "NGC6543": {
+   "name": "Katzenaugennebel",
+   "info": "Ein kleiner, heller, blaugrüner planetarischer Nebel; Hubble-Bilder zeigen ineinander verschachtelte Hüllen. Er verträgt hohe Vergrößerung."
+  },
+  "double:70-oph": {
+   "name": "70 Ophiuchi",
+   "info": "Ein gelber und ein oranger Stern in nur 16,6 Lichtjahren Entfernung, die einander alle 88 Jahre umkreisen.",
+   "tip": "An der Ostschulter des Schlangenträgers, etwa 6° östlich von Beta Ophiuchi (β Oph)."
+  },
+  "NGC6572": {
+   "info": "Ein winziger, heller planetarischer Nebel mit auffällig grün-türkiser Farbe."
+  },
+  "star:vega": {
+   "name": "Wega",
+   "info": "Die hellste Ecke des Sommerdreiecks und historisch der „Nullpunkt“ der Helligkeitsskala. In etwa 12.000 Jahren wird sie der Polarstern sein."
+  },
+  "double:eps-lyr-wide": {
+   "name": "Doppel-Doppelstern (weit)",
+   "info": "Der berühmte „Doppel-Doppelstern“ neben der Wega. Ein gutes Auge trennt das Paar ohne Hilfsmittel; im Teleskop zerfällt jeder der beiden noch einmal in zwei.",
+   "tip": "Etwa 1,7° nordöstlich der Wega."
+  },
+  "double:eps-lyr-close": {
+   "name": "Doppel-Doppelstern (enge Paare)",
+   "info": "Jedes Mitglied des weiten Paars zerfällt noch einmal in zwei: insgesamt vier Sterne. Eine schöne Prüfung für 130 mm und ruhige Luft.",
+   "tip": "Nimm das 10-mm-Okular (92×); wenn sich die Luft beruhigt, erscheinen zwei winzige Achten."
+  },
+  "double:zeta-lyr": {
+   "name": "Zeta Lyrae",
+   "info": "Ein leichtes, weites Paar an der Ecke des Leier-Parallelogramms.",
+   "tip": "Etwa 2° südöstlich der Wega."
+  },
+  "double:theta-ser": {
+   "name": "Alya",
+   "info": "Zwei weiße Zwillinge an der Schwanzspitze der Schlange.",
+   "tip": "Etwa 14° west-südwestlich von Atair im Adler."
+  },
+  "Cr399": {
+   "name": "Kleiderbügel",
+   "info": "Eine Sternreihe, die im Fernglas genau wie ein Kleiderbügel aussieht. Kein echter Haufen: Die Sterne sind unterschiedlich weit entfernt und stehen nur zufällig in einer Linie.",
+   "tip": "Etwa 8° südlich von Albireo (β Cyg), im Füchschen. Mit dem Fernglas absuchen."
+  },
+  "double:albireo": {
+   "name": "Albireo",
+   "info": "Der schönste Farbkontrast am Himmel: ein goldgelber und ein saphirblauer Stern. Schon bei kleiner Vergrößerung leicht zu trennen.",
+   "tip": "Der Fuß des Schwanenkreuzes, der Schnabel des Schwans; nahe der Mitte der Linie von Wega zu Atair."
+  },
+  "NGC6826": {
+   "name": "Blinkender Planetarischer Nebel",
+   "info": "Schaust du direkt hin, überstrahlt der Zentralstern den Nebel; schaust du daneben, taucht der Nebel auf. Er „blinkt“, wenn du den Blick wechselst."
+  },
+  "star:altair": {
+   "name": "Atair",
+   "info": "Die Südecke des Sommerdreiecks. Er rotiert so schnell (etwa einmal in 9 Stunden), dass er deutlich abgeplattet ist."
+  },
+  "NGC6888": {
+   "name": "Mondsichelnebel",
+   "info": "Eine Gashülle, aufgebläht von den starken Winden eines riesigen Wolf-Rayet-Sterns. Ohne OIII-Filter sehr schwierig."
+  },
+  "NGC6946": {
+   "name": "Feuerwerksgalaxie",
+   "info": "Eine Spirale, auf die wir von oben blicken und in der im letzten Jahrhundert 10 Supernovae beobachtet wurden; schwach, braucht dunklen Himmel."
+  },
+  "star:deneb": {
+   "name": "Deneb",
+   "info": "Der Schwanz des Schwans und eine Ecke des Sommerdreiecks. Dass er trotz seiner großen Entfernung so hell erscheint, macht ihn zu einem der leuchtkräftigsten bekannten Sterne."
+  },
+  "NGC6960": {
+   "name": "Westlicher Schleiernebel (Hexenbesen)",
+   "info": "Feine Filamente einer Supernova, die vor 10.000–20.000 Jahren explodiert ist; sie verlaufen über den hellen Stern 52 Cygni. Mit OIII-Filter großartig, ohne ihn fast unsichtbar."
+  },
+  "double:gamma-del": {
+   "name": "Gamma Delphini",
+   "info": "Ein wunderschön farbiges Paar: goldgelb und grünlich-weiß.",
+   "tip": "Die Ostecke der kleinen Raute des Delfins."
+  },
+  "NGC6992": {
+   "name": "Östlicher Schleiernebel",
+   "info": "Der hellste Bogen des Schleiernebels, eines Supernova-Überrests. Braucht einen OIII- oder UHC-Filter."
+  },
+  "NGC7000": {
+   "name": "Nordamerikanebel",
+   "info": "Eine riesige Gaswolke in der Form des nordamerikanischen Kontinents. Größer als 2°: Im Teleskop siehst du ihn nicht, unter dunklem Himmel aber im Fernglas oder mit bloßem Auge als Aufhellung."
+  },
+  "NGC7009": {
+   "name": "Saturnnebel",
+   "info": "Ein heller, grünlicher planetarischer Nebel, dessen dünne seitliche Fortsätze ihn wie den beringten Saturn aussehen lassen."
+  },
+  "double:61-cyg": {
+   "name": "61 Cygni",
+   "info": "Der erste Stern, dessen Entfernung gemessen wurde (Bessel, 1838), und einer der nächsten mit bloßem Auge sichtbaren Sterne: 11,4 Lichtjahre. Zwei orange Zwerge.",
+   "tip": "Etwa 6° nordöstlich von Epsilon Cygni (ε Cyg) am Ostflügel des Schwans."
+  },
+  "NGC7027": {
+   "info": "Einer der dichtesten und jüngsten planetarischen Nebel am Himmel; sehr klein und hell."
+  },
+  "double:zeta-aqr": {
+   "name": "Zeta Aquarii",
+   "info": "Der enge Zwilling in der Mitte des „Wasserkrugs“ im Wassermann.",
+   "tip": "Die Mitte des kleinen Y-förmigen „Wasserkrugs“ im Wassermann."
+  },
+  "double:delta-cep": {
+   "name": "Delta Cephei",
+   "info": "Ein weites gelb-blaues Paar. Die helle Komponente ist der Prototyp der Cepheiden, mit denen man Entfernungen im Universum misst: Ihre Helligkeit ändert sich alle 5,4 Tage.",
+   "tip": "An der Spitze eines kleinen Dreiecks an der Südostecke des „Hauses“ im Kepheus."
+  },
+  "NGC7293": {
+   "name": "Helixnebel",
+   "info": "Einer der nächstgelegenen planetarischen Nebel; etwa halb so groß wie der Mond, aber sehr schwach. Er braucht dunklen Himmel und die kleinste Vergrößerung; ein OIII-Filter hilft sehr."
+  },
+  "NGC7331": {
+   "info": "Eine große, helle Spiralgalaxie, oft als „Zwilling“ der Milchstraße bezeichnet."
+  },
+  "star:fomalhaut": {
+   "name": "Fomalhaut",
+   "info": "Der Stern, der an Herbstabenden einsam über dem Südhorizont leuchtet; er ist von einer Staubscheibe umgeben."
+  },
+  "NGC7662": {
+   "name": "Blauer Schneeball",
+   "info": "Ein kleines, helles Scheibchen mit deutlich blaugrüner Farbe. Einer der leichtesten planetarischen Nebel, sogar aus der Stadt sichtbar."
+  },
+  "NGC7789": {
+   "name": "Carolines Rose",
+   "info": "Ein reicher Haufen aus Hunderten schwacher Sterne, 1783 von Caroline Herschel entdeckt; dunkle Lücken zwischen den Sternen erinnern an Rosenblätter.",
+   "tip": "Zwischen Caph (β Cas) und Rho Cassiopeiae (ρ Cas) in der Kassiopeia."
+  }
+ },
+ "constellations": {
+  "names": {
+   "And": "Andromeda",
+   "Ant": "Luftpumpe",
+   "Aps": "Paradiesvogel",
+   "Aqr": "Wassermann",
+   "Aql": "Adler",
+   "Ara": "Altar",
+   "Ari": "Widder",
+   "Aur": "Fuhrmann",
+   "Boo": "Bärenhüter",
+   "Cae": "Grabstichel",
+   "Cam": "Giraffe",
+   "Cnc": "Krebs",
+   "CVn": "Jagdhunde",
+   "CMa": "Großer Hund",
+   "CMi": "Kleiner Hund",
+   "Cap": "Steinbock",
+   "Car": "Kiel des Schiffs",
+   "Cas": "Kassiopeia",
+   "Cen": "Zentaur",
+   "Cep": "Kepheus",
+   "Cet": "Walfisch",
+   "Cha": "Chamäleon",
+   "Cir": "Zirkel",
+   "Col": "Taube",
+   "Com": "Haar der Berenike",
+   "CrA": "Südliche Krone",
+   "CrB": "Nördliche Krone",
+   "Crv": "Rabe",
+   "Crt": "Becher",
+   "Cru": "Kreuz des Südens",
+   "Cyg": "Schwan",
+   "Del": "Delfin",
+   "Dor": "Schwertfisch",
+   "Dra": "Drache",
+   "Equ": "Füllen",
+   "Eri": "Eridanus",
+   "For": "Chemischer Ofen",
+   "Gem": "Zwillinge",
+   "Gru": "Kranich",
+   "Her": "Herkules",
+   "Hor": "Pendeluhr",
+   "Hya": "Wasserschlange",
+   "Hyi": "Kleine Wasserschlange",
+   "Ind": "Inder",
+   "Lac": "Eidechse",
+   "Leo": "Löwe",
+   "LMi": "Kleiner Löwe",
+   "Lep": "Hase",
+   "Lib": "Waage",
+   "Lup": "Wolf",
+   "Lyn": "Luchs",
+   "Lyr": "Leier",
+   "Men": "Tafelberg",
+   "Mic": "Mikroskop",
+   "Mon": "Einhorn",
+   "Mus": "Fliege",
+   "Nor": "Winkelmaß",
+   "Oct": "Oktant",
+   "Oph": "Schlangenträger",
+   "Ori": "Orion",
+   "Pav": "Pfau",
+   "Peg": "Pegasus",
+   "Per": "Perseus",
+   "Phe": "Phönix",
+   "Pic": "Maler",
+   "Psc": "Fische",
+   "PsA": "Südlicher Fisch",
+   "Pup": "Achterdeck des Schiffs",
+   "Pyx": "Schiffskompass",
+   "Ret": "Netz",
+   "Sge": "Pfeil",
+   "Sgr": "Schütze",
+   "Sco": "Skorpion",
+   "Scl": "Bildhauer",
+   "Sct": "Schild",
+   "Ser": "Schlange",
+   "Sex": "Sextant",
+   "Tau": "Stier",
+   "Tel": "Teleskop",
+   "Tri": "Dreieck",
+   "TrA": "Südliches Dreieck",
+   "Tuc": "Tukan",
+   "UMa": "Großer Bär",
+   "UMi": "Kleiner Bär",
+   "Vel": "Segel des Schiffs",
+   "Vir": "Jungfrau",
+   "Vol": "Fliegender Fisch",
+   "Vul": "Füchschen"
+  },
+  "featured": {
+   "UMa": {
+    "name": "Großer Bär (Großer Wagen)",
+    "info": "Seine sieben hellsten Sterne bilden den berühmten Großen Wagen. In Mitteleuropa geht er nie unter; weiter südlich, etwa am Mittelmeer, taucht das Ende der Deichsel kurz unter den Horizont. Die beiden hinteren Kastensterne zeigen auf den Polarstern, der Bogen der Deichsel führt zu Arktur.",
+    "tip": "Such im Norden eine große Wagen- oder Kellenform, je nach Jahreszeit tief am Horizont oder hoch über dir."
+   },
+   "UMi": {
+    "name": "Kleiner Bär",
+    "info": "Der „Kleine Wagen“, an dessen Deichselende der Polarstern steht. Seine Sterne sind schwach; aus der Stadt siehst du nur zwei oder drei davon.",
+    "tip": "Such den Polarstern: genau im Norden, so viele Grad über dem Horizont, wie dein Breitengrad beträgt (in Berlin etwa 52°, in Istanbul etwa 41°)."
+   },
+   "Cas": {
+    "name": "Kassiopeia",
+    "info": "Ein unverkennbares „W“ (oder „M“) auf der dem Großen Wagen gegenüberliegenden Seite des Polarsterns; auch sie geht in mittleren nördlichen Breiten nie unter. Hier findest du den Doppelsternhaufen, M52, M103 und den ET-Haufen.",
+    "tip": "Geh vom Polarstern aus die gleiche Strecke in die dem Großen Wagen entgegengesetzte Richtung."
+   },
+   "Cep": {
+    "name": "Kepheus",
+    "info": "Fünf Sterne, die aussehen wie ein von Kindern gemaltes Haus. Delta Cephei ist der Prototyp jener veränderlichen Sterne, mit denen Astronomen kosmische Entfernungen messen.",
+    "tip": "Zwischen Kassiopeia und dem Polarstern, in Richtung Schwan."
+   },
+   "And": {
+    "name": "Andromeda",
+    "info": "Eine Sternenkette, die von der Ecke des Pegasusquadrats nach Nordosten läuft; hier liegt die berühmte Andromedagalaxie (M31).",
+    "tip": "Eine zweiarmige Sternenreihe, die an der Nordostecke des Pegasusquadrats (Alpheratz) beginnt."
+   },
+   "Per": {
+    "name": "Perseus",
+    "info": "Der Held mit dem Haupt der Medusa. Hier stehen Algol (der „Teufelsstern“) und der Radiant der Perseiden im August.",
+    "tip": "Östlich der Kassiopeia und nordwestlich von Kapella, ein umgedrehtes „λ“."
+   },
+   "Ori": {
+    "name": "Orion",
+    "info": "Der König des Winterhimmels: an den Schultern das rote Beteigeuze und Bellatrix, an den Füßen das blaue Rigel und Saiph, dazwischen der Gürtel aus drei Sternen. Der Orionnebel in seinem Schwert ist mit bloßem Auge sichtbar.",
+    "tip": "Im Winter im Süden: eine Sanduhrform mit drei Sternen in einer Reihe in der Mitte, selbst aus der Stadt leicht zu finden."
+   },
+   "Tau": {
+    "name": "Stier",
+    "info": "Das V-förmige Gesicht des Stiers sind die Hyaden, sein Auge das orange Aldebaran, auf seinem Rücken sitzen die Plejaden (M45).",
+    "tip": "Verlängere den Oriongürtel nach Nordwesten (nach rechts oben): Du kommst zu Aldebaran und dann zu den Plejaden."
+   },
+   "Gem": {
+    "name": "Zwillinge",
+    "info": "Die „Köpfe“ der Zwillinge sind die hellen Sterne Kastor und Pollux; ihre Körper reichen in Richtung Orion. Von hier kommen die Geminiden, der reichste Meteorstrom des Jahres im Dezember.",
+    "tip": "Zwei helle Sterne nebeneinander, nordöstlich des Orion."
+   },
+   "Aur": {
+    "name": "Fuhrmann",
+    "info": "Ein großes Fünfeck, angeführt vom hellen Kapella, mit drei schönen offenen Sternhaufen (M36, M37, M38).",
+    "tip": "An Winterabenden hoch über dir: das gelbliche Kapella und sein Fünfeck."
+   },
+   "CMa": {
+    "name": "Großer Hund",
+    "info": "Sirius, der hellste Stern des Nachthimmels, ist der „Hundsstern“ dieses Sternbilds. Aus Mitteleuropa steht er tief im Süden.",
+    "tip": "Verlängere den Oriongürtel nach Südosten (nach links unten): Du landest bei Sirius."
+   },
+   "CMi": {
+    "name": "Kleiner Hund",
+    "info": "Kaum mehr als zwei Sterne: Prokyon und Gomeisa. Prokyon bildet mit Sirius und Beteigeuze das Winterdreieck.",
+    "tip": "Der helle Prokyon, östlich von Beteigeuze und nördlich von Sirius."
+   },
+   "Leo": {
+    "name": "Löwe",
+    "info": "Eines der wenigen Sternbilder, die wirklich aussehen wie ihr Namensgeber: ein umgedrehtes Fragezeichen (die „Sichel“) als Kopf und ein Dreieck als Hinterteil. Im November kommen von hier die Leoniden.",
+    "tip": "Lass den Kasten des Großen Wagens nach unten „auslaufen“: Das Wasser tropft auf den Rücken des Löwen."
+   },
+   "Cnc": {
+    "name": "Krebs",
+    "info": "Das lichtschwächste Tierkreissternbild, aus der Stadt kaum zu erkennen. Der Krippe-Sternhaufen (M44) in der Mitte ist im Fernglas wunderschön.",
+    "tip": "Die schwache Gegend zwischen Pollux in den Zwillingen und Regulus im Löwen."
+   },
+   "Vir": {
+    "name": "Jungfrau",
+    "info": "Das zweitgrößte Sternbild am Himmel. Abgesehen von der hellen Spica sind seine Sterne schwach; im Norden liegt der Virgo-Galaxienhaufen mit Tausenden von Galaxien.",
+    "tip": "Folge dem Bogen der Wagendeichsel zu Arktur und dann weiter bis zu Spica."
+   },
+   "Boo": {
+    "name": "Bärenhüter",
+    "info": "Eine Drachen- oder Eistütenform, angeführt vom orangefarbenen Arktur.",
+    "tip": "Folge dem Bogen der Deichsel des Großen Wagens bis zu Arktur."
+   },
+   "CrB": {
+    "name": "Nördliche Krone",
+    "info": "Ein zierlicher Halbkreis aus Sternen; sein hellster Stern, Gemma (Alphekka), ist das „Juwel der Krone“.",
+    "tip": "Ein kleiner Bogen zwischen Arktur und Wega, näher an Arktur."
+   },
+   "Her": {
+    "name": "Herkules",
+    "info": "Erkennbar am „Schlussstein“, einem Viereck in der Mitte; an seiner Westseite liegt der berühmte Herkuleshaufen (M13).",
+    "tip": "Ein schwaches Viereck zwischen Wega und Arktur, näher an Wega."
+   },
+   "Lyr": {
+    "name": "Leier",
+    "info": "Klein, aber reich: die strahlende Wega, der Doppel-Doppelstern und der Ringnebel (M57).",
+    "tip": "Die blauweiße Wega, die an Sommerabenden hoch oben leuchtet, und gleich daneben ein kleines Parallelogramm."
+   },
+   "Cyg": {
+    "name": "Schwan",
+    "info": "Ein Schwan, der entlang der Milchstraße fliegt, auch „Kreuz des Nordens“ genannt. Sein Schwanz ist Deneb, sein Schnabel der farbige Doppelstern Albireo.",
+    "tip": "Ein großes Kreuz entlang der Milchstraße, ausgehend von Deneb, der Ecke des Sommerdreiecks."
+   },
+   "Aql": {
+    "name": "Adler",
+    "info": "Der helle Atair mit je einem Stern zu beiden Seiten; der Körper des fliegenden Adlers liegt in der Milchstraße.",
+    "tip": "Atair, an der Südecke des Sommerdreiecks."
+   },
+   "Sge": {
+    "name": "Pfeil",
+    "info": "Eines der kleinsten Sternbilder, genau wie ein Pfeil geformt. Der Sternhaufen M71 und der Hantelnebel (M27) liegen in der Nähe.",
+    "tip": "Ein kleiner Pfeil zwischen Atair und Albireo, näher an Atair."
+   },
+   "Del": {
+    "name": "Delfin",
+    "info": "Ein niedlicher Delfin aus einer kleinen Raute und einem Schwanz.",
+    "tip": "Etwa 15° nordöstlich von Atair; unter dunklem Himmel springt er sofort ins Auge."
+   },
+   "Sco": {
+    "name": "Skorpion",
+    "info": "Eines der seltenen Sternbilder, die wirklich wie ihr Namensgeber aussehen: das rote Herz Antares und ein geschwungener Schwanz. Aus mittleren nördlichen Breiten streift er an Sommerabenden den Südhorizont; aus Mitteleuropa ist der Schwanz kaum zu sehen.",
+    "tip": "Im Sommer tief im Süden: der rote Antares und der Schwanz, der sich von ihm nach unten windet."
+   },
+   "Sgr": {
+    "name": "Schütze (Teekanne)",
+    "info": "Seine hellen Sterne zeichnen eine Teekanne; der „Dampf“ aus der Tülle ist das Zentrum der Milchstraße. Hier liegen einige der schönsten Nebel: Lagunen-, Trifid- und Omeganebel.",
+    "tip": "Im Sommer eine Teekannenform über dem Südhorizont, östlich des Skorpions."
+   },
+   "Oph": {
+    "name": "Schlangenträger",
+    "info": "Der Heiler, der die Schlange hält; groß, aber sternarm. Er enthält viele Kugelsternhaufen (M10, M12 und weitere).",
+    "tip": "Südlich des Herkules, nördlich des Skorpions; Ras Alhague bildet den Kopf."
+   },
+   "Peg": {
+    "name": "Pegasus",
+    "info": "Das große „Pegasusquadrat“ aus vier Sternen ist der Wegweiser am Herbsthimmel. Der Sternhaufen M15 sitzt an der Nase des Pferdes.",
+    "tip": "An Herbstabenden im Südosten oder hoch oben ein großes, leeres Quadrat suchen."
+   },
+   "Ari": {
+    "name": "Widder",
+    "info": "Ein kleiner Knick aus wenigen Sternen; in der Antike markierte er den Frühlingsanfang.",
+    "tip": "Zwischen den Plejaden und dem Pegasusquadrat: das Paar Hamal und Sheratan."
+   },
+   "Psc": {
+    "name": "Fische",
+    "info": "Ein langes „V“ aus schwachen Sternen; der Ring am Westende ist der Asterismus „Circlet“. Braucht dunklen Himmel.",
+    "tip": "Südlich und östlich des Pegasusquadrats."
+   },
+   "Aqr": {
+    "name": "Wassermann",
+    "info": "Der Wasserträger, in der Mitte ein kleiner Y-förmiger „Wasserkrug“. Hier liegen der Helixnebel und der Saturnnebel.",
+    "tip": "Südwestlich des Pegasusquadrats, an Herbstabenden im Süden."
+   },
+   "Cap": {
+    "name": "Steinbock",
+    "info": "Ein breites Dreieck oder „Lächeln“; den Doppelstern Algedi kann man mit bloßem Auge trennen.",
+    "tip": "Etwa 25–30° süd-südöstlich von Atair, an Herbstabenden im Süden."
+   },
+   "Dra": {
+    "name": "Drache",
+    "info": "Ein langer Drache, der sich zwischen den beiden Bären windet; sein Kopf ist ein Viereck aus vier Sternen nahe der Wega.",
+    "tip": "Such nördlich der Wega das kleine Viereck des Drachenkopfs und folge dann dem Körper nach Norden."
+   },
+   "Lib": {
+    "name": "Waage",
+    "info": "Sterne, die früher als Scheren des Skorpions galten; Zuben-el-Dschenubi lässt sich im Fernglas leicht in zwei Sterne trennen.",
+    "tip": "Zwischen Spica und Antares."
+   },
+   "Crv": {
+    "name": "Rabe",
+    "info": "Ein kleines Trapez aus vier Sternen, an Frühlingsabenden im Süden leicht zu erkennen.",
+    "tip": "Eine kleine Segelform west-südwestlich von Spica."
+   },
+   "Com": {
+    "name": "Haar der Berenike",
+    "info": "Das Haar, das Königin Berenike den Göttern opferte; in Wahrheit ein naher offener Sternhaufen (Mel 111). In dieser Gegend liegen Hunderte von Galaxien.",
+    "tip": "Zwischen Denebola (dem Schwanz des Löwen) und Arktur: unter dunklem Himmel ein Gestöber feiner Sterne."
+   }
+  }
+ },
+ "showers": {
+  "quadrantids": {
+   "name": "Quadrantiden",
+   "parent": "2003 EH1 (Asteroid)"
+  },
+  "lyrids": {
+   "name": "Lyriden",
+   "parent": "Komet C/1861 G1 Thatcher"
+  },
+  "eta-aquariids": {
+   "name": "Eta-Aquariiden",
+   "parent": "Halleyscher Komet"
+  },
+  "s-delta-aquariids": {
+   "name": "Südliche Delta-Aquariiden",
+   "parent": "96P/Machholz"
+  },
+  "perseids": {
+   "name": "Perseiden",
+   "parent": "109P/Swift-Tuttle"
+  },
+  "draconids": {
+   "name": "Draconiden",
+   "parent": "21P/Giacobini-Zinner"
+  },
+  "orionids": {
+   "name": "Orioniden",
+   "parent": "Halleyscher Komet"
+  },
+  "s-taurids": {
+   "name": "Südliche Tauriden",
+   "parent": "2P/Encke (langsame Feuerkugeln)"
+  },
+  "n-taurids": {
+   "name": "Nördliche Tauriden",
+   "parent": "2P/Encke (langsame Feuerkugeln)"
+  },
+  "leonids": {
+   "name": "Leoniden",
+   "parent": "55P/Tempel-Tuttle"
+  },
+  "geminids": {
+   "name": "Geminiden",
+   "parent": "3200 Phaethon (Asteroid)"
+  },
+  "ursids": {
+   "name": "Ursiden",
+   "parent": "8P/Tuttle"
+  }
+ }
+}

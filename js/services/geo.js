@@ -5,8 +5,10 @@
  *    Safari "Konum" izni ister). Koordinat ~100 m hassasiyete yuvarlanır: gökyüzü
  *    hesabı için fazlası gereksiz, gizlilik için de daha iyi.
  *  - Konuma isim: BigDataCloud'un anahtarsız istemci uç noktası (ters geokodlama).
- *  - Şehir arama: Open-Meteo Geocoding API (anahtarsız, Türkçe sonuç).
+ *  - Şehir arama: Open-Meteo Geocoding API (anahtarsız, sonuçlar seçili dilde).
  */
+
+import { t, getLang } from '../../core/i18n.js';
 
 const round = (x, digits = 3) => Math.round(x * 10 ** digits) / 10 ** digits;
 
@@ -14,7 +16,7 @@ const round = (x, digits = 3) => Math.round(x * 10 ** digits) / 10 ** digits;
 export function getCurrentPosition() {
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) {
-      reject(new Error('Bu tarayıcı konum bulmayı desteklemiyor.'));
+      reject(new Error(t('geo.unsupported')));
       return;
     }
     navigator.geolocation.getCurrentPosition(
@@ -24,12 +26,8 @@ export function getCurrentPosition() {
         elevation: pos.coords.altitude != null ? Math.round(pos.coords.altitude) : null,
       }),
       (err) => {
-        const messages = {
-          1: 'Konum izni verilmedi. Tarayıcı ayarlarından izin verebilir ya da şehir arayabilirsin.',
-          2: 'Konum bulunamadı. Şehir aramayı dene.',
-          3: 'Konum isteği zaman aşımına uğradı. Tekrar dene.',
-        };
-        reject(new Error(messages[err.code] || 'Konum alınamadı.'));
+        const key = { 1: 'geo.denied', 2: 'geo.unavailable', 3: 'geo.timeout' }[err.code] || 'geo.failed';
+        reject(new Error(t(key)));
       },
       { enableHighAccuracy: false, timeout: 15000, maximumAge: 10 * 60 * 1000 },
     );
@@ -39,7 +37,7 @@ export function getCurrentPosition() {
 /** Koordinata yer adı bulur; başarısız olursa koordinatları döndürür. */
 export async function reverseGeocode(lat, lon) {
   try {
-    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=tr`;
+    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${getLang()}`;
     const res = await fetch(url);
     if (!res.ok) throw new Error();
     const j = await res.json();
@@ -58,9 +56,9 @@ export async function reverseGeocode(lat, lon) {
 export async function searchPlaces(query) {
   const q = query.trim();
   if (q.length < 2) return [];
-  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=tr&format=json`;
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=${getLang()}&format=json`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error('Arama yapılamadı.');
+  if (!res.ok) throw new Error(t('geo.searchFailed'));
   const j = await res.json();
   return (j.results || []).map((r) => ({
     name: r.name,

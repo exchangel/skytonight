@@ -12,18 +12,24 @@
  * Her faktör 0 (berbat) ile 1 (kusursuz) arasında bir çarpana dönüşür. Bulut ve yağış
  * "kapı" görevindedir: kapalı gökyüzünde diğer her şey mükemmel olsa da skor sıfırlanır.
  *
- * Eşik değerleri amatör gözlemcilerin pratik deneyimine göre seçildi; hepsi bu dosyada,
- * tek yerde duruyor. İstersen kendi deneyimine göre ayarla.
+ * Skor şu soruya cevap verir: "Bu konumdan, bu gece, elimden gelenin ne kadarını
+ * yapabilirim?" Bu yüzden konumun hiç değişmeyen özellikleri (ışık kirliliği) skoru yalnızca
+ * hafifçe etkiler; hangi cismin görüleceğine visibility.js ayrıca karar verir. Aksi hâlde
+ * şehirdeki biri için açık ve aysız bir gece bile hiçbir zaman "iyi" çıkmaz.
+ *
+ * Eşikler Türkiye'nin iklimine göre ayarlandı: kışın 250 hPa jet akımı çoğu gece
+ * 120–180 km/s eser, gece nemi %70–85 olağandır. Bunlar gezegen ayrıntısını biraz
+ * azaltır ama gözlemi engellemez; skor da onları "ceza" değil "küçük düşüş" olarak görür.
  */
+
+import { t } from './i18n.js';
 
 export const STATUS_THRESHOLDS = { good: 70, ok: 40 };
 
-export const STATUS_INFO = {
-  good: { label: 'Gözlem gecesi', emoji: '🟢', short: 'İyi' },
-  ok: { label: 'İdare eder', emoji: '🟡', short: 'Orta' },
-  bad: { label: 'Bugün dinlen', emoji: '🔴', short: 'Kötü' },
-  none: { label: 'Tahmin yok', emoji: '⚪', short: '—' },
-};
+/** Durumun seçili dildeki adı: "Gözlem gecesi", "İdare eder"... */
+export function statusLabel(status) {
+  return t(`status.${status}`);
+}
 
 /** Skoru renk durumuna çevirir: 'good' | 'ok' | 'bad' | 'none' */
 export function statusFromScore(score) {
@@ -64,12 +70,16 @@ export function effectiveCloud(h) {
   return Math.round(100 * (1 - clear));
 }
 
-/** Şeffaflık: havanın ne kadar "berrak" olduğu (nem, toz, ince bulut, görüş). */
+/**
+ * Şeffaflık: havanın ne kadar "berrak" olduğu (nem, toz, ince bulut, görüş).
+ * Nem ancak %75'i geçince belirgin pus yapar; doymaya yaklaştıkça hızla kötüleşir.
+ * Sirrusun bir kısmı zaten etkin bulutta sayıldığı için burada yalnızca kalan etkisi var.
+ */
 function transparencyFactor(h) {
-  const humidity = lowerIsBetter(h.rh, 65, 98, 0.45);
-  const cirrus = 1 - 0.5 * (h.high / 100);
-  const aerosol = h.aod == null ? 1 : lowerIsBetter(h.aod, 0.12, 0.6, 0.35);
-  const visibility = h.visibility == null ? 1 : higherIsBetter(h.visibility, 5000, 20000, 0.5);
+  const humidity = lowerIsBetter(h.rh, 75, 100, 0.55);
+  const cirrus = 1 - 0.3 * (h.high / 100);
+  const aerosol = h.aod == null ? 1 : lowerIsBetter(h.aod, 0.15, 0.7, 0.4);
+  const visibility = h.visibility == null ? 1 : higherIsBetter(h.visibility, 5000, 15000, 0.5);
   return clamp01(humidity * cirrus * aerosol * visibility);
 }
 
@@ -80,17 +90,22 @@ function transparencyFactor(h) {
 export function hourFactors(h) {
   const cloudPct = effectiveCloud(h);
   const dewSpread = h.temp - h.dew; // sıcaklık − çiy noktası; küçükse mercek/ayna buğulanır
-  const windEff = Math.max(h.wind, (h.gust ?? h.wind) * 0.7); // ani hamleler de titretir
+  // Ani hamleler de titretir, ama 10 m'deki hamle tahmini yere yakın, korunaklı bir
+  // gözlem noktasına göre abartılıdır; bu yüzden %60'ı alınır.
+  const windEff = Math.max(h.wind, (h.gust ?? h.wind) * 0.6);
   return {
     cloudPct,
     dewSpread,
     windEff,
+    // Bulut skorun en belirleyici etkeni ve tahminde en çok oynayan değer; bu yüzden bilerek sıkı.
     cloud: lowerIsBetter(cloudPct, 10, 70), // %10'a kadar kusursuz, %70'te gözlem biter
     precip: lowerIsBetter(h.pop, 20, 70),
-    seeing: lowerIsBetter(h.jet, 60, 160, 0.25), // jet akımı (km/s): >100 titrek görüntü
-    wind: lowerIsBetter(windEff, 12, 35, 0.2), // EQ-2 hafif kundak: 12 km/s üstü titretir
-    windPhoto: lowerIsBetter(windEff, 8, 22, 0), // fotoğrafta tolerans daha düşük
-    dew: higherIsBetter(dewSpread, 0.5, 4, 0.5),
+    // Jet akımı (250 hPa, km/s) seeing'in kaba bir göstergesi. 13 cm gibi küçük açıklıklar
+    // atmosfere büyük teleskoplardan daha az duyarlıdır; bu yüzden taban %35.
+    seeing: lowerIsBetter(h.jet, 90, 200, 0.35),
+    wind: lowerIsBetter(windEff, 15, 40, 0.3), // hafif kundaklar 15 km/s üstünde titrer
+    windPhoto: lowerIsBetter(windEff, 8, 25, 0), // fotoğrafta tolerans daha düşük
+    dew: higherIsBetter(dewSpread, 0, 3, 0.6), // çiğ ekipmanı rahatsız eder, gökyüzünü değil
     transparency: transparencyFactor(h),
   };
 }
@@ -115,8 +130,13 @@ export function moonFactor(moonAlt, moonIllum) {
   return clamp01(1 - 0.92 * Math.pow(moonIllum, 0.8) * height);
 }
 
-/** Işık kirliliği (Bortle 1–9) derin uzay skoruna çarpan olarak etki eder. */
-const BORTLE_FACTOR = [1.0, 1.0, 0.97, 0.92, 0.85, 0.77, 0.68, 0.58, 0.5];
+/**
+ * Işık kirliliği (Bortle 1–9) derin uzay skoruna hafif bir çarpan olarak etki eder.
+ * Etkisi bilerek küçük: hangi galaksinin bu gökyüzünde kaybolduğunu görünürlük modeli
+ * cisim cisim hesaplıyor. Burada yalnızca "şehirde derin uzay her zaman biraz daha zor"
+ * gerçeği yansıtılıyor.
+ */
+const BORTLE_FACTOR = [1.0, 1.0, 0.98, 0.95, 0.92, 0.88, 0.84, 0.8, 0.75];
 
 export function bortleFactor(bortle) {
   const b = Math.min(9, Math.max(1, Math.round(bortle || 5)));
@@ -137,14 +157,14 @@ export function hourScores({ weather, sunAlt, moonAlt, moonIllum, bortle, bright
   const sky = f.cloud * f.precip;
 
   const moon = moonFactor(moonAlt, moonIllum);
-  const deepSkyQuality = 0.65 * f.transparency + 0.2 * f.wind + 0.15 * f.dew;
+  const deepSkyQuality = 0.7 * f.transparency + 0.15 * f.wind + 0.15 * f.dew;
   const deepSky = 100 * sky * darknessForDeepSky(sunAlt) * Math.pow(moon, 0.7) * bortleFactor(bortle) * deepSkyQuality;
 
   let planet = null;
   let photo = null;
   if (brightTargetUp) {
     const dark = darknessForPlanets(sunAlt);
-    planet = 100 * sky * dark * (0.5 * f.seeing + 0.3 * f.wind + 0.2 * f.dew);
+    planet = 100 * sky * dark * (0.4 * f.seeing + 0.35 * f.wind + 0.25 * f.dew);
     photo = 100 * sky * dark * Math.pow(f.seeing, 1.3) * (0.3 + 0.7 * f.windPhoto);
   }
 
@@ -206,26 +226,12 @@ export function bestBlock(hours, kind, blockLength = 3) {
 const mean = (arr) => (arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : null);
 
 export function cloudText(pct) {
-  if (pct == null) return 'Bulut verisi yok';
-  if (pct < 10) return 'Açık';
-  if (pct < 30) return 'Az bulutlu';
-  if (pct < 60) return 'Parçalı bulutlu';
-  if (pct < 85) return 'Çok bulutlu';
-  return 'Kapalı';
-}
-
-export function seeingText(jet) {
-  if (jet == null) return '—';
-  if (jet < 60) return 'iyi';
-  if (jet < 110) return 'orta';
-  return 'zayıf';
-}
-
-export function dewRiskText(spread) {
-  if (spread == null) return '—';
-  if (spread < 2) return 'yüksek';
-  if (spread < 4) return 'orta';
-  return 'düşük';
+  if (pct == null) return t('cloud.none');
+  if (pct < 10) return t('cloud.clear');
+  if (pct < 30) return t('cloud.few');
+  if (pct < 60) return t('cloud.partly');
+  if (pct < 85) return t('cloud.mostly');
+  return t('cloud.overcast');
 }
 
 /**
@@ -281,73 +287,72 @@ export function summarizeNight(hours, ctx) {
     status,
     summary,
     headline: buildHeadline(status, planet, deepSky, summary),
-    reasons: summary ? buildReasons(summary, darkHours, ctx) : [{ tone: 'info', text: 'Bu gece için hava tahmini henüz yok (en fazla ~8 gün ilerisi tahmin edilebiliyor).' }],
+    reasons: summary ? buildReasons(summary, darkHours, ctx) : [{ tone: 'info', text: t('reason.noForecast') }],
   };
 }
 
 function buildHeadline(status, planet, deepSky, summary) {
-  if (status === 'none') return 'Bu gece için hava tahmini yok.';
+  if (status === 'none') return t('headline.none');
   const p = planet ? planet.score : 0;
   const d = deepSky ? deepSky.score : 0;
-  if (summary && summary.cloudPct >= 70) return 'Bulutlar gökyüzünü kapatıyor.';
+  if (summary && summary.cloudPct >= 70) return t('headline.cloudy');
   if (status === 'good') {
-    if (p >= 70 && d >= 70) return 'Hem gezegenler hem derin uzay için iyi bir gece.';
+    if (p >= 70 && d >= 70) return t('headline.both');
     if (p >= 70) {
-      const quality = p >= 85 ? 'harika' : 'iyi';
-      return d < 40 ? `Ay ve gezegenler için ${quality}; galaksiler için gökyüzü fazla parlak.` : `Ay ve gezegenler için ${quality} bir gece.`;
+      const great = p >= 85;
+      return d < 40 ? t('headline.planetsMoonBright', { great }) : t('headline.planets', { great });
     }
-    return 'Derin uzay (galaksi, bulutsu, küme) için iyi bir gece.';
+    return t('headline.deepSky');
   }
-  if (status === 'ok') return 'Gözlem yapılabilir ama koşullar ideal değil.';
-  return 'Koşullar gözlem için elverişsiz.';
+  if (status === 'ok') return t('headline.ok');
+  return t('headline.bad');
 }
 
 /** Kullanıcıya "neden bu renk?" sorusunun cevabını veren kısa maddeler. */
 function buildReasons(s, darkHours, ctx) {
   const out = [];
-  const add = (tone, text) => out.push({ tone, text });
+  const add = (tone, key, params) => out.push({ tone, text: t(key, params) });
+  const pct = (v) => Math.round(v);
 
   // Bulut
-  if (s.cloudPct < 15) add('good', 'Gökyüzü açık görünüyor.');
-  else if (s.cloudPct < 40) add('info', `Parçalı bulut (%${s.cloudPct}): bulut aralarından gözlem yapılabilir.`);
-  else add('bad', `Bulutlu (%${s.cloudPct}).`);
+  if (s.cloudPct < 15) add('good', 'reason.clear');
+  else if (s.cloudPct < 40) add('info', 'reason.partly', { pct: s.cloudPct });
+  else add('bad', 'reason.cloudy', { pct: s.cloudPct });
 
-  if (s.pop >= 40) add('bad', `Yağış ihtimali %${Math.round(s.pop)} — teleskobu dışarıda bırakma.`);
+  if (s.pop >= 40) add('bad', 'reason.rain', { pct: pct(s.pop) });
 
   // Ay
   const moonUpShare = darkHours.length ? darkHours.filter((h) => h.moonAlt > 5).length / darkHours.length : 0;
-  if (ctx.moonIllum >= 0.5 && moonUpShare >= 0.5) {
-    add('bad', `Parlak Ay (%${Math.round(ctx.moonIllum * 100)}) gecenin çoğunda gökyüzünde: sönük galaksiler zor; Ay'ın kendisi ve gezegenler için sorun yok.`);
-  } else if (ctx.moonIllum < 0.25 || moonUpShare < 0.25) {
-    add('good', 'Ay ışığı az — derin uzay için ideal karanlık.');
-  } else {
-    add('info', `Ay (%${Math.round(ctx.moonIllum * 100)}) gecenin bir kısmında gökyüzünde; Ay batınca galaksilere geç.`);
-  }
+  const moonPct = pct(ctx.moonIllum * 100);
+  if (ctx.moonIllum >= 0.5 && moonUpShare >= 0.5) add('bad', 'reason.moonBright', { pct: moonPct });
+  else if (ctx.moonIllum < 0.25 || moonUpShare < 0.25) add('good', 'reason.moonDark');
+  else add('info', 'reason.moonPart', { pct: moonPct });
 
   // Seeing (jet akımı)
   if (s.jet != null) {
-    if (s.jet < 60) add('good', 'Atmosfer sakin: gezegen ayrıntıları için iyi (tahmini seeing).');
-    else if (s.jet >= 110) add('bad', `Jet akımı güçlü (${Math.round(s.jet)} km/s): yıldızlar titrer, yüksek büyütme bulanık olur.`);
+    if (s.jet < 90) add('good', 'reason.seeingGood');
+    else if (s.jet >= 160) add('bad', 'reason.seeingBad', { jet: pct(s.jet) });
+    else add('info', 'reason.seeingFair', { jet: pct(s.jet) });
   }
 
   // Rüzgar
-  if (s.wind >= 20) add('bad', `Rüzgar ~${Math.round(s.wind)} km/s: EQ-2 kundak titreyebilir; rüzgarı kesen bir köşe seç.`);
-  else if (s.wind < 10) add('good', 'Rüzgar hafif.');
+  if (s.wind >= 25) add('bad', 'reason.windy', { wind: pct(s.wind) });
+  else if (s.wind < 12) add('good', 'reason.calm');
 
   // Çiğ
-  if (s.dewSpread < 2) add('bad', 'Çiğ riski yüksek: kullanmadığında merceklerin kapağını kapalı tut, bulucu dürbünü buğulanabilir.');
-  else if (s.dewSpread < 4) add('info', 'Gece ilerledikçe çiğ oluşabilir.');
+  if (s.dewSpread < 1.5) add('bad', 'reason.dewHigh');
+  else if (s.dewSpread < 3) add('info', 'reason.dewMaybe');
 
   // Şeffaflık
-  if (s.dust > 50 || (s.aod != null && s.aod > 0.35)) add('bad', 'Havada toz/aerosol yüksek: şeffaflık düşük, sönük cisimler kaybolur.');
-  else if (s.rh > 88) add('info', `Nem yüksek (%${Math.round(s.rh)}): gökyüzü sütlü görünebilir.`);
-  else if (s.transparency > 0.85) add('good', 'Hava berrak (şeffaflık iyi).');
+  if (s.dust > 50 || (s.aod != null && s.aod > 0.4)) add('bad', 'reason.dust');
+  else if (s.rh > 90) add('info', 'reason.humid', { pct: pct(s.rh) });
+  else if (s.transparency > 0.85) add('good', 'reason.transparent');
 
   // Karanlık ve ışık kirliliği
-  if (!ctx.hasAstroDark) add('info', 'Bu gece tam astronomik karanlık oluşmuyor.');
-  if (ctx.bortle >= 7) add('info', `Işık kirliliği yüksek (Bortle ${ctx.bortle}): Ay, gezegen, çift yıldız ve parlak kümelere odaklan.`);
+  if (!ctx.hasAstroDark) add('info', 'reason.noAstroDark');
+  if (ctx.bortle >= 7) add('info', 'reason.lightPollution', { bortle: ctx.bortle });
 
-  if (s.temp != null && s.temp < 5) add('info', `Soğuk (${Math.round(s.temp)}°C): sıkı giyin; teleskobu 30 dk önceden dışarı çıkar ki ısısı dengelensin.`);
+  if (s.temp != null && s.temp < 5) add('info', 'reason.cold', { temp: pct(s.temp) });
 
   const order = { bad: 0, good: 1, info: 2 };
   return out.sort((a, b) => order[a.tone] - order[b.tone]);

@@ -9,18 +9,7 @@
  */
 
 import { formatNumber } from './format.js';
-
-/** 8 ana yön. `dative`: "...-e/-a doğru" hâli ("Güneydoğuya dön"). */
-const COMPASS_POINTS = [
-  { short: 'K', name: 'Kuzey', dative: 'Kuzeye' },
-  { short: 'KD', name: 'Kuzeydoğu', dative: 'Kuzeydoğuya' },
-  { short: 'D', name: 'Doğu', dative: 'Doğuya' },
-  { short: 'GD', name: 'Güneydoğu', dative: 'Güneydoğuya' },
-  { short: 'G', name: 'Güney', dative: 'Güneye' },
-  { short: 'GB', name: 'Güneybatı', dative: 'Güneybatıya' },
-  { short: 'B', name: 'Batı', dative: 'Batıya' },
-  { short: 'KB', name: 'Kuzeybatı', dative: 'Kuzeybatıya' },
-];
+import { t } from './i18n.js';
 
 /** Açıyı 0–360 aralığına getirir. */
 export function normalizeAzimuth(az) {
@@ -30,11 +19,11 @@ export function normalizeAzimuth(az) {
 /**
  * Azimutu en yakın 8 ana yöne yuvarlar (her yön 45°'lik bir dilim).
  * @param {number} azimuth derece
- * @returns {{short:string, name:string, dative:string}}
+ * @returns {{short:string, name:string, toward:string}} toward: "Güneydoğuya", "south-east"…
  */
 export function compassPoint(azimuth) {
   const index = Math.round(normalizeAzimuth(azimuth) / 45) % 8;
-  return COMPASS_POINTS[index];
+  return t('compass')[index];
 }
 
 /** "Güneydoğu (135°)" */
@@ -50,12 +39,12 @@ export function fistsFromAltitude(altitude) {
 
 /** İrtifayı sözle anlatır. */
 export function altitudeWords(altitude) {
-  if (altitude < 0) return 'ufkun altında';
-  if (altitude < 10) return 'ufka çok yakın';
-  if (altitude < 30) return 'alçakta';
-  if (altitude < 60) return 'orta yükseklikte';
-  if (altitude < 80) return 'yüksekte';
-  return 'neredeyse tam tepede';
+  if (altitude < 0) return t('alt.below');
+  if (altitude < 10) return t('alt.veryLow');
+  if (altitude < 30) return t('alt.low');
+  if (altitude < 60) return t('alt.mid');
+  if (altitude < 80) return t('alt.high');
+  return t('alt.zenith');
 }
 
 /**
@@ -66,11 +55,8 @@ export function pointingInstruction(azimuth, altitude) {
   const p = compassPoint(azimuth);
   const az = Math.round(normalizeAzimuth(azimuth));
   const alt = Math.round(altitude);
-  if (alt >= 80) {
-    return `Neredeyse tam tepende (${alt}°) — başını dik yukarı kaldır, hafifçe ${p.dative.toLowerCase()} doğru bak.`;
-  }
-  const fists = fistsFromAltitude(altitude);
-  return `${p.dative} (${az}°) dön, ufkun ${alt}° üstüne bak (≈${formatNumber(fists, 1)} yumruk).`;
+  if (alt >= 80) return t('point.overhead', { alt, toward: p.toward });
+  return t('point.instruction', { toward: p.toward, az, alt, fists: formatNumber(fistsFromAltitude(altitude), 1) });
 }
 
 /** Kartlarda kısa gösterim: "GD · 35°" */

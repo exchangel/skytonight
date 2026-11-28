@@ -1,5 +1,5 @@
 {
-  "name": "SkyTonight — Gözlem Asistanı",
+  "name": "SkyTonight",
   "short_name": "SkyTonight",
   "description": "Bu gece gözlem yapmalı mıyım? Hava, Ay, ışık kirliliği ve ekipmanına göre görebileceğin gök cisimleri.",
   "lang": "tr",
@@ -8,11 +8,7 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#070a14",
-  "theme_color": "#070a14",
-  "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+  "background_color": "#15161d",
+  "theme_color": "#15161d",
+  "icons": []
 }
