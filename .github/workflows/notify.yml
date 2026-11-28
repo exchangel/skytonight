@@ -40,7 +40,7 @@ jobs:
 
       - name: Koşulları hesapla ve e-posta gönder
         env:
-          SUBSCRIBE_API_URL: ${{ vars.SUBSCRIBE_API_URL }}
+          SUBSCRIBE_API_URL: ${{ vars.SUBSCRIBE_API_URL || secrets.SUBSCRIBE_API_URL }}
           SUBSCRIBE_API_KEY: ${{ secrets.SUBSCRIBE_API_KEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
