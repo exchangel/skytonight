@@ -1,9 +1,9 @@
 /**
  * settings-sheet.js — Ayarlar: dil, kayıtlı konumlar, ekipman, gözlem saatleri, e-posta.
  *
- * E-posta hakkında: Site bir sunucu kullanmadığı için e-posta ayarları tarayıcıda değil,
- * GitHub deposundaki gizli bir değişkende (Secret) tutulur. Bu panel o değişkene
- * yapıştırılacak satırı hazırlar; olaylarda işaretlenen hatırlatıcılar da bu satıra girer.
+ * E-posta aboneliği abonelik sunucusunda (server/Code.gs) tutulur. Abone olurken o anki
+ * konum, ekipman ve saat sunucuya gönderilir; onay bağlantısına tıklanınca bu cihaz bir
+ * erişim anahtarı (token) alır ve sonraki güncellemeler (hatırlatıcılar dahil) onunla yapılır.
  */
 
 import { esc, delegate, toast } from './dom.js';
@@ -13,37 +13,45 @@ import { bortleOptions } from './location-sheet.js';
 import { EQUIPMENT_PRESETS } from '../../core/equipment.js';
 import { LANGUAGES, getLang, t } from '../../core/i18n.js';
 import { formatDayMonth } from '../../core/format.js';
+import { isConfigured } from '../services/subscription.js';
 
 const UNTIL_HOURS = [null, 22, 23, 0, 1, 2, 3, 4];
 
-/** Yalnızca henüz gerçekleşmemiş hatırlatıcılar satıra girer. */
+/** Yalnızca henüz gerçekleşmemiş hatırlatıcılar. */
 export function activeReminders(prefs, now = Date.now()) {
   return prefs.reminders.filter((r) => new Date(r.time).getTime() > now - 12 * 3600e3);
 }
 
-/** GitHub Secret'a (NOTIFY_SUBSCRIBERS) yapıştırılacak abone satırı. */
-export function subscriberEntry(app) {
+function mailSection(app, status) {
   const p = app.prefs;
-  const loc = app.location;
-  const n = p.notify;
-  const entry = {
-    name: n.name || t('settings.mail.defaultName'),
-    place: loc ? loc.name : '',
-    lat: loc ? loc.lat : 0,
-    lon: loc ? loc.lon : 0,
-    bortle: loc ? loc.bortle : 5,
-    equipment: p.equipmentId === 'custom' ? 'omegon130' : p.equipmentId,
-    threshold: Number(n.threshold),
-    until: p.untilHour,
-    lang: getLang(),
-    email: n.email || '',
-  };
-  const remind = activeReminders(p).map((r) => r.id);
-  if (remind.length) entry.remind = remind;
-  return JSON.stringify(entry);
+  if (!isConfigured()) return `<p class="hint">${esc(t('settings.mail.notConfigured'))}</p>`;
+
+  const threshold = `<label class="field block"><span>${t('settings.mail.threshold', { value: `<strong data-threshold-label>${p.notify.threshold}</strong>` })}</span>
+      <input type="range" min="50" max="95" step="5" data-input="notify-threshold" value="${p.notify.threshold}"></label>
+    <p class="hint">${esc(t('settings.mail.thresholdHint'))}</p>`;
+  const statusLine = `<p class="status-line" aria-live="polite" data-mail-status>${esc(status)}</p>`;
+
+  if (p.subscription.token) {
+    return `
+      <p>${esc(t('settings.mail.subscribedAs', { email: p.subscription.email }))}</p>
+      <p class="hint">${esc(t('settings.mail.intro'))}</p>
+      ${threshold}
+      <div class="row-actions start">
+        <button class="btn btn-primary" data-action="mail-update">${esc(t('settings.mail.save'))}</button>
+        <button class="btn btn-ghost" data-action="mail-unsubscribe">${esc(t('settings.mail.unsubscribe'))}</button>
+      </div>
+      ${statusLine}`;
+  }
+  return `
+    <p class="hint">${esc(t('settings.mail.intro'))}</p>
+    <label class="field block"><span>${esc(t('settings.mail.name'))}</span><input type="text" data-input="notify-name" value="${esc(p.notify.name)}" maxlength="30" autocomplete="given-name"></label>
+    <label class="field block"><span>${esc(t('settings.mail.email'))}</span><input type="email" data-input="notify-email" value="${esc(p.notify.email)}" autocomplete="email"></label>
+    ${threshold}
+    <div class="row-actions start"><button class="btn btn-primary" data-action="mail-subscribe">${ICONS.mail}<span>${esc(t('settings.mail.subscribe'))}</span></button></div>
+    ${statusLine}`;
 }
 
-function view(app) {
+function view(app, status = '') {
   const p = app.prefs;
   const c = p.customEquipment;
   const tz = app.timeZone;
@@ -102,24 +110,9 @@ function view(app) {
 
     <section class="setting">
       <h3>${ICONS.mail} ${esc(t('settings.mail.title'))}</h3>
-      <p class="hint">${esc(t('settings.mail.intro'))}</p>
-      <label class="field block"><span>${esc(t('settings.mail.name'))}</span><input type="text" data-input="notify-name" value="${esc(p.notify.name)}" maxlength="30"></label>
-      <label class="field block"><span>${esc(t('settings.mail.email'))}</span><input type="email" data-input="notify-email" value="${esc(p.notify.email)}" autocomplete="email"></label>
-      <label class="field block"><span>${t('settings.mail.threshold', { value: `<strong data-threshold-label>${p.notify.threshold}</strong>` })}</span>
-        <input type="range" min="50" max="95" step="5" data-input="notify-threshold" value="${p.notify.threshold}"></label>
-      <p class="hint">${esc(t('settings.mail.thresholdHint'))}</p>
-
+      ${mailSection(app, status)}
       <h4 class="setting-sub">${esc(t('settings.reminders'))}</h4>
       ${reminderList}
-
-      <h4 class="setting-sub">${esc(t('settings.mail.lineTitle'))}</h4>
-      <ol class="steps">
-        <li>${esc(t('settings.mail.step1'))}</li>
-        <li>${t('settings.mail.step2')}</li>
-        <li>${esc(t('settings.mail.step3'))}</li>
-      </ol>
-      <pre class="code" data-subscriber>${esc(subscriberEntry(app))}</pre>
-      <button class="btn btn-primary" data-action="copy-subscriber">${ICONS.copy}<span>${esc(t('settings.mail.copy'))}</span></button>
     </section>
 
     <section class="setting about">
@@ -136,15 +129,30 @@ function view(app) {
 export function openSettingsSheet(app, { focus = null } = {}) {
   const body = openSheet(view(app), { className: 'settings-sheet' });
   const sheet = body.parentElement;
+  const rerender = (status = '') => updateSheet(view(app, status));
+  const setStatus = (text) => {
+    const el = sheet.querySelector('[data-mail-status]');
+    if (el) el.textContent = text;
+  };
   if (focus === 'email') {
-    const input = sheet.querySelector('[data-input="notify-email"]');
-    input.scrollIntoView({ block: 'center' });
-    input.focus({ preventScroll: true });
+    const target = sheet.querySelector('[data-input="notify-email"]') || sheet.querySelector('[data-mail-status]');
+    if (target) {
+      target.scrollIntoView({ block: 'center' });
+      if (target.focus) target.focus({ preventScroll: true });
+    }
   }
-  const rerender = () => updateSheet(view(app));
-  const refreshSubscriber = () => {
-    const pre = sheet.querySelector('[data-subscriber]');
-    if (pre) pre.textContent = subscriberEntry(app);
+
+  // Ağ isteği sürerken düğmeye tekrar basılmasın.
+  const busy = async (el, fn) => {
+    if (el.disabled) return;
+    el.disabled = true;
+    try {
+      await fn();
+    } catch (err) {
+      setStatus(t('settings.mail.error', { error: err.message }));
+    } finally {
+      el.disabled = false;
+    }
   };
 
   delegate(sheet, 'click', {
@@ -159,26 +167,34 @@ export function openSettingsSheet(app, { focus = null } = {}) {
       app.toggleReminder(el.dataset.id, false);
       rerender();
     },
-    'copy-subscriber': async () => {
-      if (!app.prefs.notify.email) {
-        toast(t('settings.mail.needEmail'));
-        sheet.querySelector('[data-input="notify-email"]')?.focus();
+    'mail-subscribe': (el) => busy(el, async () => {
+      const email = app.prefs.notify.email;
+      if (!email) {
+        setStatus(t('settings.mail.needEmail'));
         return;
       }
-      try {
-        await navigator.clipboard.writeText(subscriberEntry(app));
-        toast(t('settings.mail.copied'));
-      } catch {
-        toast(t('settings.mail.copyFailed'));
+      if (!app.location) {
+        setStatus(t('settings.mail.needLocation'));
+        return;
       }
-    },
+      await app.subscribeEmail(email);
+      setStatus(t('settings.mail.sent'));
+    }),
+    'mail-update': (el) => busy(el, async () => {
+      await app.syncSubscription({ fromCurrent: true });
+      setStatus(t('settings.mail.saved'));
+    }),
+    'mail-unsubscribe': (el) => busy(el, async () => {
+      await app.unsubscribeEmail();
+      rerender(t('settings.mail.unsubscribed'));
+    }),
   });
 
   sheet.addEventListener('change', (event) => {
     const input = event.target.dataset.input;
     const value = event.target.value;
     if (input === 'lang') {
-      app.setLanguage(value).then(rerender);
+      app.setLanguage(value).then(() => rerender());
       return;
     }
     if (input === 'loc-bortle') app.updateLocation(event.target.dataset.id, { bortle: Number(value) });
@@ -198,7 +214,6 @@ export function openSettingsSheet(app, { focus = null } = {}) {
         },
       });
     }
-    refreshSubscriber();
   });
 
   sheet.addEventListener('input', (event) => {
@@ -212,6 +227,5 @@ export function openSettingsSheet(app, { focus = null } = {}) {
       sheet.querySelector('[data-threshold-label]').textContent = notify.threshold;
     }
     app.updatePrefs({ notify }, { recompute: false });
-    refreshSubscriber();
   });
 }

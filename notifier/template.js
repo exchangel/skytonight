@@ -24,6 +24,11 @@ function targetLine(r, tz) {
 }
 
 /** Siteye derin bağlantı: e-postadaki düğme siteyi doğrudan o konum, gece ve dille açar. */
+/** Tek tıkla abonelikten çıkma bağlantısı (site, sunucuya sorup sonucu gösterir). */
+export function unsubscribeLink(siteUrl, sub) {
+  return sub.token ? `${siteUrl.replace(/\/?$/, '/')}?unsubscribe=${encodeURIComponent(sub.token)}` : null;
+}
+
 export function siteLink(siteUrl, sub, key) {
   const q = new URLSearchParams({ lat: sub.lat, lon: sub.lon, name: sub.place || sub.name || '', bortle: sub.bortle ?? 6, date: key, lang: getLang() });
   return `${siteUrl.replace(/\/?$/, '/')}?${q}`;
@@ -38,9 +43,10 @@ export function siteLink(siteUrl, sub, key) {
  * @param {Array<object>} [p.reminders] abonenin hatırlatıcı kurduğu, bu geceki olaylar
  * @param {boolean} p.great skor eşiği aştı mı
  * @param {string} p.link
+ * @param {string|null} [p.unsubscribe] abonelikten çıkma bağlantısı
  * @returns {{subject:string, text:string, html:string}}
  */
-export function buildMessage({ sub, night, picks, events, reminders = [], great, link }) {
+export function buildMessage({ sub, night, picks, events, reminders = [], great, link, unsubscribe = null }) {
   const tz = night.timeZone;
   const score = night.overall ? night.overall.score : 0;
   const s = night.summary;
@@ -81,6 +87,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
     for (const e of otherEvents) lines.push(`- ${e.title}`);
   }
   lines.push('', link);
+  if (unsubscribe) lines.push('', `${t('mail.unsubscribe')}: ${unsubscribe}`);
   const text = lines.filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 
   // --- HTML ----------------------------------------------------------------------
@@ -114,7 +121,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
       ${otherEvents.length ? section(t('mail.events'), list(otherEvents.map((e) => `<li><strong>${esc(e.title)}</strong> — ${esc(e.text)}</li>`))) : ''}
       <p style="margin:22px 0 0"><a href="${esc(link)}" style="display:inline-block;background:#b8bdf2;color:#1c1d2a;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:600">${esc(t('mail.cta'))}</a></p>
     </div>
-    <p style="${muted};font-size:12px;text-align:center;margin-top:14px">${esc(t('mail.footer', { threshold: sub.threshold ?? 75 }))}</p>
+    <p style="${muted};font-size:12px;text-align:center;margin-top:14px">${esc(t('mail.footer', { threshold: sub.threshold ?? 75 }))}${unsubscribe ? ` · <a href="${esc(unsubscribe)}" style="color:#6b6879">${esc(t('mail.unsubscribe'))}</a>` : ''}</p>
   </div></body></html>`;
 
   return { subject, text, html };

@@ -26,6 +26,8 @@ import { openSheet, updateSheet } from './ui/sheet.js';
 import { openLocationSheet } from './ui/location-sheet.js';
 import { openSettingsSheet } from './ui/settings-sheet.js';
 import { setLang, getLang, detectLang, normalizeLang, t } from '../core/i18n.js';
+import * as subscription from './services/subscription.js';
+import { activeReminders } from './ui/settings-sheet.js';
 import { fetchWeather } from '../core/weather.js';
 import { evaluateWeek, evaluateNight } from '../core/night.js';
 import { buildTargets, evaluateTargets } from '../core/objects.js';
@@ -101,7 +103,53 @@ const app = {
     }
     savePrefs(state.prefs);
     if (state.location && state.week.length) renderEventsSection();
+    // Aboneysen hatırlatıcı listesi sunucuya da gider; hata olursa sessizce kalır, sonra yeniden denenir.
+    if (state.prefs.subscription.token) app.syncSubscription().catch((err) => console.warn('Reminder sync failed:', err));
     return want;
+  },
+
+  /** Abonelik sunucusuna gönderilecek ayarlar: o anki konum, ekipman, saat, dil ve hatırlatıcılar. */
+  currentMailSettings() {
+    const p = state.prefs;
+    const loc = state.location;
+    return {
+      name: p.notify.name,
+      place: loc.name,
+      lat: loc.lat,
+      lon: loc.lon,
+      bortle: loc.bortle,
+      equipment: p.equipmentId === 'custom' ? 'omegon130' : p.equipmentId,
+      threshold: Number(p.notify.threshold),
+      until: p.untilHour,
+      lang: getLang(),
+      remind: activeReminders(p).map((r) => r.id),
+    };
+  },
+
+  async subscribeEmail(email) {
+    await subscription.subscribe(email, app.currentMailSettings());
+  },
+
+  /**
+   * Sunucudaki ayarları günceller. Varsayılan olarak abone olunan konum korunur ve yalnızca
+   * eşik, dil ve hatırlatıcılar yenilenir; `fromCurrent` ile şu an seçili olan her şey gönderilir.
+   */
+  async syncSubscription({ fromCurrent = false } = {}) {
+    const sub = state.prefs.subscription;
+    if (!sub.token) return;
+    const settings = fromCurrent && state.location
+      ? app.currentMailSettings()
+      : { ...sub.settings, threshold: Number(state.prefs.notify.threshold), lang: getLang(), remind: activeReminders(state.prefs).map((r) => r.id) };
+    await subscription.update(sub.token, settings);
+    state.prefs.subscription = { ...sub, settings };
+    savePrefs(state.prefs);
+  },
+
+  async unsubscribeEmail() {
+    const { token } = state.prefs.subscription;
+    if (token) await subscription.unsubscribe(token);
+    state.prefs.subscription = { token: '', email: '', settings: null };
+    savePrefs(state.prefs);
   },
 
   updatePrefs(patch, { recompute = true } = {}) {
@@ -353,8 +401,8 @@ function bindHandlers() {
     'open-object': (el) => openObject(el.dataset.id),
     'toggle-reminder': (el) => {
       const on = app.toggleReminder(el.dataset.id);
-      if (on && !state.prefs.notify.email) {
-        toast(t('app.reminderNeedsEmail'));
+      if (on && !state.prefs.subscription.token) {
+        toast(t('app.reminderNeedsSub'));
         openSettingsSheet(app, { focus: 'email' });
       } else {
         toast(t(on ? 'app.reminderAdded' : 'app.reminderRemoved'));
@@ -426,6 +474,36 @@ function applyTheme() {
   if (toggle) toggle.setAttribute('aria-pressed', String(red));
 }
 
+/**
+ * E-postalardaki bağlantılar: ?confirm=<token> aboneliği onaylar ve bu cihaza anahtarı kaydeder,
+ * ?unsubscribe=<token> aboneliği bitirir. İşlemden sonra parametre adres çubuğundan silinir.
+ */
+async function handleMailLinks() {
+  const url = new URL(window.location.href);
+  const confirmToken = url.searchParams.get('confirm');
+  const unsubToken = url.searchParams.get('unsubscribe');
+  if (!confirmToken && !unsubToken) return;
+  url.searchParams.delete('confirm');
+  url.searchParams.delete('unsubscribe');
+  window.history.replaceState(null, '', url);
+  try {
+    if (confirmToken) {
+      const res = await subscription.confirm(confirmToken);
+      state.prefs.subscription = { token: res.token, email: res.email, settings: res.settings };
+      state.prefs.notify = { ...state.prefs.notify, email: res.email };
+      savePrefs(state.prefs);
+      toast(t('app.confirmed'));
+    } else {
+      await subscription.unsubscribe(unsubToken);
+      if (state.prefs.subscription.token === unsubToken) state.prefs.subscription = { token: '', email: '', settings: null };
+      savePrefs(state.prefs);
+      toast(t('settings.mail.unsubscribed'));
+    }
+  } catch (err) {
+    toast(confirmToken ? t('app.confirmFailed') : t('settings.mail.error', { error: err.message }));
+  }
+}
+
 /** index.html'deki sabit metinleri (data-i18n) seçili dile çevirir. */
 function applyStaticTexts() {
   document.documentElement.lang = getLang();
@@ -484,6 +562,7 @@ async function init() {
   renderLocationLabel();
 
   const urlLang = new URLSearchParams(window.location.search).get('lang');
+  await subscription.loadConfig();
   setLang(state.prefs.lang || (urlLang && normalizeLang(urlLang, null)) || detectLang(navigator.languages || [navigator.language]));
   applyStaticTexts();
 
@@ -502,6 +581,7 @@ async function init() {
   if (urlDate && /^\d{4}-\d{2}-\d{2}$/.test(urlDate)) state.selectedKey = urlDate;
 
   await refresh();
+  handleMailLinks();
   setInterval(tick, TICK_INTERVAL);
 }
 

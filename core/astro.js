@@ -112,7 +112,7 @@ export function nightWindow(key, observer, timeZone) {
   const nauticalDusk = search(-1, noon, -12);
   const astroDusk = search(-1, noon, -18);
 
-  // Kutup bölgesi gibi uç durumlar için güvenli varsayılan (Türkiye'de oluşmaz).
+  // Kutup bölgesi gibi uç durumlar için güvenli varsayılan (orta enlemlerde oluşmaz).
   if (!sunset) sunset = new Date(noon.getTime() + 6 * 3600e3);
 
   let sunrise = toDate(Astronomy.SearchRiseSet('Sun', observer, +1, sunset, 1));
