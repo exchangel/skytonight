@@ -34,6 +34,7 @@ import { buildTargets, evaluateTargets } from '../core/objects.js';
 import { upcomingEvents } from '../core/events.js';
 import { resolveEquipment } from '../core/equipment.js';
 import { currentNightKey, addDaysToKey, daysBetweenKeys } from '../core/format.js';
+import { fetchKpForecast, auroraForNight } from '../core/aurora.js';
 
 const WEATHER_MAX_AGE = 30 * 60e3;
 const TICK_INTERVAL = 5 * 60e3;
@@ -59,6 +60,9 @@ const state = {
   weatherKey: null,
   weatherAt: 0,
   weatherError: null,
+  kp: null, // NOAA Kp tahmini; alınamazsa kutup ışığı satırı gösterilmez
+  kpAt: 0,
+  aurora: null,
   timeZone: null,
   todayKey: null,
   selectedKey: null,
@@ -123,6 +127,7 @@ const app = {
       until: p.untilHour,
       lang: getLang(),
       remind: activeReminders(p).map((r) => r.id),
+      aurora: p.notify.aurora,
     };
   },
 
@@ -139,7 +144,7 @@ const app = {
     if (!sub.token) return;
     const settings = fromCurrent && state.location
       ? app.currentMailSettings()
-      : { ...sub.settings, threshold: Number(state.prefs.notify.threshold), lang: getLang(), remind: activeReminders(state.prefs).map((r) => r.id) };
+      : { ...sub.settings, threshold: Number(state.prefs.notify.threshold), aurora: state.prefs.notify.aurora, lang: getLang(), remind: activeReminders(state.prefs).map((r) => r.id) };
     await subscription.update(sub.token, settings);
     state.prefs.subscription = { ...sub, settings };
     savePrefs(state.prefs);
@@ -231,6 +236,12 @@ async function refresh({ force = false } = {}) {
   renderLocationLabel();
   const key = `${state.location.lat},${state.location.lon}`;
   const stale = Date.now() - state.weatherAt > WEATHER_MAX_AGE;
+  // Kp konumdan bağımsız: tek istek, hava ile paralel; hata siteyi bozmaz.
+  const kpRequest = force || Date.now() - state.kpAt > WEATHER_MAX_AGE
+    ? fetchKpForecast()
+      .then((series) => { state.kp = series; state.kpAt = Date.now(); })
+      .catch((err) => console.warn('Kp tahmini alınamadı:', err))
+    : null;
   if (force || state.weatherKey !== key || stale) {
     document.body.classList.add('loading');
     try {
@@ -246,6 +257,7 @@ async function refresh({ force = false } = {}) {
       document.body.classList.remove('loading');
     }
   }
+  await kpRequest;
   computeAll();
   render();
 }
@@ -274,6 +286,12 @@ function computeAll() {
   state.night = state.week.find((n) => n.key === state.selectedKey) || evaluateNight({ key: state.selectedKey, ...common });
   computeTargets();
 
+  // Bu gece için yalnızca kalan saatler; ileriki geceler için bütün gece (veri 3 gün ileriyi kapsar).
+  state.aurora = auroraForNight({
+    series: state.kp, window: state.night.window, lat: loc.lat, lon: loc.lon,
+    now: state.night.key === state.todayKey ? new Date() : null,
+  });
+
   const eventsKey = `${loc.lat},${loc.lon},${state.todayKey}`;
   if (state.eventsKey !== eventsKey) {
     state.events = upcomingEvents({ location: loc, timeZone: tz, startKey: state.todayKey, meteorShowers: state.data.meteorShowers });
@@ -295,7 +313,7 @@ const conNames = () => state.data.constellations.names;
 function render() {
   document.body.classList.remove('welcome');
   renderBanner();
-  renderTonightCard(els.tonight, { night: state.night, isTonight: state.night.key === state.todayKey });
+  renderTonightCard(els.tonight, { night: state.night, isTonight: state.night.key === state.todayKey, aurora: state.aurora });
   renderTimeline(els.timeline, state.night);
   renderWeekStrip(els.week, { week: state.week, selectedKey: state.selectedKey, todayKey: state.todayKey });
   renderPicks(els.picks, { results: state.results, tz: state.timeZone, conNames: conNames(), equipmentName: state.equipment.name });

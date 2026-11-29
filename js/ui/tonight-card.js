@@ -8,6 +8,21 @@ import { ICONS, moonPhaseIcon } from './icons.js';
 import { statusLabel, statusFromScore } from '../../core/scoring.js';
 import { formatTime, formatNightKey, formatPercent, formatDuration } from '../../core/format.js';
 import { t } from '../../core/i18n.js';
+import { formatKp, formatRequired, auroraText, KP_MAX } from '../../core/aurora.js';
+
+/** Kp satırı ve (görülebilirse) üstte bir uyarı kutusu. Kp verisi yoksa ikisi de boş. */
+function auroraBlocks(aurora, night) {
+  if (!aurora) return { fact: '', notice: '' };
+  const need = aurora.required;
+  const needText = [t('tonight.auroraNeed', { need: formatRequired(need.eye) })];
+  // Çıplak göz Kp ölçeğinde bile zorsa fotoğraf eşiğini de göster.
+  if (need.eye > KP_MAX) needText.push(t('tonight.auroraPhoto', { need: formatRequired(need.camera) }));
+  const fact = `<div><dt>${esc(t('aurora.title'))}</dt><dd>Kp ${esc(formatKp(aurora.maxKp))} <small>${esc(needText.join(' · '))}</small></dd></div>`;
+  if (!aurora.level) return { fact, notice: '' };
+  const text = auroraText(aurora, night);
+  const notice = `<div class="notice notice-aurora">${ICONS.info}<span><strong>${esc(t('aurora.title'))}: ${esc(text.level)}.</strong> ${esc(text.lines[0])}. ${esc(text.lines[1])}</span></div>`;
+  return { fact, notice };
+}
 
 function scoreBar(label, block, hint) {
   const value = block ? block.score : null;
@@ -24,8 +39,10 @@ function scoreBar(label, block, hint) {
  * @param {object} p
  * @param {object} p.night evaluateNight() çıktısı
  * @param {boolean} p.isTonight seçili gece bu gece mi
+ * @param {object|null} [p.aurora] auroraForNight() çıktısı (Kp verisi yoksa null)
  */
-export function renderTonightCard(el, { night, isTonight }) {
+export function renderTonightCard(el, { night, isTonight, aurora = null }) {
+  const auroraHtml = auroraBlocks(aurora, night);
   const tz = night.timeZone;
   const status = night.status;
   const score = night.overall ? night.overall.score : null;
@@ -68,12 +85,14 @@ export function renderTonightCard(el, { night, isTonight }) {
         </div>
       </div>
 
+      ${auroraHtml.notice}
       ${night.confidence !== 'high' && night.hasWeather ? `<div class="notice">${ICONS.info}<span>${esc(t(`tonight.confidence.${night.confidence}`))}</span></div>` : ''}
 
       <dl class="facts">
         <div><dt>${esc(t('tonight.sunset'))}</dt><dd>${formatTime(w.sunset, tz)}</dd></div>
         <div><dt>${esc(t(w.hasAstroDark ? 'tonight.dark' : 'tonight.darkNautical'))}</dt><dd>${formatTime(w.darkStart, tz)}–${formatTime(w.darkEnd, tz)}</dd></div>
         <div><dt>${esc(t('tonight.bestHours'))}</dt><dd>${best}</dd></div>
+        ${auroraHtml.fact}
         <div><dt>${esc(t('tonight.moon'))} ${moonPhaseIcon(moon.phaseAngle, 'inline')}</dt><dd>${esc(moon.phaseName)} ${formatPercent(moon.illumination)} <small>${esc(moonTimes.join(', '))}</small></dd></div>
       </dl>
 

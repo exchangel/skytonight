@@ -14,8 +14,23 @@ import { EQUIPMENT_PRESETS } from '../../core/equipment.js';
 import { LANGUAGES, getLang, t } from '../../core/i18n.js';
 import { formatDayMonth } from '../../core/format.js';
 import { isConfigured } from '../services/subscription.js';
+import { requiredKp, formatRequired } from '../../core/aurora.js';
 
 const UNTIL_HOURS = [null, 22, 23, 0, 1, 2, 3, 4];
+const AURORA_PREFS = ['eye', 'camera', 'off'];
+
+/** Kutup ışığı tercihi + seçili konum için gereken Kp. */
+function auroraField(app) {
+  const pref = app.prefs.notify.aurora || 'eye';
+  const options = AURORA_PREFS.map((v) => `<option value="${v}"${v === pref ? ' selected' : ''}>${esc(t(`settings.mail.aurora.${v}`))}</option>`).join('');
+  const loc = app.location;
+  const need = loc ? requiredKp(loc.lat, loc.lon) : null;
+  const hint = need
+    ? t('settings.mail.auroraHint', { place: loc.name, eye: formatRequired(need.eye), camera: formatRequired(need.camera) })
+    : t('settings.mail.auroraHintNoLoc');
+  return `<label class="field block"><span>${esc(t('settings.mail.aurora'))}</span><select data-input="notify-aurora">${options}</select></label>
+    <p class="hint">${esc(hint)}</p>`;
+}
 
 /** Yalnızca henüz gerçekleşmemiş hatırlatıcılar. */
 export function activeReminders(prefs, now = Date.now()) {
@@ -28,7 +43,8 @@ function mailSection(app, status) {
 
   const threshold = `<label class="field block"><span>${t('settings.mail.threshold', { value: `<strong data-threshold-label>${p.notify.threshold}</strong>` })}</span>
       <input type="range" min="50" max="95" step="5" data-input="notify-threshold" value="${p.notify.threshold}"></label>
-    <p class="hint">${esc(t('settings.mail.thresholdHint'))}</p>`;
+    <p class="hint">${esc(t('settings.mail.thresholdHint'))}</p>
+    ${auroraField(app)}`;
   const statusLine = `<p class="status-line" aria-live="polite" data-mail-status>${esc(status)}</p>`;
 
   if (p.subscription.token) {
@@ -222,6 +238,7 @@ export function openSettingsSheet(app, { focus = null } = {}) {
     const notify = { ...app.prefs.notify };
     if (input === 'notify-name') notify.name = event.target.value;
     if (input === 'notify-email') notify.email = event.target.value.trim();
+    if (input === 'notify-aurora') notify.aurora = event.target.value;
     if (input === 'notify-threshold') {
       notify.threshold = Number(event.target.value);
       sheet.querySelector('[data-threshold-label]').textContent = notify.threshold;

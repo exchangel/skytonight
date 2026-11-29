@@ -1,9 +1,14 @@
 # Her gün öğleden sonra bu gecenin koşullarını hesaplar; eşiği aşan, önemli bir olayı olan
 # ya da o gün için hatırlatıcı kurmuş abonelere e-posta gönderir. Ayrıntılar: notifier/run.mjs
 #
+# Akşam üç kez daha yalnızca kutup ışığına (Kp) bakar: Kp tahmini 3 saatlik dilimlerle
+# güncellenir, fırtına öğleden sonra görünmüyor olabilir. Kp düşükse bu çalışmalar
+# birkaç saniyede biter; uyarı gece başına bir kez gider.
+#
 # Elle test: Actions sekmesi → "Gece e-postası" → Run workflow
-#   dry_run = true  → hiçbir şey göndermez, e-postaları logda gösterir
-#   force   = true  → eşiği yok sayar (kurulumun çalıştığını görmek için)
+#   dry_run     = true → hiçbir şey göndermez, e-postaları logda gösterir
+#   force       = true → eşiği yok sayar (kurulumun çalıştığını görmek için)
+#   aurora_only = true → yalnızca kutup ışığı kontrolü
 
 name: Gece e-postası
 
@@ -11,6 +16,8 @@ on:
   schedule:
     # 13:00 UTC = 14:00 Orta Avrupa (kış). GitHub zamanlanmış işleri birkaç dakika–1 saat gecikmeli başlatabilir.
     - cron: "0 13 * * *"
+    # Kutup ışığı: 17, 20, 23 UTC = 18:00, 21:00, 00:00 Orta Avrupa (kış).
+    - cron: "0 17,20,23 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -21,10 +28,19 @@ on:
         description: "Eşiği yok say, herkese gönder"
         type: boolean
         default: false
+      aurora_only:
+        description: "Yalnızca kutup ışığı (Kp) kontrolü"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-  actions: write # canlı tutma adımı için (aşağıda)
+  actions: write # canlı tutma adımı ve önbellek için (aşağıda)
+
+# Çalışmalar üst üste binmesin; yoksa aynı uyarı iki kez gidebilir.
+concurrency:
+  group: notify
+  cancel-in-progress: false
 
 jobs:
   notify:
@@ -38,6 +54,18 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # Bu gece hangi kutup ışığı uyarılarının gittiği: önceki çalışmadan al.
+      - name: Kutup ışığı durumunu geri yükle
+        uses: actions/cache/restore@v6
+        with:
+          path: .aurora-state.json
+          key: aurora-state-${{ github.run_id }}
+          restore-keys: aurora-state-
+
+      - name: Durumun özetini al
+        id: before
+        run: echo "hash=${{ hashFiles('.aurora-state.json') }}" >> "$GITHUB_OUTPUT"
+
       - name: Koşulları hesapla ve e-posta gönder
         env:
           SUBSCRIBE_API_URL: ${{ vars.SUBSCRIBE_API_URL || secrets.SUBSCRIBE_API_URL }}
@@ -47,7 +75,16 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           FORCE: ${{ inputs.force && 'true' || 'false' }}
+          AURORA_ONLY: ${{ (inputs.aurora_only || (github.event_name == 'schedule' && github.event.schedule != '0 13 * * *')) && 'true' || 'false' }}
         run: node notifier/run.mjs
+
+      # Yalnızca yeni uyarı gittiyse kaydet; önbellekte her çalışmada yeni kopya birikmesin.
+      - name: Kutup ışığı durumunu kaydet
+        if: always() && hashFiles('.aurora-state.json') != '' && hashFiles('.aurora-state.json') != steps.before.outputs.hash
+        uses: actions/cache/save@v6
+        with:
+          path: .aurora-state.json
+          key: aurora-state-${{ github.run_id }}
 
       # Public repolarda 60 gün hiç commit olmazsa GitHub zamanlanmış işleri durdurur.
       # İş akışını API ile yeniden "etkin" işaretlemek bunu önlemeye yöneliktir; yine de

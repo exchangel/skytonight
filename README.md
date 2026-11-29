@@ -1,6 +1,5 @@
 # SkyTonight
 
-//toto: Kp data from NOAA
 Should you take the telescope out tonight? SkyTonight checks cloud, humidity, wind, seeing,
 moonlight and light pollution for your location and gives the night a score from 0 to 100.
 It then lists what you can see with your equipment, when, and in which direction.
@@ -16,6 +15,8 @@ Available in English, German and Turkish.
 - Directions for each object, a sky dome, an altitude chart and eyepiece suggestions.
 - Upcoming events: eclipses, meteor showers, oppositions, elongations, conjunctions.
 - Email on good nights, plus one-click email reminders for events.
+- Aurora alerts: the NOAA Kp forecast is checked against your location (geomagnetic latitude,
+  10 km margin). If the aurora should be visible there, you get an email regardless of the score.
 - Red night mode. Works offline and can be added to the home screen.
 
 ## How it works
@@ -57,6 +58,13 @@ runs the tests and publishes the site.
 | `SITE_URL` | variable (optional) | the site URL, if not the default Pages URL |
 
 To test: Actions → *Gece e-postası* → Run workflow with `dry_run` on.
+
+The workflow runs once in the afternoon for the full email and three more times in the evening
+(18:00, 21:00, 00:00 CET) for aurora only. Those evening runs finish in seconds when Kp is low,
+and an aurora email goes out at most once per night. Kp data:
+[NOAA SWPC](https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json).
+
+If you change `server/Code.gs`, publish it again: Deploy → Manage deployments → Edit → New version.
 
 ## Development
 

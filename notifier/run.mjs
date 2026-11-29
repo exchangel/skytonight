@@ -7,7 +7,14 @@
  *   1) bu gecenin skoru abonenin eşiğini aşıyor,
  *   2) bu gece önemli bir gökyüzü olayı var ve hava "idare eder" seviyesinde,
  *   3) abonenin sitede hatırlatıcı kurduğu bir olay bugün/bu gece gerçekleşiyor
- *      (bu durumda hava kötü olsa bile gönderilir; e-postada o gecenin skoru da yazar).
+ *      (bu durumda hava kötü olsa bile gönderilir; e-postada o gecenin skoru da yazar),
+ *   4) NOAA Kp tahminine göre abonenin konumundan (10 km içinde) kutup ışığı görülebilir
+ *      (abonenin "aurora" tercihine göre; skor eşiğine bakılmaz).
+ *
+ * Kp fırtınaları birkaç saatte başlayabildiği için iş akışı akşam birkaç kez daha
+ * --aurora-only ile çalışır. O modda yalnızca YENİ kutup ışığı uyarıları gider; Kp düşükse
+ * hava tahmini bile çekilmez. Aynı gece aynı uyarı iki kez gitmesin diye küçük bir durum
+ * dosyası (AURORA_STATE) tutulur; GitHub Actions önbelleği onu çalışmalar arasında taşır.
  *
  * Ortam değişkenleri (GitHub → Settings → Secrets and variables → Actions):
  *   SUBSCRIBE_API_URL   abonelik sunucusunun adresi (server/Code.gs web app URL'si; variable)
@@ -15,27 +22,33 @@
  *   SMTP_USER, SMTP_PASS  gönderen Gmail adresi ve uygulama şifresi (secret)
  *   SITE_URL            e-postadaki bağlantılar (yoksa GitHub Pages adresi tahmin edilir)
  *   SUBSCRIBERS_JSON    (isteğe bağlı) sunucu yerine elle verilen abone listesi; yerel deneme için
+ *   AURORA_STATE        gönderilmiş kutup ışığı uyarıları (varsayılan .aurora-state.json)
  *
  * Bayraklar:
  *   --dry-run (ya da DRY_RUN=true)  hiçbir şey göndermez, e-postaları ekrana yazar
  *   --force   (ya da FORCE=true)    eşiği yok sayar, herkese gönderir (kurulum testi için)
+ *   --aurora-only (ya da AURORA_ONLY=true)  yalnızca yeni kutup ışığı uyarıları
  */
 
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { fetchWeather } from '../core/weather.js';
 import { evaluateNight } from '../core/night.js';
 import { buildTargets, evaluateTargets, topPicks } from '../core/objects.js';
 import { upcomingEvents } from '../core/events.js';
 import { resolveEquipment } from '../core/equipment.js';
-import { currentNightKey, dateKey } from '../core/format.js';
+import { currentNightKey, dateKey, addDaysToKey } from '../core/format.js';
 import { setLang, normalizeLang, localizeData } from '../core/i18n.js';
+import { fetchKpForecast, auroraForNight, auroraAlertWorthy, maxKpBetween, requiredKp, formatKp } from '../core/aurora.js';
 import { buildMessage, siteLink, unsubscribeLink } from './template.js';
 import { createMailer } from './senders.js';
 
 const args = new Set(process.argv.slice(2));
 const DRY_RUN = args.has('--dry-run') || process.env.DRY_RUN === 'true';
 const FORCE = args.has('--force') || process.env.FORCE === 'true';
+const AURORA_ONLY = args.has('--aurora-only') || process.env.AURORA_ONLY === 'true';
+const STATE_FILE = process.env.AURORA_STATE || '.aurora-state.json';
 
 /** Önemli olay varsa ve hava "idare eder" seviyesindeyse de haber ver. */
 const EVENT_MIN_SCORE = 50;
@@ -86,7 +99,38 @@ export function remindToday(event, now, timeZone) {
   return dateKey(new Date(event.time.getTime() - 16 * 3600e3), timeZone) === dateKey(now, timeZone);
 }
 
-async function evaluateSubscriber(sub, { targets, meteorShowers }) {
+/** Durum dosyasında e-posta adresi açık durmasın diye kısa bir özet kullanılır. */
+const subscriberId = (sub) => createHash('sha256').update(String(sub.token || sub.email)).digest('hex').slice(0, 12);
+
+/** { "<abone>|<gece>": "eye" | "camera" } — dosya yoksa ya da bozuksa boş başlar. */
+async function loadAuroraState() {
+  try {
+    return JSON.parse(await readFile(STATE_FILE, 'utf8'));
+  } catch {
+    return {};
+  }
+}
+
+async function saveAuroraState(state) {
+  const oldest = addDaysToKey(dateKey(new Date(), 'UTC'), -3);
+  const kept = Object.fromEntries(Object.entries(state).filter(([k]) => k.split('|')[1] >= oldest));
+  await writeFile(STATE_FILE, JSON.stringify(kept, null, 1));
+}
+
+/**
+ * Saatlik kontrolde hava tahminini boşuna çekmemek için: önümüzdeki 14 saatte Kp bu abonenin
+ * istediği seviyeye hiç ulaşmıyorsa abone atlanabilir.
+ */
+export function auroraPossibleSoon(sub, series, now = new Date()) {
+  const pref = sub.aurora ?? 'eye';
+  if (pref === 'off') return false;
+  const max = maxKpBetween(series, now, new Date(now.getTime() + 14 * 3600e3));
+  if (max == null) return false;
+  const need = requiredKp(sub.lat, sub.lon);
+  return max >= (pref === 'camera' ? need.camera : need.eye) - 1e-9;
+}
+
+async function evaluateSubscriber(sub, { targets, meteorShowers }, kpSeries) {
   const weather = await fetchWeather(sub.lat, sub.lon);
   const tz = weather.timezone;
   const now = new Date();
@@ -102,7 +146,11 @@ async function evaluateSubscriber(sub, { targets, meteorShowers }) {
   const events = all.filter((e) => isTonight(e, night.window) && e.importance >= 2 && e.visible !== false);
   const remindIds = new Set(Array.isArray(sub.remind) ? sub.remind : []);
   const reminders = all.filter((e) => remindIds.has(e.id) && remindToday(e, now, tz));
-  return { night, picks: topPicks(results, 5), events, reminders, key };
+  // Akşamki ek kontrollerde geçmiş Kp dilimleri sayılmaz; öğleden sonraki kontrolde bütün gece.
+  const aurora = kpSeries
+    ? auroraForNight({ series: kpSeries, window: night.window, lat: sub.lat, lon: sub.lon, now: AURORA_ONLY ? now : null })
+    : null;
+  return { night, picks: topPicks(results, 5), events, reminders, key, aurora };
 }
 
 /** Onaylı aboneleri abonelik sunucusundan çeker (Apps Script POST'a 302 ile cevap verir; fetch izler). */
@@ -145,6 +193,16 @@ async function main() {
     return byLang.get(lang);
   };
 
+  let kpSeries = null;
+  try {
+    kpSeries = await fetchKpForecast();
+  } catch (err) {
+    console.warn(`! Kp tahmini alınamadı, kutup ışığı kontrolü atlanıyor: ${err.message}`);
+    if (AURORA_ONLY) return;
+  }
+  const auroraState = await loadAuroraState();
+  let stateChanged = false;
+
   const siteUrl = process.env.SITE_URL || defaultSiteUrl();
   // Kopyala-yapıştırda gelen boşlukları temizle: Google uygulama şifresini "abcd efgh ijkl mnop"
   // diye gösterir ama gerçek şifrede boşluk yoktur.
@@ -153,36 +211,62 @@ async function main() {
   if (!DRY_RUN && !(smtpUser && smtpPass)) throw new Error('SMTP_USER / SMTP_PASS tanımlı değil; e-posta gönderilemez.');
   const mailer = DRY_RUN ? null : createMailer({ user: smtpUser, pass: smtpPass });
 
-  console.log(`${subscribers.length} abone · ${DRY_RUN ? 'DENEME (gönderim yok)' : 'gerçek gönderim'}${FORCE ? ' · eşik yok sayılıyor' : ''}`);
+  console.log(`${subscribers.length} abone · ${AURORA_ONLY ? 'yalnızca kutup ışığı · ' : ''}${DRY_RUN ? 'DENEME (gönderim yok)' : 'gerçek gönderim'}${FORCE ? ' · eşik yok sayılıyor' : ''}`);
   let failures = 0;
 
   for (const sub of subscribers) {
     const label = sub.name || sub.place || `${sub.lat},${sub.lon}`;
     try {
       // Eski satırlarda dil alanı yok; o aboneler Türkçe kurulmuştu.
+      if (AURORA_ONLY && !FORCE && !auroraPossibleSoon(sub, kpSeries)) {
+        console.log(`\n— ${label}: Kp düşük, kontrol gerekmiyor.`);
+        continue;
+      }
       const lang = setLang(normalizeLang(sub.lang, 'tr'));
-      const { night, picks, events, reminders, key } = await evaluateSubscriber(sub, await dataFor(lang));
+      const { night, picks, events, reminders, key, aurora } = await evaluateSubscriber(sub, await dataFor(lang), kpSeries);
       const score = night.overall ? night.overall.score : 0;
       const threshold = sub.threshold ?? DEFAULT_THRESHOLD;
       const great = score >= threshold;
       const eventWorthy = events.length > 0 && score >= EVENT_MIN_SCORE;
 
+      // Kutup ışığı: abonenin tercihine yetiyor mu, bu gece bu seviyede zaten gönderildi mi?
+      const stateKey = `${subscriberId(sub)}|${key}`;
+      const sent = auroraState[stateKey];
+      const auroraHit = auroraAlertWorthy(aurora, sub.aurora ?? 'eye');
+      const auroraNew = auroraHit && sent !== 'eye' && sent !== aurora.level;
+
       console.log(`\n— ${label}: skor ${score} (eşik ${threshold}), ${night.headline}`
         + `${events.length ? ` · olaylar: ${events.map((e) => e.title).join(', ')}` : ''}`
-        + `${reminders.length ? ` · hatırlatıcılar: ${reminders.map((e) => e.title).join(', ')}` : ''}`);
-      if (!FORCE && !great && !eventWorthy && !reminders.length) {
-        console.log('  Bugün e-posta yok.');
+        + `${reminders.length ? ` · hatırlatıcılar: ${reminders.map((e) => e.title).join(', ')}` : ''}`
+        + `${aurora ? ` · Kp en yüksek ${formatKp(aurora.maxKp)}${aurora.level ? ` (${aurora.level})` : ''}` : ''}`);
+
+      // Ek kontrollerde yalnızca yeni kutup ışığı uyarısı; günlük kontrolde her şey.
+      const send = AURORA_ONLY
+        ? auroraNew || (FORCE && Boolean(aurora))
+        : FORCE || great || eventWorthy || reminders.length > 0 || auroraHit;
+      if (!send) {
+        console.log(auroraHit ? '  Kutup ışığı uyarısı bu gece zaten gönderildi.' : '  Bugün e-posta yok.');
         continue;
       }
 
       const link = siteLink(siteUrl, sub, key);
-      const msg = buildMessage({ sub, night, picks, events, reminders, great, link, unsubscribe: unsubscribeLink(siteUrl, sub) });
+      const msg = buildMessage({
+        sub, night, great, link, unsubscribe: unsubscribeLink(siteUrl, sub),
+        picks: AURORA_ONLY ? [] : picks,
+        events: AURORA_ONLY ? [] : events,
+        reminders: AURORA_ONLY ? [] : reminders,
+        aurora: auroraHit || (AURORA_ONLY && FORCE) ? aurora : null,
+      });
       if (DRY_RUN) {
         console.log(`  [alıcı: ${maskEmail(sub.email)}] ${msg.subject}\n  ${msg.text.split('\n').join('\n  ')}`);
         continue;
       }
       await mailer.send({ to: sub.email, subject: msg.subject, text: msg.text, html: msg.html });
       console.log(`  Gönderildi: ${maskEmail(sub.email)}`);
+      if (auroraHit) {
+        auroraState[stateKey] = sent === 'eye' ? 'eye' : aurora.level;
+        stateChanged = true;
+      }
     } catch (err) {
       failures++;
       console.error(`  ✕ ${label}: ${err.message}`);
@@ -190,6 +274,7 @@ async function main() {
   }
 
   if (mailer) mailer.close();
+  if (stateChanged) await saveAuroraState(auroraState);
   // Hata varsa iş "başarısız" görünsün: GitHub bu durumda repo sahibine e-posta atar.
   if (failures) process.exitCode = 1;
 }
