@@ -8,6 +8,7 @@ import { compassPoint } from '../core/directions.js';
 import { formatDate, formatTime, formatPercent } from '../core/format.js';
 import { statusLabel } from '../core/scoring.js';
 import { t, getLang } from '../core/i18n.js';
+import { formatKp, auroraText } from '../core/aurora.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -42,11 +43,12 @@ export function siteLink(siteUrl, sub, key) {
  * @param {Array<object>} p.events bu geceki önemli olaylar
  * @param {Array<object>} [p.reminders] abonenin hatırlatıcı kurduğu, bu geceki olaylar
  * @param {boolean} p.great skor eşiği aştı mı
+ * @param {object|null} [p.aurora] auroraForNight() çıktısı; verilirse e-posta kutup ışığı uyarısıyla başlar
  * @param {string} p.link
  * @param {string|null} [p.unsubscribe] abonelikten çıkma bağlantısı
  * @returns {{subject:string, text:string, html:string}}
  */
-export function buildMessage({ sub, night, picks, events, reminders = [], great, link, unsubscribe = null }) {
+export function buildMessage({ sub, night, picks, events, reminders = [], great, aurora = null, link, unsubscribe = null }) {
   const tz = night.timeZone;
   const score = night.overall ? night.overall.score : 0;
   const s = night.summary;
@@ -56,8 +58,11 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
   const reminded = new Set(reminders.map((e) => e.id));
   const otherEvents = events.filter((e) => !reminded.has(e.id));
 
+  const auroraInfo = aurora ? auroraText(aurora, night) : null;
+
   let subject;
-  if (reminders.length) subject = t('mail.subjectReminder', { event: reminders[0].title, score });
+  if (auroraInfo) subject = t('mail.subjectAurora', { kp: formatKp(aurora.maxKp), level: auroraInfo.level });
+  else if (reminders.length) subject = t('mail.subjectReminder', { event: reminders[0].title, score });
   else if (great) subject = t('mail.subjectGreat', { score });
   else subject = t('mail.subjectEvent', { event: otherEvents[0] ? otherEvents[0].title : '', score });
 
@@ -76,6 +81,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
 
   // --- Düz metin -------------------------------------------------------------------
   const lines = [];
+  if (auroraInfo) lines.push(`${t('aurora.title')}: ${auroraInfo.level}`, ...auroraInfo.lines, '');
   for (const e of reminders) lines.push(`${t('mail.reminder')}: ${e.title}`, e.text, '');
   lines.push(`${place} · ${formatDate(w.sunset, tz)}`, `${statusLabel(night.status)} — ${score}/100`, night.headline, conditions, best);
   if (picks.length) {
@@ -96,6 +102,13 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
   const section = (title, body) => `<h3 style="font-size:14px;font-weight:600;margin:20px 0 8px;color:#2b2a35">${esc(title)}</h3>${body}`;
   const list = (items) => `<ul style="padding-left:18px;margin:0;font-size:14px;line-height:1.7;color:#2b2a35">${items.join('')}</ul>`;
 
+  const auroraHtml = auroraInfo ? `
+      <div style="background:#eef6f1;border-left:3px solid #5fa883;border-radius:12px;padding:14px 16px;margin:0 0 18px">
+        <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;${muted}">${esc(t('aurora.title'))}</div>
+        <div style="font-size:17px;font-weight:600;margin:4px 0 6px;color:#2b2a35">Kp ${esc(formatKp(aurora.maxKp))} · ${esc(auroraInfo.level)}</div>
+        ${auroraInfo.lines.map((l) => `<div style="font-size:14px;line-height:1.55;color:#45434f;margin-top:4px">${esc(l)}</div>`).join('')}
+      </div>` : '';
+
   const reminderHtml = reminders.map((e) => `
       <div style="background:#f1f0fb;border-radius:12px;padding:14px 16px;margin:0 0 18px">
         <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;${muted}">${esc(t('mail.reminder'))}</div>
@@ -106,7 +119,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
   const html = `<!doctype html><html lang="${getLang()}"><body style="margin:0;background:#f6f5fa;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#2b2a35">
   <div style="max-width:560px;margin:0 auto;padding:24px 16px">
     <div style="background:#ffffff;border:1px solid #e6e4ef;border-radius:16px;padding:22px">
-      ${reminderHtml}
+      ${auroraHtml}${reminderHtml}
       <div style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;${muted}">${esc(place)} · ${esc(formatDate(w.sunset, tz))}</div>
       <table role="presentation" style="margin:12px 0;border-collapse:collapse"><tr>
         <td style="width:58px;height:58px;border-radius:50%;border:3px solid ${color};font-size:22px;font-weight:600;text-align:center;vertical-align:middle">${score}</td>

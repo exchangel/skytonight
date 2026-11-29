@@ -21,7 +21,7 @@
 
 const SHEET = 'subscribers';
 const COLUMNS = ['email', 'token', 'confirmed', 'settings', 'pendingToken', 'pendingSettings', 'updated'];
-const SETTING_KEYS = ['name', 'place', 'lat', 'lon', 'bortle', 'equipment', 'threshold', 'until', 'lang', 'remind'];
+const SETTING_KEYS = ['name', 'place', 'lat', 'lon', 'bortle', 'equipment', 'threshold', 'until', 'lang', 'remind', 'aurora'];
 
 const MESSAGES = {
   en: { subject: 'Confirm your SkyTonight emails', body: 'Click the link below to start getting SkyTonight emails on good observing nights and for the events you set reminders for:', ignore: 'If you did not ask for this, just ignore this email.' },
@@ -131,6 +131,7 @@ function cleanSettings(s) {
   out.name = String(out.name || '').slice(0, 40);
   out.place = String(out.place || '').slice(0, 60);
   out.remind = Array.isArray(out.remind) ? out.remind.map(String).slice(0, 50) : [];
+  out.aurora = ['eye', 'camera', 'off'].indexOf(out.aurora) >= 0 ? out.aurora : 'eye';
   return out;
 }
 

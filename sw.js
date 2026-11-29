@@ -9,7 +9,7 @@
  * Dosya listesini değiştirdiğinde CACHE sürümünü artır ki eski önbellek temizlensin.
  */
 
-const CACHE = 'skytonight-v3';
+const CACHE = 'skytonight-v4';
 const CDN_ASSETS = ['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/esm/astronomy.js'];
 const APP_SHELL = [
   './',
@@ -49,6 +49,7 @@ const APP_SHELL = [
   'core/night.js',
   'core/objects.js',
   'core/events.js',
+  'core/aurora.js',
   'data/catalog.json',
   'data/planets.json',
   'data/constellations.json',

@@ -82,6 +82,8 @@
 
 .notice { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--ok-soft); color: var(--text); font-size: 0.85rem; }
 .notice .icon { width: 18px; height: 18px; color: var(--ok); margin-top: 1px; }
+.notice-aurora { background: var(--accent-soft); }
+.notice-aurora .icon { color: var(--accent); }
 
 .facts {
   display: grid;

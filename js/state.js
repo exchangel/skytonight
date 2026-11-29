@@ -20,7 +20,7 @@ export const DEFAULT_PREFS = {
   theme: 'dark', // 'dark' | 'red'
   lang: null, // null = tarayıcının diline göre otomatik
   list: { category: 'all', onlyVisible: true, sort: 'best' },
-  notify: { name: '', email: '', threshold: 75 },
+  notify: { name: '', email: '', threshold: 75, aurora: 'eye' }, // aurora: 'eye' | 'camera' | 'off'
   reminders: [], // [{ id, time (ISO), title }] — e-postayla hatırlatılacak olaylar
   subscription: { token: '', email: '', settings: null }, // abonelik sunucusundaki kayıt
 };
