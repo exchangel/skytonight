@@ -2,7 +2,7 @@
 // none, the library never changes and comes from the cache. weather is never cached, an old forecast
 // would be wrong. raise CACHE when the list of files changes
 
-const CACHE = 'skytonight-v6';
+const CACHE = 'skytonight-v7';
 const CDN_ASSETS = ['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/esm/astronomy.js'];
 const APP_SHELL = [
   './',

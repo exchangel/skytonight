@@ -102,9 +102,6 @@ p {
   }
 }
 @media (min-width: 820px) {
-  .footer {
-    padding-inline: 24px;
-  }
   .top .icon-btn {
     margin-left: 0;
   }
@@ -157,11 +154,14 @@ main > section:empty,
   font-size: 12px;
 }
 .footer {
-  max-width: 760px;
+  max-width: 792px;
   margin: 0 auto;
   padding: 0 16px calc(var(--menu) + 24px + env(safe-area-inset-bottom));
   color: var(--ink-soft);
   font-size: 12px;
+}
+.footer .made {
+  margin-top: 0;
 }
 [data-page='tonight'] .footer {
   max-width: 1100px;
