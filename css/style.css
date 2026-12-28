@@ -45,7 +45,7 @@ p {
   margin: 0;
 }
 
-/* ---- top bar ---- */
+/* top bar */
 
 .top {
   gap: 10px;
@@ -110,7 +110,7 @@ p {
   }
 }
 
-/* ---- pages: only the sections of the open one show ---- */
+/* pages: only the sections of the open one show */
 
 main {
   max-width: 1100px;
@@ -170,7 +170,7 @@ main {
   padding-bottom: 28px;
 }
 
-/* ---- small parts ---- */
+/* small parts */
 
 .btn {
   gap: 8px;
@@ -312,7 +312,7 @@ main {
   flex: none;
 }
 
-/* ---- tonight ---- */
+/* tonight */
 
 .card {
   padding: 18px 16px;
@@ -535,7 +535,7 @@ main {
   height: 8px;
 }
 
-/* ---- rows: nights, objects, events ---- */
+/* rows: nights, objects, events */
 
 .nights,
 .obj-grid,
@@ -756,7 +756,7 @@ main {
   margin-top: 12px;
 }
 
-/* ---- panel: from the bottom on a phone, in the middle on a wide screen ---- */
+/* panel: from the bottom on a phone, in the middle on a wide screen */
 
 .sheet-root {
   position: fixed;
@@ -903,7 +903,7 @@ main {
   font-size: 13px;
 }
 
-/* ---- one object ---- */
+/* one object */
 
 .detail-head {
   display: flex;
@@ -1086,7 +1086,7 @@ main {
   stroke-width: 1.5;
 }
 
-/* ---- the rest ---- */
+/* the rest */
 
 .welcome-card {
   display: grid;

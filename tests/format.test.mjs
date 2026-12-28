@@ -1,5 +1,3 @@
-// saat dilimi ve biçimlendirme yardımcıları.
-
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { zonedTimeToUtc, tzOffsetMinutes, currentNightKey, addDaysToKey, daysBetweenKeys, formatDuration, formatPercent, dateKey, formatTimeAt } from '../core/format.js';

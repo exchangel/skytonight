@@ -1,7 +1,4 @@
-/**
- * alttan açılan panel (mobilde "bottom sheet", masaüstünde ortada pencere).
- * aynı anda tek panel açık olur. escape tuşu ve arka plana dokunmak paneli kapatır.
- */
+// the panel from the bottom, in the middle on a wide screen. only one is open at a time
 
 import { ICONS } from './icons.js';
 import { t } from '../../core/i18n.js';
@@ -16,14 +13,8 @@ function onKey(event) {
   if (event.key === 'Escape') closeSheet();
 }
 
-/**
- * paneli açar ve içerik kapsayıcısını döndürür (olay dinleyicileri buna bağlanır).
- * @param {string} html
- * @param {{className?:string, onClose?:() => void}} [options]
- * @returns {HTMLElement} .sheet-body öğesi
- */
 export function openSheet(html, { className = '', onClose = null } = {}) {
-  // önceki panel kapanırken onClose'u da çalışır (ör. açık cisim detayının durumu temizlenir).
+  // closes the one before, with its onClose
   closeSheet({ restoreFocus: false });
   const r = root();
   r.innerHTML = `
@@ -41,7 +32,7 @@ export function openSheet(html, { className = '', onClose = null } = {}) {
   return r.querySelector('.sheet-body');
 }
 
-/** açık panelin içeriğini değiştirir (kaydırma konumunu korur). */
+// keeps the scroll position
 export function updateSheet(html) {
   const body = root().querySelector('.sheet-body');
   if (body) body.innerHTML = html;

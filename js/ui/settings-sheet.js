@@ -1,10 +1,5 @@
-/**
- * ayarlar: dil, kayıtlı konumlar, ekipman, gözlem saatleri, e-posta.
- *
- * E-posta aboneliği abonelik sunucusunda (server/Code.gs) tutulur. abone olurken o anki
- * konum, ekipman ve saat sunucuya gönderilir; onay bağlantısına tıklanınca bu cihaz bir
- * erişim anahtarı (token) alır ve sonraki güncellemeler (hatırlatıcılar dahil) onunla yapılır.
- */
+// settings. emails are handled by server/Code.gs, the link in the first email saves its key in this
+// browser
 
 import { esc, delegate, toast } from './dom.js';
 import { ICONS } from './icons.js';
@@ -19,7 +14,6 @@ import { requiredKp, formatRequired } from '../../core/aurora.js';
 const UNTIL_HOURS = [null, 22, 23, 0, 1, 2, 3, 4];
 const AURORA_PREFS = ['eye', 'camera', 'off'];
 
-/** kutup ışığı tercihi + seçili konum için gereken kp. */
 function auroraField(app) {
   const pref = app.prefs.notify.aurora || 'eye';
   const options = AURORA_PREFS.map((v) => `<option value="${v}"${v === pref ? ' selected' : ''}>${esc(t(`settings.mail.aurora.${v}`))}</option>`).join('');
@@ -32,7 +26,6 @@ function auroraField(app) {
     <p class="hint">${esc(hint)}</p>`;
 }
 
-/** yalnızca henüz gerçekleşmemiş hatırlatıcılar. */
 export function activeReminders(prefs, now = Date.now()) {
   return prefs.reminders.filter((r) => new Date(r.time).getTime() > now - 12 * 3600e3);
 }
@@ -138,10 +131,6 @@ function view(app, status = '') {
     </section>`;
 }
 
-/**
- * @param {object} app
- * @param {{focus?:'email'}} [options] 'email': panel e-posta alanına kaydırılır (hatırlatıcıdan gelindiğinde)
- */
 export function openSettingsSheet(app, { focus = null } = {}) {
   const body = openSheet(view(app), { className: 'settings-sheet' });
   const sheet = body.parentElement;
@@ -158,7 +147,7 @@ export function openSettingsSheet(app, { focus = null } = {}) {
     }
   }
 
-  // ağ isteği sürerken düğmeye tekrar basılmasın.
+  // no second click while it is loading
   const busy = async (el, fn) => {
     if (el.disabled) return;
     el.disabled = true;

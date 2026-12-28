@@ -1,9 +1,9 @@
-/** deutsch. schlüssel wie in tr.js (ausgangssprache). anrede: du. */
+// german, with "du". tr.js has the same keys
 
 const NBSP = ' ';
 
 export default {
-  // --- formate --------------------------------------------------------------------
+  // formats
   'time.at': ({ time }) => `Um ${time}:`,
   duration: ({ h, m }) => (h === 0 ? `${m}${NBSP}Min.` : m === 0 ? `${h}${NBSP}Std.` : `${h}${NBSP}Std. ${m}${NBSP}Min.`),
   percent: ({ n }) => `${n}${NBSP}%`,
@@ -13,7 +13,7 @@ export default {
   'unit.mag': ({ mag }) => `${mag}${NBSP}mag`,
   'unit.millionKm': ({ n }) => `${n} Millionen km`,
 
-  // --- himmelsrichtungen ----------------------------------------------------------
+  // directions
   compass: [
     { short: 'N', name: 'Norden', toward: 'nach Norden' },
     { short: 'NO', name: 'Nordosten', toward: 'nach Nordosten' },
@@ -33,7 +33,7 @@ export default {
   'point.instruction': ({ toward, az, alt, fists }) => `Dreh dich ${toward} (${az}°) und schau ${alt}° über den Horizont (≈${fists} Fäuste).`,
   'point.overhead': ({ alt, toward }) => `Es steht fast genau im Zenit (${alt}°) – leg den Kopf in den Nacken und schau leicht ${toward}.`,
 
-  // --- himmelskörper --------------------------------------------------------------
+  // sky objects
   'body.Sun': 'Sonne',
   'body.Moon': 'Mond',
   'body.Mercury': 'Merkur',
@@ -83,7 +83,7 @@ export default {
   'cat.star': 'Helle Sterne',
   'cat.constellation': 'Sternbilder',
 
-  // --- bewertung --------------------------------------------------------------------
+  // score
   'status.good': 'Beobachtungsnacht',
   'status.ok': 'Geht so',
   'status.bad': 'Heute Pause',
@@ -127,7 +127,7 @@ export default {
   'reason.lightPollution': ({ bortle }) => `Starke Lichtverschmutzung (Bortle ${bortle}): konzentrier dich auf Mond, Planeten, Doppelsterne und helle Sternhaufen.`,
   'reason.cold': ({ temp }) => `Kalt (${temp}${NBSP}°C): stell das Teleskop 30 Minuten vorher raus, damit es auskühlt.`,
 
-  // --- sichtbarkeit -----------------------------------------------------------------
+  // visibility
   'bortle.1.name': 'Exzellenter Dunkelhimmel',
   'bortle.1.hint': 'Die Milchstraße ist so hell, dass sie Schatten wirft. Sehr selten.',
   'bortle.2.name': 'Sehr dunkler Himmel',
@@ -170,7 +170,7 @@ export default {
   'vis.notRising': 'Steigt heute Nacht (in deinen Beobachtungsstunden) nicht über den Horizont.',
   'vis.grazing': 'Bleibt knapp über dem Horizont; praktisch nicht zu sehen.',
 
-  // --- ausrüstung ---------------------------------------------------------------------
+  // equipment
   'eq.eye': 'Bloßes Auge',
   'eq.eye.short': 'Auge',
   'eq.bino': 'Fernglas 10×50',
@@ -185,7 +185,7 @@ export default {
   'ep.highPower': ({ low, high, barlow }) => `Erst mit dem ${low} finden und mittig einstellen, dann zum ${high} wechseln.${barlow ? ` Mit einer 2×-Barlowlinse kannst du ${barlow}× versuchen (nur bei sehr ruhiger Luft).` : ''}`,
   'ep.lowPower': ({ low, high }) => `Am besten das ${low}: großes Feld und helles Bild. Für feine Details das ${high} probieren.`,
 
-  // --- ereignisse ----------------------------------------------------------------------
+  // events
   'ev.moon.0.title': 'Neumond',
   'ev.moon.0.text': 'Kein Mondlicht: die dunkelsten Nächte des Monats für Galaxien und Nebel beginnen.',
   'ev.moon.1.title': 'Erstes Viertel',
@@ -229,7 +229,7 @@ export default {
   'ev.conj.sameField': 'Bei kleiner Vergrößerung passen beide ins selbe Gesichtsfeld.',
   'ev.conj.eye': 'Ein schöner Anblick mit bloßem Auge und im Fernglas.',
 
-  // --- allgemeine oberfläche -------------------------------------------------------------
+  // general
   'menu.aria': 'Seiten',
   'menu.tonight': 'heute',
   'menu.week': 'woche',
@@ -238,7 +238,7 @@ export default {
   'menu.settings': 'optionen',
   'tonight.back': 'zurück zu heute',
   'tonight.moreReasons': ({ n }) => `${n} weitere ${n === 1 ? 'Notiz' : 'Notizen'}`,
-  'meta.title': 'SkyTonight — lohnt sich das Beobachten heute Nacht?',
+  'meta.title': 'SkyTonight: lohnt sich das Beobachten heute Nacht?',
   'meta.description': 'Die Beobachtungsbedingungen der Nacht für deinen Standort (Wolken, Mond, Seeing, Lichtverschmutzung) und was du mit deinem Teleskop sehen kannst.',
   'footer.sources': 'Wetter: Open-Meteo · Himmel: Astronomy Engine · Katalog: OpenNGC (CC-BY-SA 4.0)',
   'common.back': 'Zurück',
@@ -288,8 +288,8 @@ export default {
   'timeline.cloudLegend': 'untere Zeile: Wolken',
   'timeline.moonLegend': 'Mond am Himmel',
   'timeline.aria': 'Stündliche Beobachtungsbedingungen',
-  'timeline.title': ({ time, score, cloud, temp, wind }) => `${time} — Wert ${score}, Wolken ${cloud}, ${temp}${NBSP}°C, Wind ${wind} km/h`,
-  'timeline.noData': ({ time }) => `${time} — keine Vorhersage`,
+  'timeline.title': ({ time, score, cloud, temp, wind }) => `${time}: Wert ${score}, Wolken ${cloud}, ${temp}${NBSP}°C, Wind ${wind} km/h`,
+  'timeline.noData': ({ time }) => `${time}: keine Vorhersage`,
 
   'week.heading': 'Die nächsten Nächte',
   'week.tonight': 'Heute',
@@ -429,7 +429,7 @@ export default {
   'settings.aboutSources': 'Wetter: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Himmelsberechnung: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> · Katalog: <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> (CC-BY-SA 4.0) · Ortsnamen: BigDataCloud, Open-Meteo Geocoding.',
   'settings.privacy': 'Deine Einstellungen werden nur in diesem Browser gespeichert.',
 
-  // --- E-mail -----------------------------------------------------------------------------
+  // email
   'mail.subjectGreat': ({ score }) => `Heute ist Beobachtungsnacht (${score}/100)`,
   'mail.subjectEvent': ({ event, score }) => `Heute Nacht: ${event} (${score}/100)`,
   'mail.subjectReminder': ({ event, score }) => `Erinnerung: ${event} · heute Nacht ${score}/100`,
@@ -459,7 +459,7 @@ export default {
   'mail.footer': ({ threshold }) => `SkyTonight · Schwelle ${threshold}/100`,
   'mail.unsubscribe': 'Abbestellen',
 
-  // --- polarlicht (kp) ----------------------------------------------------------
+  // aurora
   'aurora.title': 'Polarlicht',
   'aurora.need': ({ kp }) => `Kp ≥ ${kp}`,
   'aurora.needAny': 'bei jedem Kp',

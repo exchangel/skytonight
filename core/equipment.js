@@ -1,22 +1,9 @@
-/**
- * gözlem ekipmanı ön ayarları ve optik hesaplar.
- *
- * temel formüller:
- *  - büyütme            = teleskop odak uzunluğu / göz merceği odak uzunluğu
- *  - gerçek görüş alanı = mercek görünür alanı (AFOV) / büyütme
- *  - çıkış göz bebeği   = açıklık / büyütme (mm)
- *  - dawes limiti       = 116 / açıklık(mm)  [yay saniyesi] → ayırabileceği en yakın çift yıldız
- *  - maks. faydalı büyütme ≈ 2 × açıklık(mm)  (pratikte atmosfer çoğu gece 150×'i sınırlar)
- *  - limit kadir kazancı ≈ 5·log10(D / 7mm)  (göz bebeği ~7 mm'ye göre topladığı ışık)
- */
+// telescopes, binoculars and what they can do
 
 import { t } from './i18n.js';
 import { formatNumber } from './format.js';
 
-/**
- * hazır ekipmanlar. `omegon130` varsayılandır (yaygın bir başlangıç teleskobu).
- * `name` bir getter: seçili dile göre okunur ("çıplak göz" / "naked eye").
- */
+// `name` is a getter because it depends on the language
 export const EQUIPMENT_PRESETS = [
   {
     id: 'eye',
@@ -66,14 +53,10 @@ export const EQUIPMENT_PRESETS = [
 
 export const DEFAULT_EQUIPMENT_ID = 'omegon130';
 
-/** set merceklerinin çoğu plössl/kellner türüdür: görünür alan ~52°. */
+// most eyepieces that come with a telescope show about 52°
 export const EYEPIECE_AFOV = 52;
 
-/**
- * kimliğe göre ekipmanı bulur. 'custom' için kullanıcı ayarlarındaki değerler kullanılır.
- * @param {string} id
- * @param {{aperture:number, focalLength:number, eyepieces:number[]}} [custom]
- */
+// 'custom' takes the values from the settings
 export function resolveEquipment(id, custom) {
   if (id === 'custom' && custom && custom.aperture > 0) {
     return {
@@ -93,20 +76,14 @@ export function isTelescope(eq) {
   return eq.kind !== 'eye' && eq.kind !== 'binocular';
 }
 
-/**
- * çıplak göze göre kaç kadir daha sönük yıldız gösterebilir?
- * ayna/mercek kayıpları ve newton'daki ikincil ayna gölgesi için küçük bir düşüş uygulanır.
- */
+// how many magnitudes fainter than the eye alone, minus a bit for the mirrors
 export function limitingMagnitudeGain(eq) {
   if (eq.kind === 'eye') return 0;
   const loss = eq.kind === 'binocular' ? 0.3 : 0.5;
   return 5 * Math.log10(eq.aperture / 7) - loss;
 }
 
-/**
- * ayırma gücü (yay saniyesi). çıplak göz için ~60" (keskin göz). dürbünde büyütme düşük
- * olduğundan pratik sınır göz/büyütme ile belirlenir.
- */
+// in arc seconds. the eye manages about 60. binoculars magnify too little to reach their own limit
 export function resolutionLimitArcsec(eq) {
   if (eq.kind === 'eye') return 60;
   if (eq.kind === 'binocular') return Math.max(116 / eq.aperture, 60 / (eq.magnification || 10));
@@ -117,11 +94,7 @@ export function maxUsefulMagnification(eq) {
   return isTelescope(eq) ? 2 * eq.aperture : (eq.magnification || 1);
 }
 
-/**
- * teleskobun her göz merceğiyle verdiği görüntü.
- * @returns {Array<{eyepiece:number, magnification:number, fovDeg:number, exitPupil:number}>}
- *          düşük büyütmeden yükseğe sıralı
- */
+// lowest magnification first
 export function eyepieceViews(eq) {
   if (!isTelescope(eq)) return [];
   return eq.eyepieces
@@ -139,12 +112,6 @@ export function eyepieceViews(eq) {
 
 const HIGH_POWER_KINDS = new Set(['planet', 'moon', 'double', 'planetary']);
 
-/**
- * cisim için göz merceği önerisi metni üretir.
- * @param {object} eq ekipman
- * @param {{kind:string, size?:number[]}} target  size: [büyük eksen, küçük eksen] yay dakikası
- * @returns {{text:string, fits:boolean}|null}
- */
 export function suggestEyepiece(eq, target) {
   if (eq.kind === 'eye') return null;
   const sizeDeg = target.size && target.size[0] ? target.size[0] / 60 : 0;

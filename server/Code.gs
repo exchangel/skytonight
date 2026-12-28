@@ -1,23 +1,5 @@
-/**
- * SkyTonight subscription server — Google Apps Script bound to a Google Sheet.
- *
- * Free, no credit card, no domain. The sheet holds one row per subscriber; the site
- * talks to this script, and the daily GitHub Action reads the confirmed rows.
- *
- * Setup (see README):
- *   1. Create a Google Sheet, open Extensions → Apps Script, paste this file.
- *   2. Project Settings → Script properties:
- *        SITE_URL   public URL of the site, e.g. https://you.github.io/skytonight/
- *        ADMIN_KEY  long random string; the GitHub Action uses it to read the list
- *   3. Deploy → New deployment → Web app, execute as "Me", access "Anyone".
- *
- * All requests are POST with a JSON body sent as text/plain (no CORS preflight):
- *   { action: 'subscribe', email, settings }   → sends a confirmation email
- *   { action: 'confirm', token }               → activates, returns { token, settings }
- *   { action: 'update', token, settings }      → changes settings / reminders
- *   { action: 'unsubscribe', token }           → deletes the row
- *   { action: 'list', key }                    → confirmed subscribers (for the Action)
- */
+// subscription server, a google apps script behind a google sheet with one row per subscriber. the
+// site writes to it, the daily job reads the confirmed rows. see docs/setup.md
 
 const SHEET = 'subscribers';
 const COLUMNS = ['email', 'token', 'confirmed', 'settings', 'pendingToken', 'pendingSettings', 'updated'];
@@ -52,7 +34,7 @@ function doGet() {
   return ContentService.createTextOutput('SkyTonight subscription server is running.');
 }
 
-// --- Actions ---------------------------------------------------------------------
+// actions
 
 function subscribe(req) {
   const email = String(req.email || '').trim().toLowerCase();
@@ -64,8 +46,7 @@ function subscribe(req) {
     row = { email, token: '', confirmed: false, settings: '{}' };
     rows.push(row);
   }
-  // Changes only take effect after the owner of the address clicks the link,
-  // so nobody can change or start emails for someone else's address.
+  // only after the owner of the address clicks the link, so nobody can sign up someone else
   row.pendingToken = newToken();
   row.pendingSettings = JSON.stringify(settings);
   row.updated = new Date().toISOString();
@@ -119,7 +100,7 @@ function list(req) {
   return { ok: true, subscribers };
 }
 
-// --- Helpers ---------------------------------------------------------------------
+// helpers
 
 function cleanSettings(s) {
   const out = {};

@@ -1,32 +1,15 @@
-/**
- * "bu cisim, bu ekipmanla, bu gökyüzünde görünür mü? ne kadar zor?"
- *
- * görünürlük evet/hayır değildir: andromeda galaksisi karanlık bir köyde çıplak gözle
- * görünür, şehirde 130 mm teleskopla bile zorlanırsın. bu yüzden sonuç bir derecedir:
- * kolay / orta / zor / görünmez, yanında da nedeni.
- *
- * model (basitleştirilmiş ama fiziksel temelli):
- *  1) gökyüzü parlaklığı (mag/arcsec²) = ışık kirliliği + ay ışığı + alacakaranlık.
- *  2) çıplak göz limit kadiri (NELM) gökyüzü parlaklığından çıkar.
- *  3) teleskop, açıklığı oranında daha sönük yıldız gösterir: +5·log10(D/7mm).
- *  4) noktasal cisimler (yıldız, gezegen) için: kadir < limit mi?
- *  5) yaygın cisimler (galaksi, bulutsu) için ayrıca yüzey parlaklığı önemlidir:
- *     ışığı geniş alana yayılan sönük bir galaksi, aydınlık gökyüzünde kaybolur.
- *  6) ufka yakın cisimler daha fazla hava katmanından geçer (sönümlenme), ay'a yakın
- *     cisimler de ay'in parıltısında kaybolur.
- *
- * "margin" (pay) = kaç kadir fazlamız var. pay büyükse kolay, sıfırın altındaysa görünmez.
- */
+// can this telescope show this object under this sky? the sky gets brighter with city light, the
+// moon and twilight, and that decides the faintest star. a telescope adds 5·log10(D/7mm) magnitudes.
+// galaxies and nebulae also need enough surface brightness, a large faint one drowns in a bright
+// sky. things low down or close to the moon lose some light. `margin` is how many magnitudes are
+// left over, below zero it cannot be seen
 
 import { limitingMagnitudeGain, resolutionLimitArcsec } from './equipment.js';
 import { t } from './i18n.js';
 
 const D2R = Math.PI / 180;
 
-/**
- * bortle ölçeği: nelm = çıplak göz limit kadiri, sqm = tepe noktasında gökyüzü
- * parlaklığı (mag/arcsec², büyük sayı = karanlık). ad ve açıklama seçili dilde.
- */
+// nelm is the faintest star for the eye, sqm the brightness of the sky overhead (larger is darker)
 const BORTLE_VALUES = [
   { nelm: 7.8, sqm: 21.95 },
   { nelm: 7.3, sqm: 21.7 },
@@ -39,7 +22,6 @@ const BORTLE_VALUES = [
   { nelm: 3.8, sqm: 17.8 },
 ];
 
-/** @returns {{level:number, nelm:number, sqm:number, name:string, hint:string}} */
 export function bortleInfo(bortle) {
   const b = Math.min(9, Math.max(1, Math.round(bortle || 5)));
   return { level: b, ...BORTLE_VALUES[b - 1], name: t(`bortle.${b}.name`), hint: t(`bortle.${b}.hint`) };
@@ -47,7 +29,6 @@ export function bortleInfo(bortle) {
 
 export const BORTLE_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
-/** zorluk dereceleri: rank büyüdükçe kolay. */
 export const LEVEL_RANK = { easy: 3, moderate: 2, hard: 1, invisible: 0 };
 
 export function levelLabel(level) {
@@ -56,46 +37,38 @@ export function levelLabel(level) {
 
 const flux = (mag) => Math.pow(10, -0.4 * mag);
 
-/**
- * gökyüzünün etkin yüzey parlaklığı (mag/arcsec²).
- * ışık kaynakları akı olarak toplanır; sonuç tekrar kadire çevrilir.
- */
+// light adds up as flux and is then turned back into magnitudes
 export function skyBrightness({ bortle, sunAlt = -90, moonAlt = -90, moonIllum = 0 }) {
   let total = flux(bortleInfo(bortle).sqm);
   if (moonAlt > 0 && moonIllum > 0.02) {
-    // yüksekteki dolunay ≈ 18,3 mag/arcsec²; hilal ve alçak ay çok daha zayıf.
+    // a high full moon gives about 18.3, a crescent far less
     const moonSqm = 18.3 - 2.5 * Math.log10(Math.pow(moonIllum, 1.5) * Math.max(0.1, Math.sin(moonAlt * D2R)));
     total += flux(moonSqm);
   }
   if (sunAlt > -18) {
-    // alacakaranlık: güneş −18°'de ihmal edilebilir, −12°'de ~18, −6°'de ~12 mag/arcsec².
+    // twilight ends at 18° below the horizon
     total += flux(24 - (sunAlt + 18));
   }
   return -2.5 * Math.log10(total);
 }
 
-/** etkin çıplak göz limit kadiri: gökyüzü ne kadar aydınlanırsa o kadar düşer. */
 export function nakedEyeLimit(bortle, skySqm) {
   const base = bortleInfo(bortle);
   return base.nelm - 0.8 * Math.max(0, base.sqm - skySqm);
 }
 
-/** hava kütlesi (kasten & young 1989): tepe noktasında 1, ufukta ~38. */
+// kasten and young 1989: 1 overhead, about 38 at the horizon
 export function airmass(altitude) {
   const h = Math.max(0.5, altitude);
   return 1 / (Math.sin(h * D2R) + 0.50572 * Math.pow(h + 6.07995, -1.6364));
 }
 
-/** atmosferik sönümlenme (kadir): görsel bantta ~0,28 kadir/hava kütlesi. */
+// about 0.28 magnitudes per air mass
 export function extinction(altitude) {
   return 0.28 * (airmass(altitude) - 1);
 }
 
-/**
- * ortalama yüzey parlaklığı (mag/arcsec²) = toplam kadir + ışığın yayıldığı alan.
- * @param {number} mag
- * @param {number[]} size [büyük eksen, küçük eksen] yay dakikası
- */
+// total brightness spread over the area, size is in arc minutes
 export function surfaceBrightness(mag, size) {
   const a = size[0];
   const b = size[1] || a;
@@ -103,10 +76,8 @@ export function surfaceBrightness(mag, size) {
   return mag + 2.5 * Math.log10(areaArcsec2);
 }
 
-/**
- * galaksilerin çekirdeği ortalamadan çok daha parlaktır; gözün ilk gördüğü yer orasıdır.
- * büyük galaksilerde (M31 gibi) ortalama, sönük dış kollar yüzünden yanıltıcı düşük kalır.
- */
+// the core is much brighter than the average, and the eye finds it first. for big galaxies like M31
+// the average is far too dark
 function coreBoost(kind, majorAxis) {
   switch (kind) {
     case 'galaxy': return 1.0 + 0.5 * Math.log2(Math.max(1, majorAxis / 10));
@@ -128,21 +99,6 @@ function levelFromMargin(margin, thresholds = [2.0, 1.0, 0]) {
 const EXTENDED_KINDS = new Set(['galaxy', 'globular', 'planetary', 'nebula', 'snr']);
 const CLUSTER_KINDS = new Set(['open', 'asterism']);
 
-/**
- * bir cismin görünürlüğünü derecelendirir.
- *
- * @param {object} target katalog kaydı: { kind, mag, size?, sep?, magB?, patternMag? }
- * @param {object} ctx
- * @param {object} ctx.equipment equipment.js'deki ekipman
- * @param {number} ctx.bortle
- * @param {number} ctx.alt cismin irtifası (derece)
- * @param {number} ctx.sunAlt
- * @param {number} ctx.moonAlt
- * @param {number} ctx.moonIllum 0–1
- * @param {number} [ctx.moonSep] cismin Ay'a açısal uzaklığı (derece)
- * @param {number} [ctx.seeing] 0–1 (scoring.js seeing çarpanı); çift yıldızlar için
- * @returns {{level:string, label:string, margin:number, reasons:string[]}}
- */
 export function rateTarget(target, ctx) {
   const reasons = [];
   const result = (level, margin) => ({ level, label: levelLabel(level), margin, reasons });
@@ -159,20 +115,20 @@ export function rateTarget(target, ctx) {
   const ext = extinction(ctx.alt);
   const magEff = (target.mag ?? 99) + ext;
 
-  // --- ay: her koşulda kolay -------------------------------------------------
+  // the moon is always easy
   if (target.kind === 'moon') {
     reasons.push(t('vis.moon'));
     return result('easy', 10);
   }
 
-  // --- takımyıldız: çıplak gözle desenini seçebilir misin? ---------------------
+  // constellations: can the eye make out the shape?
   if (target.kind === 'constellation') {
     const margin = nelm - ext - (target.patternMag ?? 4);
     if (margin < 0.5) reasons.push(t('vis.patternFaint'));
     return result(levelFromMargin(margin, [1.5, 0.5, 0]), margin);
   }
 
-  // --- çift yıldız: ayırma gücü + eşin parlaklığı ------------------------------
+  // double stars: how close they are and how bright the second one is
   if (target.kind === 'double') {
     const seeingLimit = eq.kind === 'eye' ? 0 : 1.0 + 2.5 * (1 - (ctx.seeing ?? 0.7));
     const resLimit = Math.max(resolutionLimitArcsec(eq), seeingLimit);
@@ -182,7 +138,7 @@ export function rateTarget(target, ctx) {
       return result('invisible', limit - companion);
     }
     const dm = Math.max(0, (target.magB ?? target.mag) - target.mag);
-    const glare = dm > 2 && target.sep < 10 ? 1 + (dm - 2) * 0.4 : 1; // parlak yıldızın parıltısı
+    const glare = dm > 2 && target.sep < 10 ? 1 + (dm - 2) * 0.4 : 1; // glare of the brighter star
     const ratio = target.sep / resLimit / glare;
     if (ratio < 1) {
       reasons.push(eq.kind === 'eye' ? t('vis.doubleEye') : t('vis.doubleTight', { sep: target.sep }));
@@ -192,7 +148,7 @@ export function rateTarget(target, ctx) {
     return result(levelFromMargin(ratio, [3, 1.8, 1]), ratio);
   }
 
-  // --- gezegenler ve parlak yıldızlar (noktasal) --------------------------------
+  // planets and bright stars
   let margin;
   if (target.kind === 'planet' || target.kind === 'star') {
     margin = limit - magEff;
@@ -201,12 +157,12 @@ export function rateTarget(target, ctx) {
       reasons.push(t('vis.twilight'));
     }
     if (target.kind === 'planet' && target.mag > 5) {
-      // uranüs/neptün: görmek kolay, ama yıldızlardan ayırt edip bulmak zor.
+      // easy to see but hard to tell from a star
       margin = Math.min(margin, 1.9);
       reasons.push(t('vis.iceGiant'));
     }
   } else if (CLUSTER_KINDS.has(target.kind)) {
-    // açık küme: ayrı ayrı yıldızlar; toplam parlaklık ve en parlak üyeler belirleyici.
+    // open clusters are single stars, the brightest ones decide
     margin = limit - 1.0 - magEff;
   } else if (EXTENDED_KINDS.has(target.kind)) {
     const size = target.size && target.size[0] ? target.size : [1, 1];
@@ -224,13 +180,12 @@ export function rateTarget(target, ctx) {
     margin = limit - magEff;
   }
 
-  // ay'a çok yakın sönük cisimler parıltıda kaybolur.
   if (ctx.moonSep != null && ctx.moonAlt > 0 && ctx.moonIllum > 0.3 && ctx.moonSep < 20 && target.kind !== 'planet') {
     margin -= ((20 - ctx.moonSep) / 10) * ctx.moonIllum;
     reasons.push(t('vis.nearMoon', { sep: Math.round(ctx.moonSep) }));
   }
 
-  // ufka çok yakın: binalar, ağaçlar ve kalın hava tabakası.
+  // houses, trees and thick air
   if (ctx.alt < 10) {
     margin -= 0.7;
     reasons.push(t('vis.nearHorizon'));

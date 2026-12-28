@@ -1,9 +1,9 @@
-/** english. keys mirror tr.js (the source language). */
+// english, tr.js has the same keys
 
 const lower = (s) => s.toLowerCase();
 
 export default {
-  // --- formats ------------------------------------------------------------------
+  // formats
   'time.at': ({ time }) => `At ${time},`,
   duration: ({ h, m }) => (h === 0 ? `${m} min` : m === 0 ? `${h} h` : `${h} h ${m} min`),
   percent: ({ n }) => `${n}%`,
@@ -13,7 +13,7 @@ export default {
   'unit.mag': ({ mag }) => `mag ${mag}`,
   'unit.millionKm': ({ n }) => `${n} million km`,
 
-  // --- directions ---------------------------------------------------------------
+  // directions
   compass: [
     { short: 'N', name: 'North', toward: 'north' },
     { short: 'NE', name: 'North-east', toward: 'north-east' },
@@ -33,7 +33,7 @@ export default {
   'point.instruction': ({ toward, az, alt, fists }) => `face ${toward} (${az}°) and look ${alt}° above the horizon (≈${fists} fists).`,
   'point.overhead': ({ alt, toward }) => `it's almost straight overhead (${alt}°): tip your head right back, facing slightly ${toward}.`,
 
-  // --- sky objects ----------------------------------------------------------------
+  // sky objects
   'body.Sun': 'Sun',
   'body.Moon': 'Moon',
   'body.Mercury': 'Mercury',
@@ -83,7 +83,7 @@ export default {
   'cat.star': 'Bright stars',
   'cat.constellation': 'Constellations',
 
-  // --- score ----------------------------------------------------------------------
+  // score
   'status.good': 'Observing night',
   'status.ok': 'Worth a try',
   'status.bad': 'Take the night off',
@@ -127,7 +127,7 @@ export default {
   'reason.lightPollution': ({ bortle }) => `Heavy light pollution (Bortle ${bortle}): stick to the Moon, planets, double stars and bright clusters.`,
   'reason.cold': ({ temp }) => `Cold (${temp}°C): take the telescope out 30 minutes early so it can cool down.`,
 
-  // --- visibility -----------------------------------------------------------------
+  // visibility
   'bortle.1.name': 'Excellent dark site',
   'bortle.1.hint': 'The Milky Way is bright enough to cast shadows. Very rare.',
   'bortle.2.name': 'Truly dark site',
@@ -170,7 +170,7 @@ export default {
   'vis.notRising': 'Doesn\'t rise above the horizon tonight (during your observing hours).',
   'vis.grazing': 'Stays just above the horizon; practically impossible to see.',
 
-  // --- equipment ------------------------------------------------------------------
+  // equipment
   'eq.eye': 'Naked eye',
   'eq.eye.short': 'Eye',
   'eq.bino': '10×50 binoculars',
@@ -185,7 +185,7 @@ export default {
   'ep.highPower': ({ low, high, barlow }) => `Find and centre it with the ${low} first, then switch to the ${high}.${barlow ? ` With a 2× Barlow you can try ${barlow}× (only on very steady nights).` : ''}`,
   'ep.lowPower': ({ low, high }) => `The ${low} works best: wide field and a bright view. Try the ${high} for small details.`,
 
-  // --- events -----------------------------------------------------------------------
+  // events
   'ev.moon.0.title': 'New moon',
   'ev.moon.0.text': 'No moonlight: the darkest nights of the month for galaxies and nebulae begin.',
   'ev.moon.1.title': 'First quarter',
@@ -229,7 +229,7 @@ export default {
   'ev.conj.sameField': 'Both may fit in the same low-power telescope view.',
   'ev.conj.eye': 'A lovely sight with the naked eye and binoculars.',
 
-  // --- general UI -------------------------------------------------------------------
+  // general
   'menu.aria': 'Pages',
   'menu.tonight': 'tonight',
   'menu.week': 'week',
@@ -238,7 +238,7 @@ export default {
   'menu.settings': 'settings',
   'tonight.back': 'back to tonight',
   'tonight.moreReasons': ({ n }) => `${n} more ${n === 1 ? 'note' : 'notes'}`,
-  'meta.title': 'SkyTonight — should I observe tonight?',
+  'meta.title': 'SkyTonight: should I observe tonight?',
   'meta.description': 'Tonight\'s observing conditions for your location (cloud, Moon, seeing, light pollution) and what you can see with your telescope.',
   'footer.sources': 'Weather: Open-Meteo · Sky: Astronomy Engine · Catalogue: OpenNGC (CC-BY-SA 4.0)',
   'common.back': 'Back',
@@ -288,8 +288,8 @@ export default {
   'timeline.cloudLegend': 'bottom row: cloud',
   'timeline.moonLegend': 'Moon up',
   'timeline.aria': 'Hourly observing conditions',
-  'timeline.title': ({ time, score, cloud, temp, wind }) => `${time} — score ${score}, cloud ${cloud}, ${temp}°C, wind ${wind} km/h`,
-  'timeline.noData': ({ time }) => `${time} — no forecast`,
+  'timeline.title': ({ time, score, cloud, temp, wind }) => `${time}: score ${score}, cloud ${cloud}, ${temp}°C, wind ${wind} km/h`,
+  'timeline.noData': ({ time }) => `${time}: no forecast`,
 
   'week.heading': 'The next few nights',
   'week.tonight': 'Tonight',
@@ -429,7 +429,7 @@ export default {
   'settings.aboutSources': 'Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Sky calculations: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> · Catalogue: <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> (CC-BY-SA 4.0) · Place names: BigDataCloud, Open-Meteo Geocoding.',
   'settings.privacy': 'Your preferences are stored only in this browser.',
 
-  // --- email --------------------------------------------------------------------------
+  // email
   'mail.subjectGreat': ({ score }) => `Good night for observing (${score}/100)`,
   'mail.subjectEvent': ({ event, score }) => `Tonight: ${event} (${score}/100)`,
   'mail.subjectReminder': ({ event, score }) => `Reminder: ${event} · tonight ${score}/100`,
@@ -459,7 +459,7 @@ export default {
   'mail.footer': ({ threshold }) => `SkyTonight · threshold ${threshold}/100`,
   'mail.unsubscribe': 'Unsubscribe',
 
-  // --- aurora (kp) --------------------------------------------------------------
+  // aurora
   'aurora.title': 'Aurora',
   'aurora.need': ({ kp }) => `Kp ≥ ${kp}`,
   'aurora.needAny': 'at any Kp',

@@ -1,18 +1,6 @@
-/**
- * open-meteo'dan saatlik hava tahmini çeker ve tek tipe dönüştürür.
- *
- * neden open-meteo? ücretsiz, API anahtarı istemiyor, tarayıcıdan doğrudan çağrılabiliyor
- * (CORS açık) ve astronomi için kritik olan bulut katmanlarını ayrı veriyor:
- *   - alçak bulut (< 2 km): gökyüzünü tamamen kapatır
- *   - orta bulut (2–6 km): yine kapatır
- *   - yüksek bulut (sirrus, > 6 km): ince bir tül gibi; parlak cisimler görünür ama
- *     sönük galaksiler kaybolur
- * ayrıca 250 hPa (~10 km) rüzgarı = jet akımı. jet akımı güçlüyse atmosfer çalkantılı
- * olur, yıldızlar titrer ("seeing" kötüleşir) ve gezegen ayrıntısı kaybolur.
- *
- * hava kalitesi API'sinden aerosol optik derinliği ve toz da alınır (sahra tozu
- * akdeniz çevresinde şeffaflığı ciddi düşürür). bu ikinci istek başarısız olursa sorun değil.
- */
+// hourly forecast from open-meteo. it needs no key and has the clouds in three layers: low and
+// middle ones close the sky, thin high ones only hide faint galaxies. wind at 250 hPa (about 10 km
+// up) is the jet stream. dust comes from the air quality forecast and may be missing
 
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 const AIR_QUALITY_URL = 'https://air-quality-api.open-meteo.com/v1/air-quality';
@@ -34,19 +22,14 @@ const FORECAST_VARS = [
 
 const AIR_VARS = ['aerosol_optical_depth', 'dust'];
 
-/** tahmin kaç gün ileri (bugün dahil). 7 gece + yarın sabah için 9 gün yeterli. */
+// 7 nights and the morning after
 export const FORECAST_DAYS = 9;
 
-/** geçici hatalarda yeniden deneme beklemeleri (ms). toplam 3 deneme. */
 const RETRY_DELAYS = [2000, 6000];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/**
- * JSON getirir; geçici sunucu hatalarında birkaç kez yeniden dener. open-meteo yoğunken
- * bazen HTTP 200 ile "unexpected error..." gibi düz metin döndürüyor, bu yüzden gövde
- * önce metin olarak okunup sonra ayrıştırılır.
- */
+// when open-meteo is busy it sometimes sends plain text with status 200, so read text first
 async function getJson(url, fetchImpl) {
   let lastError;
   for (let attempt = 0; attempt <= RETRY_DELAYS.length; attempt++) {
@@ -67,32 +50,20 @@ async function getJson(url, fetchImpl) {
   throw new Error(`Hava servisine ulaşılamadı (${new URL(url).host}): ${lastError.message}`);
 }
 
-/**
- * konum için saatlik tahmini getirir.
- * @param {number} lat
- * @param {number} lon
- * @param {{fetchImpl?: typeof fetch}} [options] testlerde sahte fetch vermek için
- * @returns {Promise<{timezone:string, utcOffsetSeconds:number, elevation:number,
- *                    fetchedAt:date, hours:array<object>}>}
- */
+// fetchImpl is for the tests
 export async function fetchWeather(lat, lon, { fetchImpl = fetch } = {}) {
-  // past_days=1: gece yarısını geçtikten sonra da içinde bulunduğumuz gecenin akşam
-  // saatleri (dün tarihli) veride kalsın; open-meteo aksi hâlde bugünün 00:00'ından başlar.
+  // one past day, or after midnight the evening would be missing
   const common = `latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&timezone=auto&timeformat=unixtime&past_days=1`;
   const forecastUrl = `${FORECAST_URL}?${common}&hourly=${FORECAST_VARS.join(',')}&forecast_days=${FORECAST_DAYS}`;
   const airUrl = `${AIR_QUALITY_URL}?${common}&hourly=${AIR_VARS.join(',')}&forecast_days=5`;
 
-  // hava kalitesi isteği opsiyonel: allSettled ile ana tahmini bekletmeden/bozmadan alınır.
+  // the forecast still works without the air quality
   const [forecast, air] = await Promise.allSettled([getJson(forecastUrl, fetchImpl), getJson(airUrl, fetchImpl)]);
   if (forecast.status === 'rejected') throw forecast.reason;
 
   return normalizeWeather(forecast.value, air.status === 'fulfilled' ? air.value : null);
 }
 
-/**
- * ham API yanıtlarını saatlik kayıt listesine çevirir. (ayrı fonksiyon: test edilebilir.)
- * her kayıt: { time: date, temp, rh, dew, pop, cloud, low, mid, high, visibility, wind, gust, jet, aod, dust }
- */
 export function normalizeWeather(forecast, air) {
   const h = forecast.hourly;
   const airByTime = new Map();
@@ -132,13 +103,8 @@ export function normalizeWeather(forecast, air) {
   };
 }
 
-/**
- * verilen ana en yakın saatlik kaydı döndürür (en fazla 90 dk uzaklıkta).
- * tahmin aralığının dışındaysa null — o saat için "veri yok" demektir.
- *
- * kayıtlar saat başına göre bir map'te tutulur: eksik (null) saatler listeden atıldığı
- * için "ilk kayıttan bu yana kaç saat geçti" diye dizinle bulmak kaymalara yol açar.
- */
+// nearest hour, at most 90 minutes away. by time and not by position, because hours without data are
+// left out
 export function weatherAt(weather, date) {
   if (!weather || !weather.hours.length) return null;
   if (!weather._byHour) {

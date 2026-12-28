@@ -1,11 +1,5 @@
-/**
- * kullanıcı tercihlerini tarayıcıda (localStorage) saklar.
- *
- * hesap/sunucu yok: kayıtlı konumlar, ekipman ve görünüm tercihleri yalnızca bu
- * tarayıcıda durur. arkadaşların siteyi açınca kendi tercihlerini kendi cihazlarında tutar.
- * gizli sekme gibi durumlarda localStorage kullanılamayabilir; o zaman uygulama
- * varsayılanlarla yine çalışır, sadece tercihler hatırlanmaz.
- */
+// settings stay in this browser. in a private tab localStorage may be blocked, then the defaults are
+// used
 
 import { DEFAULT_EQUIPMENT_ID } from '../core/equipment.js';
 
@@ -18,11 +12,11 @@ export const DEFAULT_PREFS = {
   customEquipment: { aperture: 150, focalLength: 750, eyepieces: [25, 10] },
   untilHour: null, // null = sabaha kadar
   theme: 'dark', // 'dark' | 'red'
-  lang: null, // null = tarayıcının diline göre otomatik
+  lang: null, // null: the language of the browser
   list: { category: 'all', onlyVisible: true, sort: 'best' },
   notify: { name: '', email: '', threshold: 75, aurora: 'eye' }, // aurora: 'eye' | 'camera' | 'off'
-  reminders: [], // [{ id, time (ISO), title }] — e-postayla hatırlatılacak olaylar
-  subscription: { token: '', email: '', settings: null }, // abonelik sunucusundaki kayıt
+  reminders: [], // [{ id, time (ISO), title }]
+  subscription: { token: '', email: '', settings: null }, // what the subscription server knows
 };
 
 export function loadPrefs() {
@@ -30,8 +24,7 @@ export function loadPrefs() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_PREFS);
     const saved = JSON.parse(raw);
-    // yeni sürümlerde eklenen alanlar eksik kalmasın diye varsayılanlarla birleştir.
-    // eski sürümün ntfy alanı artık kullanılmıyor; atılır.
+    // fills in fields that are new. ntfy is no longer used
     const { ntfy, ...notify } = saved.notify || {};
     return {
       ...structuredClone(DEFAULT_PREFS),
@@ -51,11 +44,10 @@ export function savePrefs(prefs) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
   } catch {
-    // depolama kapalı ya da dolu: sessizce devam et.
+    // storage is full or blocked
   }
 }
 
-/** kısa, benzersiz kimlik (konumlar için). */
 export function makeId() {
   return Math.random().toString(36).slice(2, 10);
 }

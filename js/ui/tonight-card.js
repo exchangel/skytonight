@@ -1,7 +1,4 @@
-/**
- * sayfanın kalbi: "bu gece gözlem yapmalı mıyım?" kartı.
- * büyük skor halkası, tek satırlık özet, karanlık penceresi, alt skorlar ve gerekçeler.
- */
+// the big card: the score, the hours and the reasons
 
 import { esc, STATUS_SYMBOL } from './dom.js';
 import { ICONS, moonPhaseIcon } from './icons.js';
@@ -10,12 +7,12 @@ import { formatTime, formatNightKey, formatPercent, formatDuration } from '../..
 import { t } from '../../core/i18n.js';
 import { formatKp, formatRequired, auroraText, KP_MAX } from '../../core/aurora.js';
 
-/** kp satırı ve (görülebilirse) üstte bir uyarı kutusu. kp verisi yoksa ikisi de boş. */
+// both are empty without kp data
 function auroraBlocks(aurora, night) {
   if (!aurora) return { fact: '', notice: '' };
   const need = aurora.required;
   const needText = [t('tonight.auroraNeed', { need: formatRequired(need.eye) })];
-  // çıplak göz kp ölçeğinde bile zorsa fotoğraf eşiğini de göster.
+  // if the eye has no chance, show the limit for a camera
   if (need.eye > KP_MAX) needText.push(t('tonight.auroraPhoto', { need: formatRequired(need.camera) }));
   const fact = `<div><dt>${esc(t('aurora.title'))}</dt><dd>Kp ${esc(formatKp(aurora.maxKp))} <small>${esc(needText.join(' · '))}</small></dd></div>`;
   if (!aurora.level) return { fact, notice: '' };
@@ -34,13 +31,6 @@ function scoreBar(label, block, hint) {
     </div>`;
 }
 
-/**
- * @param {HTMLElement} el
- * @param {object} p
- * @param {object} p.night evaluateNight() çıktısı
- * @param {string} p.todayKey bu gecenin anahtarı
- * @param {object|null} [p.aurora] auroraForNight() çıktısı (Kp verisi yoksa null)
- */
 export function renderTonightCard(el, { night, todayKey, aurora = null }) {
   const isTonight = night.key === todayKey;
   const auroraHtml = auroraBlocks(aurora, night);

@@ -1,32 +1,19 @@
-/**
- * arayüz için küçük yardımcılar.
- *
- * arayüz, çerçeve (react vb.) kullanmadan şablon metinleriyle çizilir. dışarıdan gelen
- * her metin (şehir adları, kullanıcı girdileri) `esc()` ile kaçırılır; böylece bir şehir
- * adına gizlenmiş HTML/JS sayfada çalışamaz (XSS koruması).
- */
+// small helpers. the pages are template strings, so every text from outside has to go through esc()
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
-/** HTML'e güvenli metin. */
 export function esc(value) {
   if (value == null) return '';
   return String(value).replace(/[&<>"']/g, (c) => ESCAPES[c]);
 }
 
-/** document.querySelector kısayolu. */
 export const $ = (selector, root = document) => root.querySelector(selector);
 
-/** bir kapsayıcının içeriğini HTML metniyle değiştirir. */
 export function setHtml(el, html) {
   if (el) el.innerHTML = html;
 }
 
-/**
- * data-action="..." öznitelikli öğelere tıklamaları tek yerden dinler (olay delegasyonu).
- * @param {HTMLElement} root
- * @param {Record<string, (el:HTMLElement, event:Event) => void>} handlers
- */
+// one listener for all elements with data-action
 export function delegate(root, eventName, handlers) {
   root.addEventListener(eventName, (event) => {
     const el = event.target.closest('[data-action]');
@@ -36,10 +23,9 @@ export function delegate(root, eventName, handlers) {
   });
 }
 
-/** durum (good/ok/bad/none) → CSS sınıfı ve kısa sembol (renk körü dostu). */
+// a sign as well, for people who cannot tell the colours apart
 export const STATUS_SYMBOL = { good: '✓', ok: '~', bad: '✕', none: '?' };
 
-/** basit "tost" bildirimi (ör. "kopyalandı"). */
 export function toast(message) {
   let el = document.getElementById('toast');
   if (!el) {

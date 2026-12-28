@@ -3,13 +3,13 @@
 
 :root {
   --pastel: #383560;
-  --paper: #161c18;
-  --surface: #1e2620;
-  --ink: #e4e9dc;
-  --ink-soft: #a9b5a8;
-  --line: #455147;
-  --accent: #8fd0a8;
-  --on-accent: #122018;
+  --paper: #1a1921;
+  --surface: #23232c;
+  --ink: #e6e5f3;
+  --ink-soft: #b0afc0;
+  --line: #4c4b5a;
+  --accent: #bbb6f6;
+  --on-accent: #1c1b28;
   --warn: #f0957d;
   --needle: #f0653f;
 

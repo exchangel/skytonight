@@ -1,8 +1,4 @@
-/**
- * konum seçme paneli.
- *   1) liste görünümü: şehir arama, "konumumu bul", kayıtlı konumlar
- *   2) onay görünümü: seçilen yere ad ver, ışık kirliliğini (bortle) seç, kaydet/kullan
- */
+// choosing a place: first the search and the saved ones, then a name and the sky brightness
 
 import { esc, delegate } from './dom.js';
 import { ICONS } from './icons.js';
@@ -12,7 +8,7 @@ import { t } from '../../core/i18n.js';
 import { searchPlaces, getCurrentPosition, reverseGeocode, guessBortle, lightPollutionMapUrl } from '../services/geo.js';
 
 export function bortleOptions(selected) {
-  return BORTLE_LEVELS.map((level) => `<option value="${level}"${level === selected ? ' selected' : ''}>${level} — ${esc(bortleInfo(level).name)}</option>`).join('');
+  return BORTLE_LEVELS.map((level) => `<option value="${level}"${level === selected ? ' selected' : ''}>${level}, ${esc(bortleInfo(level).name)}</option>`).join('');
 }
 
 function savedList(prefs) {
@@ -62,10 +58,6 @@ function confirmView(p) {
     </div>`;
 }
 
-/**
- * @param {object} app app.js'in dışa açtığı kontrol nesnesi
- *   { prefs, useLocation(loc, {save}), selectSavedLocation(id) }
- */
 export function openLocationSheet(app) {
   let pending = null;
   let searchTimer = null;
@@ -106,7 +98,7 @@ export function openLocationSheet(app) {
     },
   });
 
-  // arama: yazmayı bırakınca (350 ms) sorgula; giriş kutusu yeniden çizilmez, odak kaybolmaz.
+  // waits until typing stops
   sheet.addEventListener('input', (event) => {
     if (event.target.dataset.input !== 'search') return;
     clearTimeout(searchTimer);
@@ -128,7 +120,6 @@ export function openLocationSheet(app) {
     }, 350);
   });
 
-  // bortle seçimi değişince açıklamayı güncelle.
   sheet.addEventListener('change', (event) => {
     if (event.target.dataset.input !== 'bortle') return;
     const hint = sheet.querySelector('[data-bortle-hint]');

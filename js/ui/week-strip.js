@@ -1,6 +1,4 @@
-/**
- * önümüzdeki 7 gece. bir geceye dokununca sayfa o geceyi gösterir.
- */
+// the next seven nights, a tap opens one
 
 import { esc } from './dom.js';
 import { moonPhaseIcon } from './icons.js';
@@ -14,7 +12,6 @@ export function renderWeekStrip(el, { week, selectedKey, todayKey }) {
   }
   const tz = week[0].timeZone;
 
-  // en iyi gece (yalnızca hava tahmini olanlar arasından).
   const scored = week.filter((n) => n.overall);
   const best = scored.length ? scored.reduce((a, b) => (b.overall.score > a.overall.score ? b : a)) : null;
 

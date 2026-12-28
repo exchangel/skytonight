@@ -1,8 +1,4 @@
-/**
- * statik veri dosyalarını (katalog, gezegen metinleri, takımyıldızlar,
- * meteor yağmurları) ve seçili dilin çeviri dosyasını yükler. service worker bunları
- * önbelleğe aldığı için ikinci açılıştan itibaren çevrimdışı da çalışır.
- */
+// the data files and the texts of the chosen language
 
 import { localizeData } from '../core/i18n.js';
 
@@ -12,14 +8,10 @@ async function getJson(path) {
   return res.json();
 }
 
-/** ham (türkçe) veri; dil değişince yeniden indirmemek için saklanır. */
+// turkish, kept so that a change of language needs no download
 let raw = null;
 const overlays = new Map();
 
-/**
- * @param {string} lang 'tr' | 'en' | 'de'
- * @returns {Promise<{catalog:object, planets:object, constellations:object, meteorShowers:Array}>}
- */
 export async function loadData(lang) {
   if (!raw) {
     const [catalog, planets, constellations, meteorShowers] = await Promise.all([

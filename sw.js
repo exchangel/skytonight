@@ -1,15 +1,8 @@
-/**
- * service worker: siteyi çevrimdışı da açılabilir yapar (PWA).
- *
- * strateji:
- *  - sitenin kendi dosyaları: önce ağ (her zaman güncel sürüm), ağ yoksa önbellek.
- *  - sürümü sabit CDN kütüphanesi (astronomy-engine@2.1.19): önce önbellek (hiç değişmez).
- *  - hava/konum API'leri: hiç önbelleğe alınmaz (eski tahmin yanıltıcı olur).
- *
- * dosya listesini değiştirdiğinde CACHE sürümünü artır ki eski önbellek temizlensin.
- */
+// makes the site open offline. own files come from the network first and from the cache if there is
+// none, the library never changes and comes from the cache. weather is never cached, an old forecast
+// would be wrong. raise CACHE when the list of files changes
 
-const CACHE = 'skytonight-v5';
+const CACHE = 'skytonight-v6';
 const CDN_ASSETS = ['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/esm/astronomy.js'];
 const APP_SHELL = [
   './',
@@ -106,5 +99,5 @@ self.addEventListener('fetch', (event) => {
         .catch(() => caches.match(request, { ignoreSearch: true })),
     );
   }
-  // diğer istekler (hava, konum API'leri) tarayıcının normal akışına bırakılır.
+  // everything else goes straight to the network
 });

@@ -1,5 +1,3 @@
-// E-posta metni, site bağlantısı, abone listesi ve hatırlatıcı zamanlaması.
-
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { evaluateNight } from '../core/night.js';
@@ -46,7 +44,7 @@ test('Hatırlatıcı e-postası olayı ve o gecenin skorunu içerir', () => {
   const msg = buildMessage({ sub, night, picks: [], events: [reminder], reminders: [reminder], great: false, link: 'https://x.test/' });
   assert.match(msg.subject, /^Hatırlatma: Orionid meteor yağmuru zirvesi · bu gece \d+\/100$/);
   assert.match(msg.text, /Saatte ~20 meteor/);
-  // hatırlatılan olay, "bu geceki olaylar" listesinde ikinci kez yazılmaz.
+  // once in the reminders, not again under the events
   assert.equal(msg.text.split('Orionid').length - 1, 1);
 });
 
@@ -87,11 +85,11 @@ test('Sitede kurulan her hatırlatıcı, olay günü betikte aynı kimlikle bulu
   const meteorShowers = JSON.parse(readFileSync(new URL('../data/meteor-showers.json', import.meta.url), 'utf8'));
   const location = { lat: 41.01, lon: 28.97, elevation: 40 };
   const startKey = '2026-11-28';
-  // sitenin gösterdiği liste (60 gün; tutulma/karşı konum için ufuk daha uzun).
+  // the list on the site
   const site = upcomingEvents({ location, timeZone: TZ, startKey, meteorShowers }).filter((e) => e.time < new Date('2027-01-25'));
   assert.ok(site.length > 5);
   for (const e of site) {
-    // betiğin hatırlatıcıyı göndermesi gereken gün: olaydan 16 saat önceki yerel tarih, saat 16:30.
+    // the day the job has to send it: 16 hours before the event
     const day = dateKey(new Date(e.time.getTime() - 16 * 3600e3), TZ);
     const runAt = zonedTimeToUtc({ ...parseDateKey(day), hour: 16, minute: 30 }, TZ);
     const key = currentNightKey(runAt, TZ);

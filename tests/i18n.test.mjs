@@ -1,5 +1,3 @@
-// çeviriler: üç dilde aynı anahtarlar, veri çevirilerinde eksik metin yok, biçimler doğru.
-
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -48,7 +46,7 @@ for (const lang of ['en', 'de']) {
     for (const code of Object.keys(raw.constellations.names)) assert.ok(data.constellations.names[code], code);
     const overlay = readJson(`data/i18n/${lang}.json`);
     for (const s of raw.meteorShowers) assert.ok(overlay.showers[s.id] && overlay.showers[s.id].name, `meteor ${s.id}`);
-    // hedef listesi çeviriyle de kurulabilmeli.
+    // the list has to work with translated texts too
     assert.equal(buildTargets(data).length, buildTargets(raw).length);
   });
 }

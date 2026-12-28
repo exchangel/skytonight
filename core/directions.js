@@ -1,43 +1,29 @@
-/**
- * gökyüzündeki konumu insanın anlayacağı tarife çevirir.
- *
- * azimut: kuzeyden saat yönünde ölçülen açı (0° kuzey, 90° doğu, 180° güney, 270° batı).
- * irtifa (yükseklik): ufuktan yukarı açı (0° ufuk, 90° tam tepe / zenit).
- *
- * pratik ipucu: kolunu tam uzatıp yumruğunu yaptığında, yumruğun gökyüzünde yaklaşık
- * 10° kaplar. "35° yukarı" yerine "≈3,5 yumruk" demek sahada çok daha kullanışlı.
- */
+// turns azimuth and altitude into words. a fist at arm's length covers about 10°, "3.5 fists up" is
+// easier outside than "35°"
 
 import { formatNumber } from './format.js';
 import { t } from './i18n.js';
 
-/** açıyı 0–360 aralığına getirir. */
 export function normalizeAzimuth(az) {
   return ((az % 360) + 360) % 360;
 }
 
-/**
- * azimutu en yakın 8 ana yöne yuvarlar (her yön 45°'lik bir dilim).
- * @param {number} azimuth derece
- * @returns {{short:string, name:string, toward:string}} toward: "Güneydoğuya", "south-east"…
- */
+// nearest of the 8 compass directions
 export function compassPoint(azimuth) {
   const index = Math.round(normalizeAzimuth(azimuth) / 45) % 8;
   return t('compass')[index];
 }
 
-/** "güneydoğu (135°)" */
 export function describeDirection(azimuth) {
   const p = compassPoint(azimuth);
   return `${p.name} (${Math.round(normalizeAzimuth(azimuth))}°)`;
 }
 
-/** kol boyu yumruk sayısı (1 yumruk ≈ 10°), yarım yumruk hassasiyetinde. */
+// rounded to half a fist
 export function fistsFromAltitude(altitude) {
   return Math.round(Math.max(0, altitude) / 5) / 2;
 }
 
-/** irtifayı sözle anlatır. */
 export function altitudeWords(altitude) {
   if (altitude < 0) return t('alt.below');
   if (altitude < 10) return t('alt.veryLow');
@@ -47,10 +33,7 @@ export function altitudeWords(altitude) {
   return t('alt.zenith');
 }
 
-/**
- * tam yön tarifi:
- * "güneydoğuya (135°) dön, ufkun 35° üstüne bak (≈3,5 yumruk)."
- */
+// "turn to the south-east (135°), look 35° up (about 3.5 fists)"
 export function pointingInstruction(azimuth, altitude) {
   const p = compassPoint(azimuth);
   const az = Math.round(normalizeAzimuth(azimuth));
@@ -59,7 +42,7 @@ export function pointingInstruction(azimuth, altitude) {
   return t('point.instruction', { toward: p.toward, az, alt, fists: formatNumber(fistsFromAltitude(altitude), 1) });
 }
 
-/** kartlarda kısa gösterim: "GD · 35°" */
+// "SE · 35°" on the cards
 export function shortPosition(azimuth, altitude) {
   return `${compassPoint(azimuth).short} · ${Math.round(altitude)}°`;
 }

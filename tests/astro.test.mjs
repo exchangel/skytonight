@@ -1,8 +1,5 @@
-// astronomi hesaplarını bağımsız kaynaklarla karşılaştırır.
-// referanslar:
-//  - NASA JPL horizons (ssd.jpl.nasa.gov), gözlemci istanbul 41.01K 28.97D, 40 m,
-//    kırılma dahil görünür azimut/irtifa, 2026-10-20 20:00 UTC.
-//  - USNO (aa.usno.navy.mil) aynı konum, 2026-10-20: gün batımı 18:16, sivil alacakaranlık sonu 18:44.
+// checks positions and times against NASA JPL Horizons (seen from istanbul, 20 october 2026, 20:00
+// UTC) and the US naval observatory
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -61,6 +58,6 @@ test('Takımyıldız tespiti', () => {
 test('Ufuk geçişleri doğrusal ara değerlemeyle bulunur', () => {
   const times = timeSteps(new Date(0), new Date(3 * 3600e3), 60);
   const { rise, set } = findCrossings(times, [-10, 10, 5, -5]);
-  assert.equal(rise.getTime(), 1800e3); // −10 → +10 arasının tam ortası
+  assert.equal(rise.getTime(), 1800e3); // halfway from -10 to +10
   assert.equal(set.getTime(), 2 * 3600e3 + 1800e3);
 });

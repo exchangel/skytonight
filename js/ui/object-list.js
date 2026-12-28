@@ -1,8 +1,4 @@
-/**
- * "bu gece neler görebilirim?" bölümü.
- *  - üstte "bu gece bak" önerileri (en iyi 6 hedef)
- *  - altta filtrelenebilir tam liste: kategori, ekipman, sadece görünenler, sıralama
- */
+// picks for tonight and the full list with filters
 
 import { esc } from './dom.js';
 import { KIND_ICONS, ICONS } from './icons.js';
@@ -19,18 +15,14 @@ export function displayName(target) {
   return target.name || target.code || target.id;
 }
 
-/**
- * "şimdi"yi mi yoksa "en iyi an"ı mı gösterelim? cisim şu an ufkun üstündeyse şimdiki
- * konum daha kullanışlıdır; ama yeni doğmuş ve ileride çok daha yükseğe çıkacaksa
- * (ör. şimdi 2°, gece 60°'ye çıkacak) en iyi anı önermek daha doğrudur.
- */
+// now or the best moment? now is more useful, but not if the object has just risen and will be much
+// higher later
 export function preferNow(r) {
   if (!r.now || r.now.alt <= 0) return false;
   if (r.now.alt >= 15) return true;
   return !r.best || r.best.alt - r.now.alt < 10;
 }
 
-/** kartlardaki konum satırı: gece sürüyorsa "şimdi", değilse "en iyi an". */
 function positionLine(r, tz) {
   if (preferNow(r)) {
     return `${miniCompass(r.now.az)}<span>${esc(t('list.now', { pos: shortPosition(r.now.az, r.now.alt) }))}</span>`;
@@ -67,7 +59,6 @@ function card(r, ctx) {
     </button>`;
 }
 
-/** "bu gece bak" önerileri. */
 export function renderPicks(el, { results, tz, conNames, equipmentName }) {
   const picks = topPicks(results, 6);
   if (!picks.length) {
@@ -83,14 +74,6 @@ export function renderPicks(el, { results, tz, conNames, equipmentName }) {
     <div class="picks">${picks.map((r) => card(r, { tz, conNames })).join('')}</div>`;
 }
 
-/**
- * tam liste.
- * @param {object} p
- * @param {Array<object>} p.results evaluateTargets() çıktısı
- * @param {{category:string, onlyVisible:boolean, sort:string}} p.filters
- * @param {string} p.equipmentId
- * @param {number} p.limit kaç kart gösterilecek (sayfalama)
- */
 export function renderObjectList(el, { results, filters, equipmentId, limit = PAGE_SIZE, tz, conNames }) {
   const inCategory = results.filter((r) => filters.category === 'all' || r.target.category === filters.category);
   const visible = filters.onlyVisible ? inCategory.filter((r) => r.level !== 'invisible') : inCategory;

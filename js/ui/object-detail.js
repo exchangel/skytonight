@@ -1,9 +1,4 @@
-/**
- * bir cisme dokununca açılan panel.
- *   1) nasıl gözlemlerim: ne zaman, hangi yöne, ne kadar yukarı; pusula/kubbe, irtifa grafiği,
- *      göz merceği, bulma tarifi, kundak ve fotoğraf ipuçları.
- *   2) bilgi: ne olduğu, uzaklığı, boyutu ve (gezegenlerde) bu geceki canlı değerleri.
- */
+// the panel of one object: how to find it, and what it is
 
 import { esc } from './dom.js';
 import { KIND_ICONS } from './icons.js';
@@ -42,22 +37,12 @@ function liveFacts(details, target) {
   return facts;
 }
 
-/**
- * @param {object} r evaluateTargets() sonucu
- * @param {object} ctx
- * @param {object} ctx.night
- * @param {object} ctx.equipment
- * @param {Record<string,string>} ctx.conNames
- * @param {object|null} ctx.moonResult Ay'in sonucu (eğrisi grafikte gösterilir)
- * @param {'how'|'info'} ctx.tab
- * @param {Date} ctx.now
- */
 export function renderObjectDetail(r, { night, equipment, conNames, moonResult, tab = 'how', now = new Date() }) {
   const tg = r.target;
   const tz = night.timeZone;
   const name = displayName(tg);
 
-  // pusula için kullanılacak an: gece sürüyorsa ve cisim ufkun üstündeyse "şimdi", yoksa en iyi an.
+  // now if it is up, or its best moment
   const useNow = preferNow(r);
   const moment = useNow ? { time: now, ...r.now } : r.best ? { ...r.best } : null;
   const moonThen = moment && tg.body !== 'Moon' ? bodyPosition('Moon', moment.time, night.observer) : null;

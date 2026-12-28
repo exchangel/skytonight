@@ -1,8 +1,4 @@
-/**
- * yaklaşan gökyüzü olayları listesi.
- * her olayda bir "E-postayla hatırlat" düğmesi var: işaretlenen olaylar abone satırına
- * eklenir, günlük e-posta betiği olay günü olayı ve o gecenin skorunu gönderir.
- */
+// coming events. a reminder goes into the row of the subscriber and is sent on the day
 
 import { esc } from './dom.js';
 import { ICONS, EVENT_ICONS, moonPhaseIcon } from './icons.js';
@@ -25,14 +21,6 @@ function eventIcon(e) {
 
 export const EVENTS_SHOWN = 10;
 
-/**
- * @param {HTMLElement} el
- * @param {object} p
- * @param {Array<object>} p.events
- * @param {string} p.tz
- * @param {string} p.todayKey
- * @param {Set<string>} p.reminders hatırlatıcı kurulmuş olay kimlikleri
- */
 export function renderEvents(el, { events, tz, todayKey, reminders = new Set(), limit = EVENTS_SHOWN }) {
   if (!events.length) {
     el.innerHTML = '';
@@ -44,7 +32,7 @@ export function renderEvents(el, { events, tz, todayKey, reminders = new Set(), 
     const on = reminders.has(e.id);
     const upcoming = e.time > Date.now();
     const when = [relativeDay(days)];
-    // ay evresi, karşı konum ve uzanım "an" değil dönem bildirir; saat göstermek yanıltır.
+    // these last longer than a moment, a time would mislead
     if (!['moon', 'opposition', 'elongation'].includes(e.type)) when.push(formatTime(e.time, tz));
     return `<li><details class="event${e.visible === false ? ' not-visible' : ''}">
         <summary>

@@ -1,22 +1,15 @@
-# her gün öğleden sonra bu gecenin koşullarını hesaplar; eşiği aşan, önemli bir olayı olan
-# ya da o gün için hatırlatıcı kurmuş abonelere e-posta gönderir. ayrıntılar: notifier/run.mjs
-#
-# akşam üç kez daha yalnızca kutup ışığına (kp) bakar: kp tahmini 3 saatlik dilimlerle
-# güncellenir, fırtına öğleden sonra görünmüyor olabilir. kp düşükse bu çalışmalar
-# birkaç saniyede biter; uyarı gece başına bir kez gider.
-#
-# elle test: actions sekmesi → "gece e-postası" → run workflow
-#   dry_run     = true → hiçbir şey göndermez, e-postaları logda gösterir
-#   force       = true → eşiği yok sayar (kurulumun çalıştığını görmek için)
-#   aurora_only = true → yalnızca kutup ışığı kontrolü
+# every afternoon: works out tonight for each subscriber and sends the emails, see notifier/run.mjs.
+# three more runs in the evening only look at the aurora, its forecast changes every 3 hours. by
+# hand: actions, run workflow. dry_run prints the emails, force ignores the score limit, aurora_only
+# checks only the aurora
 
 name: Gece e-postası
 
 on:
   schedule:
-    # 13:00 UTC = 14:00 orta avrupa (kış). GitHub zamanlanmış işleri birkaç dakika–1 saat gecikmeli başlatabilir.
+    # 14:00 in central europe in winter. GitHub can start it up to an hour late
     - cron: "0 13 * * *"
-    # kutup ışığı: 17, 20, 23 UTC = 18:00, 21:00, 00:00 orta avrupa (kış).
+    # aurora: 18:00, 21:00 and 00:00 in central europe in winter
     - cron: "0 17,20,23 * * *"
   workflow_dispatch:
     inputs:
@@ -35,9 +28,9 @@ on:
 
 permissions:
   contents: read
-  actions: write # canlı tutma adımı ve önbellek için (aşağıda)
+  actions: write # to keep the job alive and for the cache
 
-# çalışmalar üst üste binmesin; yoksa aynı uyarı iki kez gidebilir.
+# two runs at once could send the same alert twice
 concurrency:
   group: notify
   cancel-in-progress: false
@@ -54,7 +47,7 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # bu gece hangi kutup ışığı uyarılarının gittiği: önceki çalışmadan al.
+      # which aurora alerts went out tonight
       - name: Kutup ışığı durumunu geri yükle
         uses: actions/cache/restore@v6
         with:
@@ -78,7 +71,7 @@ jobs:
           AURORA_ONLY: ${{ (inputs.aurora_only || (github.event_name == 'schedule' && github.event.schedule != '0 13 * * *')) && 'true' || 'false' }}
         run: node notifier/run.mjs
 
-      # yalnızca yeni uyarı gittiyse kaydet; önbellekte her çalışmada yeni kopya birikmesin.
+      # only save after a new alert, or the cache fills with copies
       - name: Kutup ışığı durumunu kaydet
         if: always() && hashFiles('.aurora-state.json') != '' && hashFiles('.aurora-state.json') != steps.before.outputs.hash
         uses: actions/cache/save@v6
@@ -86,9 +79,8 @@ jobs:
           path: .aurora-state.json
           key: aurora-state-${{ github.run_id }}
 
-      # public repolarda 60 gün hiç commit olmazsa GitHub zamanlanmış işleri durdurur.
-      # iş akışını API ile yeniden "etkin" işaretlemek bunu önlemeye yöneliktir; yine de
-      # durdurulursa actions sekmesinden "enable workflow" ile tekrar açılabilir.
+      # GitHub stops scheduled jobs after 60 days without a commit. enabling the workflow again
+      # should keep it running
       - name: Zamanlanmış işi canlı tut
         if: github.event_name == 'schedule'
         continue-on-error: true

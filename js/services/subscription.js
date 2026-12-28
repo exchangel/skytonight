@@ -1,10 +1,5 @@
-/**
- * talks to the subscription server (server/Code.gs, a google apps script
- * web app). its URL comes from config.json; when it is empty, email is simply unavailable.
- *
- * requests are POSTs with a text/plain JSON body: apps script cannot answer CORS preflight
- * requests, and text/plain avoids them.
- */
+// talks to server/Code.gs. without an address in config.json there are no emails. the body is sent
+// as text/plain, because apps script cannot answer the CORS preflight that JSON needs
 
 let apiUrl = null;
 

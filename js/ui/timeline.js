@@ -1,7 +1,4 @@
-/**
- * gün batımından şafağa saat saat şerit.
- * her hücre: saat, o saatin skoru (renkli), bulut yüzdesi ve ay gökyüzündeyse küçük işaret.
- */
+// the night hour by hour: score, clouds and a dot when the moon is up
 
 import { esc } from './dom.js';
 import { statusFromScore } from '../../core/scoring.js';

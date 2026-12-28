@@ -1,7 +1,4 @@
-# siteyi GitHub pages'e yayınlar. main dalına her push'ta önce testler çalışır,
-# geçerse yalnızca sitenin ihtiyaç duyduğu dosyalar yayınlanır.
-#
-# tek seferlik kurulum: repo → settings → pages → "build and deployment" → source: GitHub actions
+# every push to main runs the tests and then publishes only the files the site needs
 
 name: Siteyi yayınla
 
@@ -44,8 +41,7 @@ jobs:
           mkdir _site
           cp -r index.html manifest.webmanifest sw.js config.json css js core data _site/
           rm -rf _site/data/src
-      # abonelik sunucusunun adresi config.json'a GitHub ayarlarından yazılır (variable ya da secret);
-      # böylece adres yalnızca bir kez, GitHub'da girilir. adres zaten herkese açık bir uç noktadır.
+      # the address of the subscription server comes from the repo settings. it is public anyway
       - name: config.json'u yaz
         env:
           SUBSCRIBE_API_URL: ${{ vars.SUBSCRIBE_API_URL || secrets.SUBSCRIBE_API_URL }}

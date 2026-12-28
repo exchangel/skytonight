@@ -1,22 +1,12 @@
 #!/usr/bin/env python3
 """
-build_catalog.py — Sitenin kullandığı data/catalog.json dosyasını üretir.
+builds data/catalog.json for the site. only needed when the data changes, the result is in git.
 
-Kaynaklar:
-  * OpenNGC (https://github.com/mattiaverga/OpenNGC, lisans CC-BY-SA 4.0):
-    koordinat, tür, parlaklık (kadir) ve boyut bilgileri.
-  * data/src/deepsky-tr.json: Türkçe adlar, açıklamalar, bulma tarifleri,
-    ek NGC/IC cisimleri ve OpenNGC'deki eksik/hatalı değerlerin düzeltmeleri.
-  * data/src/doubles.json ve data/src/stars.json: elle derlenmiş çift ve parlak yıldızlar.
+positions, brightness and sizes come from OpenNGC (CC BY-SA 4.0). names, descriptions and
+corrections are in data/src.
 
-Kullanım:
-  python scripts/build_catalog.py
-      OpenNGC dosyalarını .cache/openngc/ altına indirir (yoksa) ve kataloğu üretir.
-  python scripts/build_catalog.py --openngc-dir YOL
-      Önceden indirilmiş NGC.csv ve addendum.csv dosyalarını kullanır.
-
-Katalog yalnızca kaynak verisi değiştiğinde yeniden üretilir; çıktısı repoya commit'lenir,
-böylece site ve bildirim betiği çalışırken Python'a ihtiyaç duymaz.
+  python scripts/build_catalog.py                      downloads OpenNGC to .cache/openngc
+  python scripts/build_catalog.py --openngc-dir PATH   uses files that are already there
 """
 
 import argparse
@@ -33,7 +23,6 @@ OUT = ROOT / "data" / "catalog.json"
 OPENNGC_URL = "https://raw.githubusercontent.com/mattiaverga/OpenNGC/master/database_files/"
 OPENNGC_FILES = ("NGC.csv", "addendum.csv")
 
-# OpenNGC tür kodu → uygulamadaki tür
 TYPE_MAP = {
     "G": "galaxy",
     "OCl": "open",
@@ -50,7 +39,7 @@ TYPE_MAP = {
     "**": "double",
 }
 
-# OpenNGC yılan takımyıldızını ikiye böler (baş / kuyruk); IAU tek kısaltma kullanır.
+# OpenNGC splits the snake into head and tail
 CONSTELLATION_FIX = {"Se1": "Ser", "Se2": "Ser"}
 
 
@@ -182,10 +171,10 @@ def build(openngc_dir):
 
     objects = []
 
-    # 1) messier kataloğu: OpenNGC'de 'M' sütunu dolu olan her kayıt.
+    # messier objects
     for name, row in rows.items():
         if not row["M"] or row["Type"] == "Dup":
-            continue  # M102 tartışmalı bir kopya (dup) kaydı; atlanır.
+            continue  # M102 is a disputed double entry
         m_number = int(row["M"])
         alt = display_code(name) if name.startswith(("NGC", "IC")) else None
         row = {**row}
@@ -198,7 +187,7 @@ def build(openngc_dir):
             obj["kind"] = ov["kind"]
         objects.append(apply_text(obj, texts))
 
-    # 2) seçilmiş ek NGC/IC/melotte cisimleri.
+    # a few more NGC, IC and melotte objects
     for name in src["include"]:
         row = rows[name]
         final_name = rename.get(name, name)
@@ -207,12 +196,12 @@ def build(openngc_dir):
         obj.update(ov)
         objects.append(apply_text(obj, texts))
 
-    # 3) OpenNGC'de tek kayıt olarak bulunmayan ya da birleştirilmiş cisimler.
+    # objects that OpenNGC does not have on their own
     for m in src["manual"]:
         obj = {**m, "ra": parse_ra(m["ra"]), "dec": parse_dec(m["dec"])}
         objects.append(apply_text(obj, texts))
 
-    # 4) çift yıldızlar ve parlak yıldızlar.
+    # double and bright stars
     for fname, kind, prefix in (("doubles.json", "double", "double"), ("stars.json", "star", "star")):
         data = json.loads((SRC / fname).read_text(encoding="utf-8"))
         for s in data["objects"]:
@@ -220,7 +209,7 @@ def build(openngc_dir):
             obj["featured"] = bool(s.get("featured", False))
             objects.append(obj)
 
-    # sağlamlık kontrolleri: her cismin kadiri olmalı, kimlikler tekil olmalı.
+    # every object needs a magnitude and its own id
     ids = [o["id"] for o in objects]
     duplicates = {i for i in ids if ids.count(i) > 1}
     if duplicates:
@@ -252,14 +241,14 @@ def build(openngc_dir):
 
 
 def write(catalog):
-    # her cisim tek satırda: hem küçük dosya hem okunabilir git diff'leri.
+    # one object per line, so changes are easy to read in git
     lines = ",\n".join("    " + json.dumps(o, ensure_ascii=False) for o in catalog["objects"])
     meta = json.dumps(catalog["meta"], ensure_ascii=False, indent=2).replace("\n", "\n  ")
     OUT.write_text(f'{{\n  "meta": {meta},\n  "objects": [\n{lines}\n  ]\n}}\n', encoding="utf-8", newline="\n")
 
 
 def main():
-    # windows konsolunda türkçe karakterler bozulmasın.
+    # turkish letters in the windows console
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

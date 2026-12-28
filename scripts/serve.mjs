@@ -1,12 +1,5 @@
-/**
- * geliştirme için bağımlılıksız küçük statik sunucu.
- *
- * neden `python -m http.server` değil? site onlarca küçük ES modülünü aynı anda ister;
- * python'un basit sunucusu windows'ta bu paralel istekleri zaman zaman reddediyor.
- *
- * kullanım:  npm run serve        → http://localhost:8000
- *            PORT=8080 npm run serve
- */
+// a small server for development. the one in python drops some requests on windows when the browser
+// asks for many files at once
 
 import { createServer } from 'node:http';
 import { createReadStream, statSync } from 'node:fs';
@@ -30,7 +23,7 @@ const MIME = {
 
 createServer((req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-  // kök klasörün dışına çıkmayı (../) engelle.
+  // nothing outside the folder
   let file = normalize(join(ROOT, urlPath));
   if (!file.startsWith(ROOT)) {
     res.writeHead(403).end('Yasak');

@@ -1,7 +1,4 @@
-/**
- * E-posta metnini (düz metin + HTML) üretir. dil, çağırmadan önce
- * setLang() ile seçilmiş olmalı (run.mjs her abone için ayarlar).
- */
+// the mail as text and as html, in the language set with setLang()
 
 import { bodyName } from '../core/astro.js';
 import { compassPoint } from '../core/directions.js';
@@ -12,7 +9,7 @@ import { formatKp, auroraText } from '../core/aurora.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/** sitedeki pastel durum renkleri; e-posta açık zeminli olduğu için biraz koyulaştırılmış. */
+// a bit darker than on the site, mails are white
 const STATUS_COLOR = { good: '#5fa883', ok: '#c9a24b', bad: '#c97373', none: '#8d8b9c' };
 
 function targetName(r) {
@@ -21,11 +18,10 @@ function targetName(r) {
 
 function targetLine(r, tz) {
   const where = `${compassPoint(r.best.az).name} ${Math.round(r.best.alt)}°`;
-  return `${targetName(r)} — ${formatTime(r.best.time, tz)}, ${where}${r.photo ? ` (${t('mail.photo')})` : ''}`;
+  return `${targetName(r)}: ${formatTime(r.best.time, tz)}, ${where}${r.photo ? ` (${t('mail.photo')})` : ''}`;
 }
 
-/** siteye derin bağlantı: e-postadaki düğme siteyi doğrudan o konum, gece ve dille açar. */
-/** tek tıkla abonelikten çıkma bağlantısı (site, sunucuya sorup sonucu gösterir). */
+// opens the site with the same place, night and language
 export function unsubscribeLink(siteUrl, sub) {
   return sub.token ? `${siteUrl.replace(/\/?$/, '/')}?unsubscribe=${encodeURIComponent(sub.token)}` : null;
 }
@@ -35,26 +31,13 @@ export function siteLink(siteUrl, sub, key) {
   return `${siteUrl.replace(/\/?$/, '/')}?${q}`;
 }
 
-/**
- * @param {object} p
- * @param {object} p.sub abone kaydı
- * @param {object} p.night evaluateNight() çıktısı
- * @param {Array<object>} p.picks topPicks() çıktısı
- * @param {Array<object>} p.events bu geceki önemli olaylar
- * @param {Array<object>} [p.reminders] abonenin hatırlatıcı kurduğu, bu geceki olaylar
- * @param {boolean} p.great skor eşiği aştı mı
- * @param {object|null} [p.aurora] auroraForNight() çıktısı; verilirse e-posta kutup ışığı uyarısıyla başlar
- * @param {string} p.link
- * @param {string|null} [p.unsubscribe] abonelikten çıkma bağlantısı
- * @returns {{subject:string, text:string, html:string}}
- */
 export function buildMessage({ sub, night, picks, events, reminders = [], great, aurora = null, link, unsubscribe = null }) {
   const tz = night.timeZone;
   const score = night.overall ? night.overall.score : 0;
   const s = night.summary;
   const w = night.window;
 
-  // hatırlatılan olaylar "önemli olaylar" listesinde iki kez görünmesin.
+  // not twice in the same mail
   const reminded = new Set(reminders.map((e) => e.id));
   const otherEvents = events.filter((e) => !reminded.has(e.id));
 
@@ -79,11 +62,11 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
     : '';
   const place = sub.place || t('mail.yourPlace');
 
-  // --- düz metin -------------------------------------------------------------------
+  // text
   const lines = [];
   if (auroraInfo) lines.push(`${t('aurora.title')}: ${auroraInfo.level}`, ...auroraInfo.lines, '');
   for (const e of reminders) lines.push(`${t('mail.reminder')}: ${e.title}`, e.text, '');
-  lines.push(`${place} · ${formatDate(w.sunset, tz)}`, `${statusLabel(night.status)} — ${score}/100`, night.headline, conditions, best);
+  lines.push(`${place} · ${formatDate(w.sunset, tz)}`, `${statusLabel(night.status)}, ${score}/100`, night.headline, conditions, best);
   if (picks.length) {
     lines.push('', `${t('mail.lookTonight')}:`);
     for (const r of picks) lines.push(`- ${targetLine(r, tz)}`);
@@ -96,7 +79,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
   if (unsubscribe) lines.push('', `${t('mail.unsubscribe')}: ${unsubscribe}`);
   const text = lines.filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 
-  // --- HTML ----------------------------------------------------------------------
+  // html
   const color = STATUS_COLOR[night.status];
   const muted = 'color:#6b6879';
   const section = (title, body) => `<h3 style="font-size:14px;font-weight:600;margin:20px 0 8px;color:#2b2a35">${esc(title)}</h3>${body}`;
@@ -131,7 +114,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
       <p style="${muted};font-size:14px;margin:0 0 6px">${esc(conditions)}</p>
       ${best ? `<p style="${muted};font-size:14px;margin:0">${esc(best)}</p>` : ''}
       ${picks.length ? section(t('mail.lookTonight'), list(picks.map((r) => `<li>${esc(targetLine(r, tz))}</li>`))) : ''}
-      ${otherEvents.length ? section(t('mail.events'), list(otherEvents.map((e) => `<li><strong>${esc(e.title)}</strong> — ${esc(e.text)}</li>`))) : ''}
+      ${otherEvents.length ? section(t('mail.events'), list(otherEvents.map((e) => `<li><strong>${esc(e.title)}</strong>: ${esc(e.text)}</li>`))) : ''}
       <p style="margin:22px 0 0"><a href="${esc(link)}" style="display:inline-block;background:#b8bdf2;color:#1c1d2a;text-decoration:none;padding:11px 20px;border-radius:999px;font-weight:600">${esc(t('mail.cta'))}</a></p>
     </div>
     <p style="${muted};font-size:12px;text-align:center;margin-top:14px">${esc(t('mail.footer', { threshold: sub.threshold ?? 75 }))}${unsubscribe ? ` · <a href="${esc(unsubscribe)}" style="color:#6b6879">${esc(t('mail.unsubscribe'))}</a>` : ''}</p>

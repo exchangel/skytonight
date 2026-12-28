@@ -1,4 +1,4 @@
-// görünürlük modeli amatör gözlemcilerin bilinen deneyimleriyle uyumlu mu?
+// does it match what people really see through their telescopes?
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +23,7 @@ test('Omegon 130/920 optik değerleri', () => {
   assert.equal(Math.round(views[0].magnification), 37);
   assert.equal(Math.round(views[1].magnification), 92);
   assert.ok(Math.abs(views[0].fovDeg - 1.41) < 0.02);
-  // üreticinin verdiği limit kadir ~12,4; bortle 3'te modelimiz yakın olmalı.
+  // the maker says 12.4
   const limit = bortleInfo(3).nelm + limitingMagnitudeGain(omegon);
   assert.ok(limit > 12 && limit < 13.2, `limit ${limit}`);
 });

@@ -1,18 +1,10 @@
-/**
- * konum servisleri.
- *
- *  - otomatik konum: tarayıcının geolocation API'si (kullanıcı izin vermelidir; iPhone'da
- *    safari "konum" izni ister). koordinat ~100 m hassasiyete yuvarlanır: gökyüzü
- *    hesabı için fazlası gereksiz, gizlilik için de daha iyi.
- *  - konuma isim: BigDataCloud'un anahtarsız istemci uç noktası (ters geokodlama).
- *  - şehir arama: open-meteo geocoding API (anahtarsız, sonuçlar seçili dilde).
- */
+// finding places. positions are rounded to about 100 m, that is enough for the sky and better for
+// privacy. names come from BigDataCloud, the search from open-meteo
 
 import { t, getLang } from '../../core/i18n.js';
 
 const round = (x, digits = 3) => Math.round(x * 10 ** digits) / 10 ** digits;
 
-/** @returns {Promise<{lat:number, lon:number, elevation:number|null}>} */
 export function getCurrentPosition() {
   return new Promise((resolve, reject) => {
     if (!('geolocation' in navigator)) {
@@ -34,7 +26,7 @@ export function getCurrentPosition() {
   });
 }
 
-/** koordinata yer adı bulur; başarısız olursa koordinatları döndürür. */
+// shows the coordinates if there is no name
 export async function reverseGeocode(lat, lon) {
   try {
     const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${getLang()}`;
@@ -44,15 +36,11 @@ export async function reverseGeocode(lat, lon) {
     const name = j.locality || j.city || j.principalSubdivision;
     if (name) return j.city && j.city !== name ? `${name}, ${j.city}` : name;
   } catch {
-    // isimsiz devam
+    // no name, go on
   }
   return `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
 }
 
-/**
- * şehir/yer arar.
- * @returns {Promise<Array<{name:string, detail:string, lat:number, lon:number, elevation:number|null, timezone:string, population:number}>>}
- */
 export async function searchPlaces(query) {
   const q = query.trim();
   if (q.length < 2) return [];
@@ -71,10 +59,8 @@ export async function searchPlaces(query) {
   }));
 }
 
-/**
- * nüfusa göre kaba bir ışık kirliliği tahmini (kullanıcı sonra düzeltebilir).
- * büyük şehir merkezleri bortle 8–9, kasabalar 5–6 civarındadır.
- */
+// a rough guess from the population, can be changed afterwards. big cities are 8 or 9, small towns 5
+// or 6
 export function guessBortle(population) {
   if (population > 1_000_000) return 8;
   if (population > 200_000) return 7;
@@ -83,7 +69,6 @@ export function guessBortle(population) {
   return 4;
 }
 
-/** lightpollutionmap.info'da bu koordinatı açan bağlantı (bortle'ı görmek için). */
 export function lightPollutionMapUrl(lat, lon) {
   return `https://www.lightpollutionmap.info/#zoom=10.00&lat=${lat}&lon=${lon}`;
 }

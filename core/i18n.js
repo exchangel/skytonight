@@ -1,16 +1,5 @@
-/**
- * dil seçimi ve çeviri.
- *
- * site ve e-posta betiği aynı sözlükleri kullanır. dil modül düzeyinde tutulur
- * (setLang): tarayıcıda kullanıcı seçer, e-posta betiğinde her abone için ayrı ayarlanır.
- *
- * sözlük değerleri ya düz metin ya da parametre alan fonksiyondur. fonksiyon kullanmamızın
- * sebebi dilbilgisi: türkçedeki ekler, almancadaki büyük harfler gibi şeyleri her dil
- * kendi içinde çözer.
- *
- * gök cismi açıklamaları gibi uzun metinler sözlükte değil, data/i18n/<dil>.json
- * dosyalarındadır; localizeData() bunları ana veri dosyalarının üstüne yazar.
- */
+// the site and the emails share the texts. some are functions, because grammar differs: turkish
+// endings, german capitals. long texts about objects are in data/i18n
 
 import tr from './locales/tr.js';
 import en from './locales/en.js';
@@ -26,13 +15,12 @@ const DICTS = { tr, en, de };
 
 let current = 'tr';
 
-/** "de-AT", "EN" gibi değerleri desteklenen bir dile çevirir; bilinmiyorsa `fallback`. */
+// "de-AT" and "EN" work too
 export function normalizeLang(lang, fallback = 'en') {
   const code = String(lang || '').toLowerCase().slice(0, 2);
   return DICTS[code] ? code : fallback;
 }
 
-/** tarayıcının dil listesinden ilk desteklenen dili seçer. */
 export function detectLang(preferred = []) {
   for (const p of preferred) {
     const code = normalizeLang(p, null);
@@ -50,33 +38,23 @@ export function getLang() {
   return current;
 }
 
-/** Intl için yerel ayar: tarih, saat ve sayı biçimleri buna göre yazılır. */
 export function getLocale() {
   return LANGUAGES[current].locale;
 }
 
-/**
- * çeviri. eksik anahtar önce türkçeye (kaynak dil), o da yoksa anahtarın kendisine düşer;
- * testler üç sözlüğün aynı anahtarlara sahip olduğunu ayrıca denetler.
- */
+// falls back to turkish and then to the key itself
 export function t(key, params) {
   const value = DICTS[current][key] ?? DICTS.tr[key];
   if (value == null) return key;
   return typeof value === 'function' ? value(params || {}) : value;
 }
 
-/** sözlük anahtarları (testler için). */
+// for the tests
 export function dictionaryKeys(lang) {
   return Object.keys(DICTS[lang] || {});
 }
 
-/**
- * veri dosyalarındaki türkçe metinlerin yerine seçilen dilin metinlerini koyar.
- * orijinal nesneler değiştirilmez; dil değişince ham veriden yeniden üretilebilir.
- *
- * @param {{catalog:object, planets:object, constellations:object, meteorShowers?:Array}} data
- * @param {object|null} overlay data/i18n/<dil>.json (Türkçe için null)
- */
+// puts the texts of a language over the turkish ones in the data. the data itself stays as it is
 export function localizeData(data, overlay) {
   if (!overlay) return data;
   const merge = (base, extra) => (extra ? { ...base, ...extra } : base);

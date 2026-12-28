@@ -1,38 +1,26 @@
-/**
- * astronomy-engine kütüphanesinin üstünde ince bir katman.
- *
- * astronomy-engine (MIT, Don Cross) NASA JPL verileriyle doğrulanmış, ±1 yay dakikası
- * hassasiyetinde konum hesaplayan bir kütüphanedir. bu dosya onu uygulamanın ihtiyaç
- * duyduğu sade fonksiyonlara çevirir: "şu anda satürn nerede?", "bu gece ne zaman
- * karanlık olacak?", "ay yüzde kaç dolu?" gibi.
- *
- * koordinat notları:
- *  - RA (sağ açıklık) saat cinsindendir (0–24), dec (dik açıklık) derece (−90…+90).
- *  - katalog koordinatları J2000 dönemindedir; ufuk dönüşümü presesyonu da hesaba katar.
- *  - irtifalara atmosferik kırılma ("normal") eklenir: ufka yakın cisimler gerçekte
- *    olduğundan ~0,5° yüksek görünür, insan gözü de onları öyle görür.
- */
+// positions of the sun, moon and planets, on top of astronomy-engine. right ascension is in hours,
+// everything else in degrees. altitudes include refraction, near the horizon things look about half
+// a degree higher than they are
 
 import * as Astronomy from 'astronomy-engine';
 import { nightNoon } from './format.js';
 import { t } from './i18n.js';
 
-/** gezegenler (plüton hariç: 14,4 kadirle küçük teleskoplar için pratik değil). */
+// without pluto, it is too faint for small telescopes
 export const PLANET_BODIES = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'];
 
-/** gök cisminin seçili dildeki adı ('saturn' → "satürn"). */
 export function bodyName(body) {
   return t(`body.${body}`);
 }
 
-/** ekvator çapları (km) — açısal çap hesabı için. */
+// diameter at the equator in km
 const BODY_DIAMETERS_KM = {
   Moon: 3474.8,
   Mercury: 4879,
   Venus: 12104,
   Mars: 6779,
   Jupiter: 139820,
-  Saturn: 116460, // halkalar hariç gövde
+  Saturn: 116460, // without the rings
   Uranus: 50724,
   Neptune: 49244,
 };
@@ -41,26 +29,20 @@ const AU_KM = 149597870.7;
 const RAD_TO_ARCSEC = 206264.806;
 const SYNODIC_MONTH_DAYS = 29.530588;
 
-/** @returns {Astronomy.Observer} */
 export function makeObserver({ lat, lon, elevation = 0 }) {
   return new Astronomy.Observer(lat, lon, elevation || 0);
 }
 
-/** AstroTime | null → date | null */
 const toDate = (t) => (t ? t.date : null);
 
-/**
- * güneş, ay veya bir gezegenin o andaki konumu.
- * @param {string} body 'Sun' | 'Moon' | 'Jupiter' ...
- * @returns {{alt:number, az:number, ra:number, dec:number}} ra saat, diğerleri derece
- */
+// where the sun, the moon or a planet is right now
 export function bodyPosition(body, date, observer) {
   const eq = Astronomy.Equator(body, date, observer, true, true);
   const hor = Astronomy.Horizon(date, observer, eq.ra, eq.dec, 'normal');
   return { alt: hor.altitude, az: hor.azimuth, ra: eq.ra, dec: eq.dec };
 }
 
-/** takımyıldız tespiti için J2000 koordinatları (gezegenler gökyüzünde gezindiği için). */
+// J2000, to find the constellation a planet is in
 export function bodyJ2000(body, date, observer) {
   const eq = Astronomy.Equator(body, date, observer, false, true);
   return { ra: eq.ra, dec: eq.dec };
@@ -70,39 +52,21 @@ export function sunAltitude(date, observer) {
   return bodyPosition('Sun', date, observer).alt;
 }
 
-/**
- * sabit cisimler (yıldız, galaksi, küme...) için "gökyüzü çerçevesi".
- * dönüşüm matrisi bir kez hesaplanır, sonra yüzlerce cisme hızlıca uygulanır.
- */
+// the rotation is worked out once and then used for hundreds of fixed objects
 export function skyFrame(date, observer) {
   const time = Astronomy.MakeTime(date);
   return { time, rot: Astronomy.Rotation_EQJ_HOR(time, observer) };
 }
 
-/**
- * J2000 RA/dec → o anki ufuk koordinatı.
- * @param {{time:any, rot:any}} frame skyFrame() çıktısı
- * @param {number} raHours
- * @param {number} decDeg
- * @returns {{alt:number, az:number}}
- */
+// J2000 position to altitude and azimuth
 export function fixedPosition(frame, raHours, decDeg) {
   const vec = Astronomy.VectorFromSphere(new Astronomy.Spherical(decDeg, raHours * 15, 1), frame.time);
   const hor = Astronomy.HorizonFromVector(Astronomy.RotateVector(frame.rot, vec), 'normal');
   return { alt: hor.lat, az: hor.lon };
 }
 
-/**
- * gecenin önemli anları. arama, gece anahtarının yerel öğle saatinden başlar.
- *
- *  güneş irtifası   ad
- *   0°  (−0,83°)    gün batımı / doğumu
- *  −6°              sivil alacakaranlık: parlak gezegenler ve ay rahat görülür
- *  −12°             nautik alacakaranlık: parlak yıldızlar, gökyüzü hâlâ mavimsi
- *  −18°             astronomik karanlık: sönük galaksi/bulutsu için gerçek karanlık
- *
- * yaz aylarında yüksek enlemlerde −18°'ye hiç inilmeyebilir (astroDusk = null).
- */
+// sunset, sunrise and the three twilights: the sun 6, 12 and 18 degrees below the horizon. in a
+// northern summer it may never get that low, then astroDusk is null
 export function nightWindow(key, observer, timeZone) {
   const noon = nightNoon(key, timeZone);
   const search = (dir, start, altitude) => toDate(Astronomy.SearchAltitude('Sun', observer, dir, start, 1, altitude));
@@ -112,13 +76,13 @@ export function nightWindow(key, observer, timeZone) {
   const nauticalDusk = search(-1, noon, -12);
   const astroDusk = search(-1, noon, -18);
 
-  // kutup bölgesi gibi uç durumlar için güvenli varsayılan (orta enlemlerde oluşmaz).
+  // only happens close to the poles
   if (!sunset) sunset = new Date(noon.getTime() + 6 * 3600e3);
 
   let sunrise = toDate(Astronomy.SearchRiseSet('Sun', observer, +1, sunset, 1));
   if (!sunrise) sunrise = new Date(noon.getTime() + 18 * 3600e3);
 
-  // sabah olayları, ancak akşam karşılığı varsa anlamlıdır.
+  // there is only a dawn if there was a dusk
   const civilDawn = civilDusk ? search(+1, sunset, -6) : null;
   const nauticalDawn = nauticalDusk ? search(+1, sunset, -12) : null;
   const astroDawn = astroDusk ? search(+1, sunset, -18) : null;
@@ -136,11 +100,8 @@ export function nightWindow(key, observer, timeZone) {
   };
 }
 
-/**
- * ay evresi açısına göre ad.
- * MoonPhase(): 0° yeni ay, 90° ilk dördün, 180° dolunay, 270° son dördün.
- * dördün ve dolunay gibi "anlık" evreler ±7° (yaklaşık ±14 saat) içinde kabul edilir.
- */
+// 0 is new moon, 180 full moon. the four main phases count for 7 degrees around the exact moment,
+// about 14 hours
 export function moonPhaseName(angle) {
   const a = ((angle % 360) + 360) % 360;
   let i;
@@ -155,10 +116,6 @@ export function moonPhaseName(angle) {
   return t(`moon.phase.${i}`);
 }
 
-/**
- * ay'in evresi ve aydınlık oranı.
- * @returns {{phaseAngle:number, illumination:number, phaseName:string, waxing:boolean, ageDays:number}}
- */
 export function moonInfo(date) {
   const phaseAngle = Astronomy.MoonPhase(date);
   const illum = Astronomy.Illumination('Moon', date);
@@ -171,12 +128,7 @@ export function moonInfo(date) {
   };
 }
 
-/**
- * gezegen/ay için o geceye özel fiziksel bilgiler.
- * @returns {{mag:number, phaseFraction:number, distanceAu:number, distanceKm:number,
- *            angularDiameter:number, ringTilt:number|null, elongation:number}}
- *          angularDiameter yay saniyesi; elongation güneş'ten açısal uzaklık (derece)
- */
+// size is in arc seconds, elongation is the distance from the sun in degrees
 export function bodyDetails(body, date) {
   const illum = Astronomy.Illumination(body, date);
   const distanceKm = illum.geo_dist * AU_KM;
@@ -192,15 +144,11 @@ export function bodyDetails(body, date) {
   };
 }
 
-/** J2000 koordinatının içinde bulunduğu takımyıldızın kısaltması ("UMa", "ori"...). */
 export function constellationAt(raHours, decDeg) {
   return Astronomy.Constellation(raHours, decDeg).symbol;
 }
 
-/**
- * ufuk koordinatlarında iki nokta arasındaki açı (derece).
- * ay'in bir cisme ne kadar yakın olduğunu bulmak için kullanılır.
- */
+// angle between two points in the sky, in degrees
 export function separationAltAz(a, b) {
   const d2r = Math.PI / 180;
   const cos = Math.sin(a.alt * d2r) * Math.sin(b.alt * d2r)
@@ -208,13 +156,13 @@ export function separationAltAz(a, b) {
   return Math.acos(Math.min(1, Math.max(-1, cos))) / d2r;
 }
 
-/** yer merkezli iki gök cismi arasındaki açısal uzaklık (derece). kavuşum tespiti için. */
+// the same for two planets seen from the centre of the earth
 export function bodySeparation(bodyA, bodyB, date) {
   const time = Astronomy.MakeTime(date);
   return Astronomy.AngleBetween(Astronomy.GeoVector(bodyA, time, true), Astronomy.GeoVector(bodyB, time, true));
 }
 
-/** [start, end] aralığını `stepMinutes` aralıklarla örnekler (iki uç dahil). */
+// times from start to end, both included
 export function timeSteps(start, end, stepMinutes) {
   const out = [];
   const step = stepMinutes * 60000;
@@ -223,14 +171,8 @@ export function timeSteps(start, end, stepMinutes) {
   return out;
 }
 
-/**
- * örneklenmiş irtifa dizisinde ufuk geçişlerini (doğuş/batış) bulur.
- * iki örnek arasında doğrusal ara değerleme yapılır (10 dk adımda ±1 dk hata).
- * @param {Date[]} times
- * @param {number[]} alts
- * @param {number} [threshold=0] derece
- * @returns {{rise:Date|null, set:Date|null}} pencere içindeki ilk doğuş ve ilk batış
- */
+// first rise and first set in a list of altitudes. straight line between two samples, about a minute
+// off with 10 minute steps
 export function findCrossings(times, alts, threshold = 0) {
   let rise = null;
   let set = null;

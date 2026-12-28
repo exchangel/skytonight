@@ -1,9 +1,4 @@
-/**
- * E-posta gönderimi (gmail SMTP).
- *
- * normal gmail şifresi değil, "uygulama şifresi" gerekir (google hesabında 2 adımlı
- * doğrulama açıkken oluşturulur; README'ye bak). bağlantı 465 portundan TLS ile kurulur.
- */
+// mail through gmail. it needs an app password, see docs/setup.md
 
 import nodemailer from 'nodemailer';
 

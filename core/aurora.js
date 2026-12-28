@@ -1,38 +1,20 @@
-/**
- * kutup ışığı (aurora): NOAA kp tahmini + konuma göre "görülebilir mi?" hesabı.
- *
- * kp nedir? dünya'nın manyetik alanındaki çalkantının 0–9 arası ölçüsü (3 saatlik
- * dilimler). güneş'ten gelen bir patlama (CME) çarpınca kp yükselir ve kutup ışığı
- * halkası (aurora ovali) kutuptan ekvatora doğru genişler.
- *
- * neden coğrafi değil jeomanyetik enlem? oval, manyetik kutbun etrafında durur; manyetik
- * kuzey kutbu kanada tarafına kaymış olduğu için aynı enlemdeki kanada, avrupa'dan çok daha
- * şanslıdır. istanbul coğrafi 41° ama jeomanyetik ~38,6°.
- *
- * model: kp → "bu enleme kadar görülür" çizgileri (jeomanyetik enlem, ufukta).
- * NOAA'nın kp–enlem ilişkisi ve gerçek gözlemlerle ayarlanmış bir tablo:
- *   - oslo (~60°) kp 3, berlin (~52°) kp 6 civarında çıplak gözle kuzey ufkunda görür.
- *   - kp 8+ (ekim 2024): türkiye'nin kuzeyinde telefon fotoğraflarında kızıl aurora.
- *   - kp 9 (mayıs 2024): trakya'da karanlık yerlerden soluk çıplak göz gözlemleri.
- * kp 9'a doğru çizgi hızla güneye iner, çünkü büyük fırtınalar ölçeğin sonuna yığılır.
- *
- * kp ölçeği 9'da biter; bu yüzden "kp 9" hem orta hem tarihî fırtınaları kapsar ve
- * düşük enlemlerde sonuç hiçbir zaman kesin değildir — bildirim bunu açıkça söyler.
- */
+// can the aurora be seen from here? needs the kp forecast of NOAA and the distance to the magnetic
+// pole. the pole leans towards canada, so istanbul (41° north) is only at 38.6° magnetic. VIEW_LINES
+// says how far south each kp can be seen, adjusted to real sightings: oslo sees kp 3, berlin kp 6,
+// and in may 2024 a kp 9 was faintly visible from thrace. kp ends at 9, so far south it is never
+// certain
 
 import { formatNumber, formatTime } from './format.js';
 import { t } from './i18n.js';
 
-/** jeomanyetik kuzey kutbu (IGRF-14 dipolü, 2025). yılda ~0,05° kayar; on yıl yeterli. */
+// magnetic north pole in 2025, moves about 0.05° a year
 export const MAG_POLE = { lat: 80.8, lon: -72.6 };
 
-/** "10 km yakınımda": o kadar kuzeye gidersen eşik ne olur? */
+// how much does driving 10 km north help?
 export const NEAR_KM = 10;
 
-/**
- * kp 0…9 için ufukta görülebilirlik sınırı (jeomanyetik enlem, °).
- * eye: çıplak gözle soluk parıltı / perdeler; camera: yalnızca telefon gece modu ya da uzun pozlama.
- */
+// magnetic latitude where each kp from 0 to 9 can still be seen low in the north. eye is without
+// help, camera needs a long exposure
 export const VIEW_LINES = {
   eye: [64.5, 63, 61.5, 59.5, 57.5, 55, 52.5, 50, 46.5, 39.5],
   camera: [62, 60.5, 58.5, 56.5, 54, 51.5, 49, 46, 42.5, 36.5],
@@ -44,14 +26,14 @@ const DEG = Math.PI / 180;
 const KM_PER_DEG = 111.2;
 const KP_URL = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json';
 
-/** coğrafi konumun jeomanyetik enlemi (eğik dipol modeli). güney yarımkürede negatif. */
+// negative in the south
 export function geomagneticLatitude(lat, lon) {
   const s = Math.sin(lat * DEG) * Math.sin(MAG_POLE.lat * DEG)
     + Math.cos(lat * DEG) * Math.cos(MAG_POLE.lat * DEG) * Math.cos((lon - MAG_POLE.lon) * DEG);
   return Math.asin(Math.max(-1, Math.min(1, s))) / DEG;
 }
 
-/** çizgiyi tersine çevir: bu enlem için gereken kp. 9'un ötesi son eğimle uzatılır (>9 = "kp 9 bile yetmeyebilir"). */
+// the other way round: which kp does this latitude need. above 9 means not even kp 9 may be enough
 function kpForLatitude(gm, level) {
   const line = VIEW_LINES[level];
   if (gm >= line[0]) return 0;
@@ -61,21 +43,13 @@ function kpForLatitude(gm, level) {
   return KP_MAX + (line[KP_MAX] - gm) / (line[KP_MAX - 1] - line[KP_MAX]);
 }
 
-/**
- * bu konumdan aurora görmek için gereken en düşük kp.
- * @param {number} lat
- * @param {number} lon
- * @param {number} [nearKm] bu kadar kutba doğru gidilebilir (varsayılan 10 km)
- * @returns {{gmLat:number, eye:number, camera:number}} Kp eşikleri; 9'dan büyükse
- *   kp ölçeğinde bile garanti değil demektir.
- */
+// lowest kp for this place, for the eye and for the camera
 export function requiredKp(lat, lon, nearKm = NEAR_KM) {
   const gmLat = geomagneticLatitude(lat, lon);
   const effective = Math.abs(gmLat) + nearKm / KM_PER_DEG;
   return { gmLat, eye: kpForLatitude(effective, 'eye'), camera: kpForLatitude(effective, 'camera') };
 }
 
-/** kp değerinde bu konumda ne görülür: 'eye' | 'camera' | null */
 export function visibilityLevel(kp, required) {
   if (kp == null) return null;
   if (kp >= required.eye - 1e-9) return 'eye';
@@ -83,17 +57,13 @@ export function visibilityLevel(kp, required) {
   return null;
 }
 
-/** NOAA'nın "time_tag" alanı UTC'dir ama "Z" taşımaz. */
+// NOAA times are UTC but do not say so
 function parseUtc(tag) {
   const iso = String(tag).trim().replace(' ', 'T');
   return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : `${iso}Z`);
 }
 
-/**
- * NOAA yanıtını 3 saatlik dilimlere çevirir. hem yeni (nesne dizisi) hem eski
- * (ilk satırı başlık olan dizi dizisi) biçimi okur.
- * @returns {Array<{start:Date, end:Date, kp:number, kind:'observed'|'estimated'|'predicted'}>}
- */
+// NOAA has an old format (rows with a header) and a new one (objects), this reads both
 export function parseKpForecast(json) {
   if (!Array.isArray(json)) return [];
   let rows = json;
@@ -110,7 +80,6 @@ export function parseKpForecast(json) {
     .sort((a, b) => a.start - b.start);
 }
 
-/** NOAA SWPC 3 günlük kp tahmini (ücretsiz, anahtarsız, CORS açık). */
 export async function fetchKpForecast({ fetchImpl = fetch } = {}) {
   const res = await fetchImpl(KP_URL);
   if (!res.ok) throw new Error(`NOAA Kp HTTP ${res.status}`);
@@ -119,21 +88,10 @@ export async function fetchKpForecast({ fetchImpl = fetch } = {}) {
   return series;
 }
 
-/**
- * bir gece için kutup ışığı değerlendirmesi.
- * @param {object} p
- * @param {Array<object>} p.series parseKpForecast() çıktısı
- * @param {{sunset:Date, sunrise:Date, darkStart:Date, darkEnd:Date}} p.window nightWindow()
- * @param {number} p.lat
- * @param {number} p.lon
- * @param {Date} [p.now] bundan önce biten dilimler yok sayılır (akşam boyunca tekrar kontrol için)
- * @returns {null | {maxKp:number, peak:object, level:'eye'|'camera'|null, required:object,
- *                   direction:string, covered:boolean}}
- *   null: kp verisi bu geceyi kapsamıyor.
- */
+// null when the forecast does not reach this night. slots that ended before `now` do not count
 export function auroraForNight({ series, window, lat, lon, now = null }) {
   if (!series || !series.length) return null;
-  // aurora gökyüzü yeterince karardığında görünür: nautik alacakaranlık yeterli.
+  // the sun has to be 12° down for an aurora
   const from = new Date(Math.max(window.darkStart.getTime(), now ? now.getTime() : 0));
   const to = window.darkEnd;
   if (from >= to) return null;
@@ -147,47 +105,40 @@ export function auroraForNight({ series, window, lat, lon, now = null }) {
     peak,
     level: visibilityLevel(peak.kp, required),
     required,
-    direction: required.gmLat >= 0 ? 'north' : 'south', // aurora o yöndeki ufukta görünür
-    // gecenin sonuna kadar veri var mı? (3 günlük tahminin ucundaki geceler yarım kalır)
+    direction: required.gmLat >= 0 ? 'north' : 'south', // where to look
+    // the last nights of the 3 day forecast are only half covered
     covered: series[series.length - 1].end >= to,
   };
 }
 
-/** kullanıcının seçtiği bildirim seviyesi bu gece karşılanıyor mu? */
 export function auroraAlertWorthy(aurora, preference = 'eye') {
   if (!aurora || !aurora.level || preference === 'off') return false;
   return preference === 'camera' || aurora.level === 'eye';
 }
 
-/** [from, to) aralığına değen dilimlerin en yüksek kp'si; veri yoksa null. */
+// highest kp between two times, null without data
 export function maxKpBetween(series, from, to) {
   const bins = (series || []).filter((b) => b.end > from && b.start < to);
   return bins.length ? Math.max(...bins.map((b) => b.kp)) : null;
 }
 
-/** kp'yi seçili dilin ondalığıyla yazar: 6.67 → "6,7" / "6.7". */
 export function formatKp(kp) {
   return formatNumber(kp, 1);
 }
 
-/** gereken kp'yi okunur yaz: 9'u aşıyorsa "kp 9'da bile zor". */
 export function formatRequired(kp) {
   if (kp > KP_MAX) return t('aurora.needImpossible');
   if (kp <= 0) return t('aurora.needAny');
   return t('aurora.need', { kp: formatKp(Math.ceil(kp * 3) / 3) });
 }
 
-/** NOAA fırtına sınıfı: 'G1'…'G5' ya da null (kp < 5). */
+// G1 to G5, null below kp 5
 export function stormScale(kp) {
   if (kp < 5) return null;
   return `G${Math.min(5, Math.floor(kp) - 4)}`;
 }
 
-/**
- * kutup ışığı paragrafı. saat aralığı kp zirvesinin karanlığa denk gelen kısmı; bulut oranı
- * o saatlerin ortalaması. site kartı ve e-posta aynı metinleri kullanır.
- * @returns {{level:string, lines:string[]}}
- */
+// the site and the email use the same sentences
 export function auroraText(aurora, night) {
   const tz = night.timeZone;
   const w = night.window;

@@ -1,11 +1,5 @@
-/**
- * detay panelindeki SVG çizimler (kütüphanesiz).
- *
- *  - skyDome(): yukarıdan bakılmış gökyüzü kubbesi. merkez = tam tepe (zenit), kenar = ufuk.
- *    yukarı = kuzey, sağ = doğu (harita gibi, "hangi yöne döneceğim" sorusu için).
- *  - altitudeChart(): cismin gece boyunca ufuktan yüksekliği; karanlık saatler koyu,
- *    en iyi an işaretli, "şimdi" çizgisi ve (varsa) ay'in eğrisi.
- */
+// drawings for one object. the dome is seen from above: the middle is overhead, the edge the
+// horizon, north is up
 
 import { esc } from './dom.js';
 import { formatTime } from '../../core/format.js';
@@ -14,17 +8,11 @@ import { t } from '../../core/i18n.js';
 
 const D2R = Math.PI / 180;
 
-/** kubbe üzerinde bir (azimut, irtifa) noktasının SVG koordinatı. */
 function domePoint(cx, cy, radius, az, alt) {
   const r = radius * (90 - Math.max(0, alt)) / 90;
   return [cx + r * Math.sin(az * D2R), cy - r * Math.cos(az * D2R)];
 }
 
-/**
- * @param {{az:number, alt:number}} position
- * @param {object} [options]
- * @param {{az:number, alt:number}|null} [options.moon] aynı anda Ay'in konumu
- */
 export function skyDome(position, { moon = null, label = '' } = {}) {
   const size = 220;
   const c = size / 2;
@@ -61,15 +49,6 @@ export function skyDome(position, { moon = null, label = '' } = {}) {
   </svg>`;
 }
 
-/**
- * gece boyunca irtifa eğrisi.
- * @param {Array<{t:Date, alt:number}>} curve
- * @param {object} night evaluateNight() çıktısı
- * @param {object} [options]
- * @param {Date|null} [options.best]
- * @param {Array<{t:Date, alt:number}>|null} [options.moonCurve]
- * @param {Date} [options.now]
- */
 export function altitudeChart(curve, night, { best = null, moonCurve = null, now = new Date() } = {}) {
   // as wide as the panel, so the labels stay readable on a phone
   const W = Math.max(280, Math.min(640, document.documentElement.clientWidth - 32));
@@ -81,10 +60,10 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
   const y = (alt) => pad.t + (1 - Math.max(0, Math.min(90, alt)) / 90) * (H - pad.t - pad.b);
   const tz = night.timeZone;
 
-  // karanlık bölge (astronomik ya da nautik) koyu bant.
+  // dark hours
   const darkBand = `<rect x="${x(night.window.darkStart)}" y="${pad.t}" width="${x(night.window.darkEnd) - x(night.window.darkStart)}" height="${H - pad.t - pad.b}" class="chart-dark"/>`;
 
-  // "en geç" tercihinden sonrası soluk.
+  // paler after bedtime
   const late = night.evalEnd < night.window.sunrise
     ? `<rect x="${x(night.evalEnd)}" y="${pad.t}" width="${x(night.window.sunrise) - x(night.evalEnd)}" height="${H - pad.t - pad.b}" class="chart-late"/>`
     : '';
@@ -93,7 +72,7 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
     <line x1="${pad.l}" x2="${W - pad.r}" y1="${y(a)}" y2="${y(a)}" class="chart-grid${a === 0 ? ' horizon' : ''}"/>
     <text x="${pad.l - 6}" y="${y(a)}" class="chart-axis" text-anchor="end" dominant-baseline="central">${a}°</text>`).join('');
 
-  // iki saatte bir (dar ekranda dört) saat etiketi, tam saatlere hizalı.
+  // a label every two hours, every four on a small screen
   const ticks = [];
   for (let t = Math.ceil(t0 / 3600e3) * 3600e3; t <= t1; t += 3600e3) {
     const d = new Date(t);
@@ -102,7 +81,7 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
   }
 
   const path = (points, cls) => {
-    // ufkun altındaki kısımlar çizilmez; çizgi oralarda bölünür.
+    // the line stops below the horizon
     let d = '';
     let pen = false;
     for (const p of points) {
@@ -154,7 +133,6 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
   </svg>`;
 }
 
-/** kartlardaki küçük yön oku: azimuta göre döndürülmüş ok + kısa yön adı. */
 export function miniCompass(az) {
   return `<span class="mini-compass" title="${esc(compassPoint(az).name)}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 3.5 13 12 10 10.5 7 12z" transform="rotate(${Math.round(az)} 10 10)"/></svg></span>`;
 }

@@ -1,13 +1,11 @@
-/**
- * türkçe (kaynak dil). yeni bir anahtar önce buraya, sonra en.js ve de.js'e eklenir;
- * tests/i18n.test.mjs üç sözlüğün aynı anahtarları taşıdığını denetler.
- */
+// turkish, the language everything was written in first. a test checks that all three files have the
+// same keys
 
 const lower = (s) => s.toLocaleLowerCase('tr-TR');
 
 export default {
-  // --- biçimler ---------------------------------------------------------------
-  'time.at': ({ time }) => time, // türkçede ek format.js'de hesaplanır
+  // formats
+  'time.at': ({ time }) => time, // format.js adds the ending
   duration: ({ h, m }) => (h === 0 ? `${m} dk` : m === 0 ? `${h} sa` : `${h} sa ${m} dk`),
   percent: ({ n }) => `%${n}`,
   ly: ({ n }) => `${n} ışık yılı`,
@@ -16,7 +14,7 @@ export default {
   'unit.mag': ({ mag }) => `${mag} kadir`,
   'unit.millionKm': ({ n }) => `${n} milyon km`,
 
-  // --- yönler -------------------------------------------------------------------
+  // directions
   compass: [
     { short: 'K', name: 'Kuzey', toward: 'Kuzeye' },
     { short: 'KD', name: 'Kuzeydoğu', toward: 'Kuzeydoğuya' },
@@ -34,9 +32,9 @@ export default {
   'alt.high': 'yüksekte',
   'alt.zenith': 'neredeyse tam tepede',
   'point.instruction': ({ toward, az, alt, fists }) => `${toward} (${az}°) dön, ufkun ${alt}° üstüne bak (≈${fists} yumruk).`,
-  'point.overhead': ({ alt, toward }) => `Neredeyse tam tepende (${alt}°) — başını dik yukarı kaldır, hafifçe ${lower(toward)} doğru bak.`,
+  'point.overhead': ({ alt, toward }) => `Neredeyse tam tepende (${alt}°). Başını dik yukarı kaldır, hafifçe ${lower(toward)} doğru bak.`,
 
-  // --- gök cisimleri --------------------------------------------------------------
+  // sky objects
   'body.Sun': 'Güneş',
   'body.Moon': 'Ay',
   'body.Mercury': 'Merkür',
@@ -86,7 +84,7 @@ export default {
   'cat.star': 'Parlak yıldız',
   'cat.constellation': 'Takımyıldız',
 
-  // --- skor ---------------------------------------------------------------------
+  // score
   'status.good': 'Gözlem gecesi',
   'status.ok': 'İdare eder',
   'status.bad': 'Bugün dinlen',
@@ -130,7 +128,7 @@ export default {
   'reason.lightPollution': ({ bortle }) => `Işık kirliliği yüksek (Bortle ${bortle}): Ay, gezegen, çift yıldız ve parlak kümelere odaklan.`,
   'reason.cold': ({ temp }) => `Soğuk (${temp}°C): teleskobu 30 dk önceden dışarı çıkar ki ısısı dengelensin.`,
 
-  // --- görünürlük ---------------------------------------------------------------
+  // visibility
   'bortle.1.name': 'Mükemmel karanlık',
   'bortle.1.hint': 'Samanyolu gölge düşürecek kadar parlak. Türkiye\'de çok nadir.',
   'bortle.2.name': 'Çok karanlık',
@@ -173,7 +171,7 @@ export default {
   'vis.notRising': 'Bu gece (gözlem saatlerinde) ufkun üstüne çıkmıyor.',
   'vis.grazing': 'Ufkun hemen üstünde kalıyor; pratikte görülemez.',
 
-  // --- ekipman ------------------------------------------------------------------
+  // equipment
   'eq.eye': 'Çıplak göz',
   'eq.eye.short': 'Göz',
   'eq.bino': 'Dürbün 10×50',
@@ -188,7 +186,7 @@ export default {
   'ep.highPower': ({ low, high, barlow }) => `Önce ${low} ile bul ve ortala, sonra ${high} merceğe geç.${barlow ? ` 2× Barlow varsa ${barlow}× denenebilir (yalnızca çok sakin havada).` : ''}`,
   'ep.lowPower': ({ low, high }) => `${low} en iyisi: geniş alan ve parlak görüntü. Küçük ayrıntı için ${high} dene.`,
 
-  // --- olaylar ------------------------------------------------------------------
+  // events
   'ev.moon.0.title': 'Yeni ay',
   'ev.moon.0.text': 'Ay ışığı yok: galaksi ve bulutsular için ayın en karanlık geceleri başlıyor.',
   'ev.moon.1.title': 'İlk dördün',
@@ -232,7 +230,7 @@ export default {
   'ev.conj.sameField': 'Teleskobun düşük büyütmesinde ikisi aynı görüş alanına sığabilir.',
   'ev.conj.eye': 'Çıplak gözle ve dürbünle güzel bir manzara.',
 
-  // --- genel arayüz ---------------------------------------------------------------
+  // general
   'menu.aria': 'Sayfalar',
   'menu.tonight': 'bu gece',
   'menu.week': 'hafta',
@@ -241,7 +239,7 @@ export default {
   'menu.settings': 'ayarlar',
   'tonight.back': 'bu geceye dön',
   'tonight.moreReasons': ({ n }) => `${n} not daha`,
-  'meta.title': 'SkyTonight — Bu gece gözlem yapmalı mıyım?',
+  'meta.title': 'SkyTonight: Bu gece gözlem yapmalı mıyım?',
   'meta.description': 'Konumuna göre bu gecenin gözlem koşulları (bulut, Ay, atmosfer, ışık kirliliği) ve teleskobunla görebileceğin gök cisimleri.',
   'footer.sources': 'Hava: Open-Meteo · Gökyüzü: Astronomy Engine · Katalog: OpenNGC (CC-BY-SA 4.0)',
   'common.back': 'Geri',
@@ -291,8 +289,8 @@ export default {
   'timeline.cloudLegend': 'alt satır: bulut',
   'timeline.moonLegend': 'Ay gökyüzünde',
   'timeline.aria': 'Saatlik gözlem koşulları',
-  'timeline.title': ({ time, score, cloud, temp, wind }) => `${time} — skor ${score}, bulut ${cloud}, ${temp}°C, rüzgar ${wind} km/s`,
-  'timeline.noData': ({ time }) => `${time} — tahmin yok`,
+  'timeline.title': ({ time, score, cloud, temp, wind }) => `${time}: skor ${score}, bulut ${cloud}, ${temp}°C, rüzgar ${wind} km/s`,
+  'timeline.noData': ({ time }) => `${time}: tahmin yok`,
 
   'week.heading': 'Önümüzdeki geceler',
   'week.tonight': 'Bu gece',
@@ -432,7 +430,7 @@ export default {
   'settings.aboutSources': 'Hava: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Gökyüzü hesabı: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> · Katalog: <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> (CC-BY-SA 4.0) · Konum adları: BigDataCloud, Open-Meteo Geocoding.',
   'settings.privacy': 'Tercihlerin yalnızca bu tarayıcıda saklanır.',
 
-  // --- E-posta --------------------------------------------------------------------
+  // email
   'mail.subjectGreat': ({ score }) => `Bu gece gözlem gecesi (${score}/100)`,
   'mail.subjectEvent': ({ event, score }) => `Bu gece: ${event} (${score}/100)`,
   'mail.subjectReminder': ({ event, score }) => `Hatırlatma: ${event} · bu gece ${score}/100`,
@@ -462,7 +460,7 @@ export default {
   'mail.footer': ({ threshold }) => `SkyTonight · eşik ${threshold}/100`,
   'mail.unsubscribe': 'Aboneliği bitir',
 
-  // --- kutup ışığı (kp) --------------------------------------------------------
+  // aurora
   'aurora.title': 'Kutup ışığı',
   'aurora.need': ({ kp }) => `Kp ≥ ${kp}`,
   'aurora.needAny': 'her Kp değerinde',

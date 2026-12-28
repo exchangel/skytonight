@@ -1,17 +1,5 @@
-/**
- * yaklaşan gökyüzü olayları.
- *
- *  • ay evreleri (yeni ay, ilk dördün, dolunay)
- *  • meteor yağmurlarının zirve geceleri (+ o gece ay ne kadar rahatsız edecek?)
- *  • ay ve güneş tutulmaları (senin konumundan görünüp görünmeyeceği dahil)
- *  • gezegenlerin karşı konumu (yılın en parlak/en büyük hâli)
- *  • merkür ve venüs'ün en büyük uzanımı (güneş'ten en uzak, görmesi en kolay an)
- *  • kavuşumlar: ay ile gezegenlerin ya da gezegenlerin birbirine yaklaşması
- *
- * hiçbiri internetten çekilmez: hepsi astronomy-engine ile bu cihazda hesaplanır.
- * yalnızca meteor yağmurlarının tarihleri ve radyantları data/meteor-showers.json'dan gelir
- * (IMO takviminden alınmış sabit değerler).
- */
+// moon phases, meteor showers, eclipses, oppositions and planets that meet. all calculated here,
+// only the dates of the meteor showers come from a file (IMO calendar)
 
 import { Astronomy, bodyName, makeObserver, bodyPosition, moonInfo, skyFrame, fixedPosition, separationAltAz } from './astro.js';
 import { compassPoint } from './directions.js';
@@ -20,29 +8,10 @@ import { t } from './i18n.js';
 
 const DAY = 86400e3;
 
-/**
- * @typedef {object} SkyEvent
- * @property {string} id kalıcı kimlik (e-posta hatırlatıcıları bununla eşleşir)
- * @property {string} type 'moon' | 'meteor' | 'eclipse' | 'opposition' | 'elongation' | 'conjunction'
- * @property {date} time
- * @property {string} title
- * @property {string} text
- * @property {1|2|3} importance 3 = kaçırma!
- * @property {string} icon arayüzdeki simge: 'moon' | 'meteor' | 'eclipse-lunar' | 'eclipse-solar' | 'planet' | 'conjunction'
- * @property {number} [phaseAngle] ay evresi olaylarında simgeyi çizmek için
- * @property {boolean|null} visible senin konumundan görülebilir mi (bilinmiyorsa null)
- */
+// importance goes from 1 to 3. visible is null when we do not know. the id has to stay the same,
+// email reminders use it
 
-/**
- * @param {object} p
- * @param {{lat:number, lon:number, elevation?:number}} p.location
- * @param {string} p.timeZone
- * @param {string} p.startKey bugünün gece anahtarı
- * @param {number} [p.days=60] ayrıntılı olaylar için ufuk (gün)
- * @param {number} [p.horizonDays=400] tutulma/karşı konum gibi büyük olaylar için ufuk
- * @param {Array<object>} p.meteorShowers data/meteor-showers.json
- * @returns {SkyEvent[]} tarihe göre sıralı
- */
+// days is for small events, horizonDays for eclipses and oppositions
 export function upcomingEvents({ location, timeZone, startKey, days = 60, horizonDays = 400, meteorShowers = [] }) {
   const observer = makeObserver(location);
   const start = nightNoon(startKey, timeZone);
@@ -90,11 +59,11 @@ function meteorEvents({ observer, timeZone, start, end }, showers) {
   for (const shower of showers) {
     for (const year of years) {
       const [month, day] = shower.peakNight.split('-').map(Number);
-      // zirve gecesi saat 22:00 (yerel) — olay listesinde bu ana yerleştirilir.
+      // shown at 22:00 on the night of the peak
       const time = zonedTimeToUtc({ year, month, day, hour: 22 }, timeZone);
       if (time < start || time > end) continue;
 
-      // meteorlar en çok sabaha karşı görülür (radyant yükselir, dünya'nın "ön yüzü").
+      // most meteors fall before dawn
       const nightKey = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       const dawnish = zonedTimeToUtc({ ...parseDateKey(addDaysToKey(nightKey, 1)), hour: 4 }, timeZone);
       const radiant = fixedPosition(skyFrame(dawnish, observer), shower.ra, shower.dec);
@@ -129,7 +98,7 @@ const SOLAR_KIND = { partial: 'ev.solar.partial', annular: 'ev.solar.annular', t
 function eclipseEvents({ observer, timeZone, start, horizon }) {
   const out = [];
 
-  // ay tutulmaları: ufuk içindekilerin hepsi. ay ufkun üstündeyse herkes görür, filtre gerekmez.
+  // everyone who can see the moon sees a lunar eclipse
   for (let lunar = Astronomy.SearchLunarEclipse(start); lunar.peak.date < horizon; lunar = Astronomy.NextLunarEclipse(lunar.peak)) {
     const alt = bodyPosition('Moon', lunar.peak.date, observer).alt;
     const visible = alt > 0;
@@ -142,7 +111,7 @@ function eclipseEvents({ observer, timeZone, start, horizon }) {
       type: 'eclipse',
       time: lunar.peak.date,
       icon: 'eclipse-lunar',
-      // yarı gölge tutulmaları gözle zor fark edilir; "önemli" sayılmaz.
+      // hardly visible without help
       importance: lunar.kind === 'total' ? 3 : lunar.kind === 'partial' ? 2 : 1,
       visible,
       title: t(LUNAR_KIND[lunar.kind]),
@@ -150,7 +119,7 @@ function eclipseEvents({ observer, timeZone, start, horizon }) {
     });
   }
 
-  // güneş tutulması: yalnızca bu konumda güneş'i örtecek olan (sıradaki) aranır.
+  // only the next one that covers the sun from here
   const solar = Astronomy.SearchLocalSolarEclipse(start, observer);
   if (solar.peak.time.date - start < 3 * 365 * DAY) {
     const visible = solar.peak.altitude > 0;
@@ -182,11 +151,11 @@ function oppositionEvents({ start, horizon }) {
   const out = [];
   const importance = { Mars: 3, Jupiter: 2, Saturn: 2, Uranus: 1, Neptune: 1 };
   for (const body of Object.keys(importance)) {
-    // 30 gün geriden başla: yeni geçmiş bir karşı konum hâlâ "en iyi dönem" demektir.
+    // start 30 days back, a planet is still at its best after its opposition
     const time = Astronomy.SearchRelativeLongitude(body, 0, new Date(start.getTime() - 30 * DAY)).date;
     if (time > horizon) continue;
     const past = time < start;
-    if (past && importance[body] < 2) continue; // uranüs/neptün için geçmiş karşı konum listeyi kalabalıklaştırmasın
+    if (past && importance[body] < 2) continue; // not worth a line for uranus and neptune
     const name = bodyName(body);
     out.push({
       id: `opp-${body}-${time.toISOString().slice(0, 10)}`,
@@ -220,21 +189,16 @@ function elongationEvents({ start, end, horizon }) {
         title: t('ev.elong.title', params),
         text: `${t('ev.elong.text', params)} ${t(body === 'Venus' ? 'ev.elong.venus' : 'ev.elong.mercury')}`,
       });
-      if (body === 'Venus') break; // venüs için yalnızca sıradaki yeterli
+      if (body === 'Venus') break; // the next one is enough
       e = Astronomy.SearchMaxElongation(body, new Date(e.time.date.getTime() + DAY));
     }
   }
   return out;
 }
 
-/**
- * kavuşumlar: her akşam (gün batımı +1 sa) ve sabah (gün doğumu −1 sa) bakılır;
- * iki cisim de ufkun 5° üstündeyse ve yeterince yakınsa aday olur. ardışık günlerdeki
- * adaylardan en yakın olanı olay olarak raporlanır.
- *
- * açı, gözlemcinin yerinden görülen (topocentric) konumlardan ölçülür. ay bize çok yakın
- * olduğu için dünya merkezinden ölçülen açıyla arada 1°'ye varan fark olabilir (paralaks).
- */
+// planets and the moon close together, an hour after sunset or before sunrise and at least 5° up.
+// measured from the place and not from the centre of the earth, for the moon that makes up to 1°
+// difference
 function conjunctionEvents({ observer, timeZone, startKey, days }) {
   const MOON_PAIRS = ['Venus', 'Mars', 'Jupiter', 'Saturn'].map((p) => ['Moon', p, 5]);
   const PLANETS = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn'];
@@ -270,7 +234,7 @@ function conjunctionEvents({ observer, timeZone, startKey, days }) {
 
   const out = [];
   for (const list of candidates.values()) {
-    // birbirine 3 günden yakın adayları grupla, her gruptan en yakın anı al.
+    // one event per meeting: the closest moment of days in a row
     let group = [];
     const flush = () => {
       if (!group.length) return;
@@ -287,7 +251,7 @@ function conjunctionEvents({ observer, timeZone, startKey, days }) {
   return out;
 }
 
-/** iki azimutun ortası; 350° ile 10° gibi kuzeyden geçen çiftlerde 0° verir (180° değil). */
+// the middle of 350° and 10° is 0° and not 180°
 function midAzimuth(a, b) {
   const d = ((b - a + 540) % 360) - 180;
   return (a + d / 2 + 360) % 360;
