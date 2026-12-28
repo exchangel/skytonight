@@ -1,25 +1,34 @@
 /**
- * sw.js — Service worker: siteyi çevrimdışı da açılabilir yapar (PWA).
+ * service worker: siteyi çevrimdışı da açılabilir yapar (PWA).
  *
- * Strateji:
- *  - Sitenin kendi dosyaları: önce ağ (her zaman güncel sürüm), ağ yoksa önbellek.
- *  - Sürümü sabit CDN kütüphanesi (astronomy-engine@2.1.19): önce önbellek (hiç değişmez).
- *  - Hava/konum API'leri: hiç önbelleğe alınmaz (eski tahmin yanıltıcı olur).
+ * strateji:
+ *  - sitenin kendi dosyaları: önce ağ (her zaman güncel sürüm), ağ yoksa önbellek.
+ *  - sürümü sabit CDN kütüphanesi (astronomy-engine@2.1.19): önce önbellek (hiç değişmez).
+ *  - hava/konum API'leri: hiç önbelleğe alınmaz (eski tahmin yanıltıcı olur).
  *
- * Dosya listesini değiştirdiğinde CACHE sürümünü artır ki eski önbellek temizlensin.
+ * dosya listesini değiştirdiğinde CACHE sürümünü artır ki eski önbellek temizlensin.
  */
 
-const CACHE = 'skytonight-v4';
+const CACHE = 'skytonight-v5';
 const CDN_ASSETS = ['https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/esm/astronomy.js'];
 const APP_SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'css/tokens.css',
-  'css/base.css',
-  'css/components.css',
+  'css/fonts.css',
+  'css/theme.css',
+  'css/style.css',
+  'css/fonts/dm-mono-latin-400.woff2',
+  'css/fonts/dm-mono-latin-500.woff2',
+  'css/fonts/dm-mono-latin-ext-400.woff2',
+  'css/fonts/dm-mono-latin-ext-500.woff2',
+  'css/fonts/familjen-latin-600.woff2',
+  'css/fonts/familjen-latin-ext-600.woff2',
+  'css/icons/icon.svg',
+  'css/icons/icon-192.png',
   'js/app.js',
   'js/state.js',
+  'js/pages.js',
   'js/data.js',
   'js/services/geo.js',
   'js/services/subscription.js',
@@ -97,5 +106,5 @@ self.addEventListener('fetch', (event) => {
         .catch(() => caches.match(request, { ignoreSearch: true })),
     );
   }
-  // Diğer istekler (hava, konum API'leri) tarayıcının normal akışına bırakılır.
+  // diğer istekler (hava, konum API'leri) tarayıcının normal akışına bırakılır.
 });

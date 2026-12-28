@@ -1,7 +1,7 @@
 /**
- * object-list.js — "Bu gece neler görebilirim?" bölümü.
- *  - Üstte "Bu gece bak" önerileri (en iyi 6 hedef)
- *  - Altta filtrelenebilir tam liste: kategori, ekipman, sadece görünenler, sıralama
+ * "bu gece neler görebilirim?" bölümü.
+ *  - üstte "bu gece bak" önerileri (en iyi 6 hedef)
+ *  - altta filtrelenebilir tam liste: kategori, ekipman, sadece görünenler, sıralama
  */
 
 import { esc } from './dom.js';
@@ -13,14 +13,14 @@ import { shortPosition } from '../../core/directions.js';
 import { formatTime, formatNumber } from '../../core/format.js';
 import { t } from '../../core/i18n.js';
 
-const PAGE_SIZE = 40;
+const PAGE_SIZE = 20;
 
 export function displayName(target) {
   return target.name || target.code || target.id;
 }
 
 /**
- * "Şimdi"yi mi yoksa "en iyi an"ı mı gösterelim? Cisim şu an ufkun üstündeyse şimdiki
+ * "şimdi"yi mi yoksa "en iyi an"ı mı gösterelim? cisim şu an ufkun üstündeyse şimdiki
  * konum daha kullanışlıdır; ama yeni doğmuş ve ileride çok daha yükseğe çıkacaksa
  * (ör. şimdi 2°, gece 60°'ye çıkacak) en iyi anı önermek daha doğrudur.
  */
@@ -30,7 +30,7 @@ export function preferNow(r) {
   return !r.best || r.best.alt - r.now.alt < 10;
 }
 
-/** Kartlardaki konum satırı: gece sürüyorsa "şimdi", değilse "en iyi an". */
+/** kartlardaki konum satırı: gece sürüyorsa "şimdi", değilse "en iyi an". */
 function positionLine(r, tz) {
   if (preferNow(r)) {
     return `${miniCompass(r.now.az)}<span>${esc(t('list.now', { pos: shortPosition(r.now.az, r.now.alt) }))}</span>`;
@@ -51,10 +51,10 @@ function metaLine(r, conNames) {
   return parts.map(esc).join(' · ');
 }
 
-function card(r, ctx, variant = '') {
+function card(r, ctx) {
   const tg = r.target;
-  return `<button class="obj-card ${variant} level-${r.level}" data-action="open-object" data-id="${esc(tg.id)}">
-      <span class="obj-icon kind-${tg.kind}">${KIND_ICONS[tg.kind] || ''}</span>
+  return `<button class="obj-card${r.level === 'invisible' ? ' is-invisible' : ''}" data-action="open-object" data-id="${esc(tg.id)}">
+      <span class="obj-icon">${KIND_ICONS[tg.kind] || ''}</span>
       <span class="obj-main">
         <span class="obj-name">${esc(displayName(tg))}</span>
         <span class="obj-meta">${metaLine(r, ctx.conNames)}</span>
@@ -67,7 +67,7 @@ function card(r, ctx, variant = '') {
     </button>`;
 }
 
-/** "Bu gece bak" önerileri. */
+/** "bu gece bak" önerileri. */
 export function renderPicks(el, { results, tz, conNames, equipmentName }) {
   const picks = topPicks(results, 6);
   if (!picks.length) {
@@ -78,13 +78,13 @@ export function renderPicks(el, { results, tz, conNames, equipmentName }) {
   el.innerHTML = `
     <div class="section-head">
       <h2>${esc(t('picks.heading'))}</h2>
-      <span class="section-note">${esc(t('picks.note', { eq: equipmentName }))}</span>
+      <p class="section-note">${esc(t('picks.note', { eq: equipmentName }))}</p>
     </div>
-    <div class="picks">${picks.map((r) => card(r, { tz, conNames }, 'pick')).join('')}</div>`;
+    <div class="picks">${picks.map((r) => card(r, { tz, conNames })).join('')}</div>`;
 }
 
 /**
- * Tam liste.
+ * tam liste.
  * @param {object} p
  * @param {Array<object>} p.results evaluateTargets() çıktısı
  * @param {{category:string, onlyVisible:boolean, sort:string}} p.filters
@@ -112,8 +112,8 @@ export function renderObjectList(el, { results, filters, equipmentId, limit = PA
 
   el.innerHTML = `
     <div class="section-head">
-      <h2>${esc(t('list.heading'))}</h2>
-      <span class="section-note">${esc(t('list.count', { n: visible.length }))}</span>
+      <h1>${esc(t('list.heading'))}</h1>
+      <p class="section-note">${esc(t('list.count', { n: visible.length }))}</p>
     </div>
     <div class="list-controls">
       <label class="field">
@@ -135,7 +135,7 @@ export function renderObjectList(el, { results, filters, equipmentId, limit = PA
     </div>
     <div class="chips" role="group" aria-label="${esc(t('list.categoryAria'))}">${chips}</div>
     ${shown.length ? `<div class="obj-grid">${shown.map((r) => card(r, { tz, conNames })).join('')}</div>` : `<p class="empty">${esc(t('list.empty'))}</p>`}
-    ${sorted.length > limit ? `<button class="btn btn-ghost more" data-action="show-more">${esc(t('list.more', { n: sorted.length - limit }))}</button>` : ''}`;
+    ${sorted.length > limit ? `<button class="btn ghost more" data-action="show-more">${esc(t('list.more', { n: sorted.length - limit }))}</button>` : ''}`;
 }
 
 export { PAGE_SIZE };

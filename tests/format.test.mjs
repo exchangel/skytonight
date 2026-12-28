@@ -1,4 +1,4 @@
-// Saat dilimi ve biçimlendirme yardımcıları.
+// saat dilimi ve biçimlendirme yardımcıları.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ test('Yaz saati olan saat dilimlerinde ofset tarihe göre değişir', () => {
 
 test('Gece yarısından sonra hâlâ önceki akşamın gecesindeyiz', () => {
   const tz = 'Europe/Istanbul';
-  assert.equal(currentNightKey(new Date('2026-10-20T23:30:00Z'), tz), '2026-10-20'); // 02:30 yerel, 21 Ekim
+  assert.equal(currentNightKey(new Date('2026-10-20T23:30:00Z'), tz), '2026-10-20'); // 02:30 yerel, 21 ekim
   assert.equal(currentNightKey(new Date('2026-10-20T16:00:00Z'), tz), '2026-10-20'); // 19:00 yerel
   assert.equal(currentNightKey(new Date('2026-10-20T07:00:00Z'), tz), '2026-10-19'); // 10:00 yerel
   assert.equal(dateKey(new Date('2026-10-20T23:30:00Z'), tz), '2026-10-21');

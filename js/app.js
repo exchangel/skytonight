@@ -1,19 +1,20 @@
 /**
- * app.js — Uygulamanın giriş noktası ve kontrol merkezi.
+ * uygulamanın giriş noktası ve kontrol merkezi.
  *
- * Akış:
+ * akış:
  *   açılış → tercihler + veri dosyaları yüklenir → konum belirlenir (URL > kayıtlı > yok)
  *   → hava tahmini çekilir → compute(): gece, hafta, hedefler, olaylar hesaplanır
  *   → render(): ekran çizilir.
- * Kullanıcı bir şey değiştirdiğinde (gece, ekipman, filtre...) yalnızca gereken kısım
+ * kullanıcı bir şey değiştirdiğinde (gece, ekipman, filtre...) yalnızca gereken kısım
  * yeniden hesaplanır ve ekran tekrar çizilir. 5 dakikada bir "şimdi" konumları tazelenir,
  * 30 dakikada bir hava tahmini yeniden çekilir.
  *
- * Dil: önce kayıtlı tercih, yoksa tarayıcının dili (tr/de/en, diğerleri için İngilizce).
+ * dil: önce kayıtlı tercih, yoksa tarayıcının dili (tr/de/en, diğerleri için ingilizce).
  */
 
 import { loadPrefs, savePrefs, makeId } from './state.js';
 import { loadData } from './data.js';
+import { pageOf } from './pages.js';
 import { $, esc, delegate, toast } from './ui/dom.js';
 import { ICONS } from './ui/icons.js';
 import { renderTonightCard } from './ui/tonight-card.js';
@@ -21,7 +22,7 @@ import { renderTimeline } from './ui/timeline.js';
 import { renderWeekStrip } from './ui/week-strip.js';
 import { renderPicks, renderObjectList, PAGE_SIZE } from './ui/object-list.js';
 import { renderObjectDetail } from './ui/object-detail.js';
-import { renderEvents } from './ui/events-list.js';
+import { renderEvents, EVENTS_SHOWN } from './ui/events-list.js';
 import { openSheet, updateSheet } from './ui/sheet.js';
 import { openLocationSheet } from './ui/location-sheet.js';
 import { openSettingsSheet } from './ui/settings-sheet.js';
@@ -50,7 +51,7 @@ const els = {
   locationLabel: $('#location-label'),
 };
 
-/** Uygulamanın bütün çalışma durumu tek nesnede. */
+/** uygulamanın bütün çalışma durumu tek nesnede. */
 const state = {
   prefs: loadPrefs(),
   data: null,
@@ -60,7 +61,7 @@ const state = {
   weatherKey: null,
   weatherAt: 0,
   weatherError: null,
-  kp: null, // NOAA Kp tahmini; alınamazsa kutup ışığı satırı gösterilmez
+  kp: null, // NOAA kp tahmini; alınamazsa kutup ışığı satırı gösterilmez
   kpAt: 0,
   aurora: null,
   timeZone: null,
@@ -73,12 +74,13 @@ const state = {
   events: [],
   eventsKey: null,
   listLimit: PAGE_SIZE,
+  eventLimit: EVENTS_SHOWN,
   openObjectId: null,
   detailTab: 'how',
 };
 
 // ---------------------------------------------------------------------------
-// Tercihler ve konum yönetimi (panellere "app" nesnesi olarak açılır)
+// tercihler ve konum yönetimi (panellere "app" nesnesi olarak açılır)
 // ---------------------------------------------------------------------------
 
 const app = {
@@ -86,14 +88,14 @@ const app = {
   get location() { return state.location; },
   get timeZone() { return state.timeZone || undefined; },
 
-  /** Dili değiştirir: veri çevirisini yükler, her şeyi yeniden hesaplar ve çizer. */
+  /** dili değiştirir: veri çevirisini yükler, her şeyi yeniden hesaplar ve çizer. */
   async setLanguage(lang) {
     state.prefs.lang = normalizeLang(lang);
     savePrefs(state.prefs);
     await applyLanguage();
   },
 
-  /** Olay için e-posta hatırlatıcısını açar/kapatır. `on` verilmezse tersine çevirir. */
+  /** olay için e-posta hatırlatıcısını açar/kapatır. `on` verilmezse tersine çevirir. */
   toggleReminder(id, on) {
     const list = state.prefs.reminders;
     const has = list.some((r) => r.id === id);
@@ -107,12 +109,12 @@ const app = {
     }
     savePrefs(state.prefs);
     if (state.location && state.week.length) renderEventsSection();
-    // Aboneysen hatırlatıcı listesi sunucuya da gider; hata olursa sessizce kalır, sonra yeniden denenir.
+    // aboneysen hatırlatıcı listesi sunucuya da gider; hata olursa sessizce kalır, sonra yeniden denenir.
     if (state.prefs.subscription.token) app.syncSubscription().catch((err) => console.warn('Reminder sync failed:', err));
     return want;
   },
 
-  /** Abonelik sunucusuna gönderilecek ayarlar: o anki konum, ekipman, saat, dil ve hatırlatıcılar. */
+  /** abonelik sunucusuna gönderilecek ayarlar: o anki konum, ekipman, saat, dil ve hatırlatıcılar. */
   currentMailSettings() {
     const p = state.prefs;
     const loc = state.location;
@@ -136,7 +138,7 @@ const app = {
   },
 
   /**
-   * Sunucudaki ayarları günceller. Varsayılan olarak abone olunan konum korunur ve yalnızca
+   * sunucudaki ayarları günceller. varsayılan olarak abone olunan konum korunur ve yalnızca
    * eşik, dil ve hatırlatıcılar yenilenir; `fromCurrent` ile şu an seçili olan her şey gönderilir.
    */
   async syncSubscription({ fromCurrent = false } = {}) {
@@ -167,7 +169,7 @@ const app = {
     }
   },
 
-  /** Yeni bir konumu kullan (ve istenirse kaydet). */
+  /** yeni bir konumu kullan (ve istenirse kaydet). */
   useLocation(loc, { save }) {
     let location = { ...loc };
     if (save) {
@@ -225,7 +227,7 @@ function locationFromUrl() {
 }
 
 // ---------------------------------------------------------------------------
-// Hesaplama
+// hesaplama
 // ---------------------------------------------------------------------------
 
 async function refresh({ force = false } = {}) {
@@ -236,7 +238,7 @@ async function refresh({ force = false } = {}) {
   renderLocationLabel();
   const key = `${state.location.lat},${state.location.lon}`;
   const stale = Date.now() - state.weatherAt > WEATHER_MAX_AGE;
-  // Kp konumdan bağımsız: tek istek, hava ile paralel; hata siteyi bozmaz.
+  // kp konumdan bağımsız: tek istek, hava ile paralel; hata siteyi bozmaz.
   const kpRequest = force || Date.now() - state.kpAt > WEATHER_MAX_AGE
     ? fetchKpForecast()
       .then((series) => { state.kp = series; state.kpAt = Date.now(); })
@@ -268,7 +270,7 @@ function computeAll() {
   state.timeZone = tz;
   state.todayKey = currentNightKey(new Date(), tz);
 
-  // Seçili gece bugün ile 6 gün sonrası arasında olmalı.
+  // seçili gece bugün ile 6 gün sonrası arasında olmalı.
   const lastKey = addDaysToKey(state.todayKey, 6);
   if (!state.selectedKey || daysBetweenKeys(state.todayKey, state.selectedKey) < 0 || daysBetweenKeys(state.selectedKey, lastKey) < 0) {
     state.selectedKey = state.todayKey;
@@ -286,7 +288,7 @@ function computeAll() {
   state.night = state.week.find((n) => n.key === state.selectedKey) || evaluateNight({ key: state.selectedKey, ...common });
   computeTargets();
 
-  // Bu gece için yalnızca kalan saatler; ileriki geceler için bütün gece (veri 3 gün ileriyi kapsar).
+  // bu gece için yalnızca kalan saatler; ileriki geceler için bütün gece (veri 3 gün ileriyi kapsar).
   state.aurora = auroraForNight({
     series: state.kp, window: state.night.window, lat: loc.lat, lon: loc.lon,
     now: state.night.key === state.todayKey ? new Date() : null,
@@ -305,7 +307,7 @@ function computeTargets() {
 }
 
 // ---------------------------------------------------------------------------
-// Çizim
+// çizim
 // ---------------------------------------------------------------------------
 
 const conNames = () => state.data.constellations.names;
@@ -313,7 +315,7 @@ const conNames = () => state.data.constellations.names;
 function render() {
   document.body.classList.remove('welcome');
   renderBanner();
-  renderTonightCard(els.tonight, { night: state.night, isTonight: state.night.key === state.todayKey, aurora: state.aurora });
+  renderTonightCard(els.tonight, { night: state.night, todayKey: state.todayKey, aurora: state.aurora });
   renderTimeline(els.timeline, state.night);
   renderWeekStrip(els.week, { week: state.week, selectedKey: state.selectedKey, todayKey: state.todayKey });
   renderPicks(els.picks, { results: state.results, tz: state.timeZone, conNames: conNames(), equipmentName: state.equipment.name });
@@ -328,6 +330,7 @@ function renderEventsSection() {
     tz: state.timeZone,
     todayKey: state.todayKey,
     reminders: new Set(state.prefs.reminders.map((r) => r.id)),
+    limit: state.eventLimit,
   });
 }
 
@@ -345,7 +348,7 @@ function renderList() {
 function renderLocationLabel() {
   const loc = state.location;
   els.locationLabel.innerHTML = loc
-    ? `${ICONS.pin}<span class="loc-name">${esc(loc.name)}</span><span class="loc-bortle">B${loc.bortle}</span>`
+    ? `<span class="loc-name">${esc(loc.name)}</span>${ICONS.chevron}`
     : `${ICONS.pin}<span class="loc-name">${esc(t('loc.choose'))}</span>`;
 }
 
@@ -353,11 +356,11 @@ function renderBanner() {
   const parts = [];
   if (state.weatherError) {
     parts.push(`<div class="banner warn">${ICONS.info}<span>${esc(t('app.weatherError'))}</span>
-      <button class="btn btn-ghost small" data-action="retry">${esc(t('common.retry'))}</button></div>`);
+      <button class="btn ghost small" data-action="retry">${esc(t('common.retry'))}</button></div>`);
   }
   if (state.location && !state.location.id) {
     parts.push(`<div class="banner">${ICONS.pin}<span>${esc(t('app.notSaved', { name: state.location.name }))}</span>
-      <button class="btn btn-ghost small" data-action="save-temp-location">${esc(t('common.save'))}</button></div>`);
+      <button class="btn ghost small" data-action="save-temp-location">${esc(t('common.save'))}</button></div>`);
   }
   els.banner.innerHTML = parts.join('');
 }
@@ -372,14 +375,14 @@ function renderWelcome() {
       <h1>${esc(t('welcome.title'))}</h1>
       <p>${t('welcome.text')}</p>
       <div class="row-actions">
-        <button class="btn btn-primary" data-action="open-location">${ICONS.locate}<span>${esc(t('loc.choose'))}</span></button>
+        <button class="btn" data-action="open-location">${ICONS.locate}<span>${esc(t('loc.choose'))}</span></button>
       </div>
       <p class="muted small">${esc(t('welcome.privacy'))}</p>
     </article>`;
 }
 
 // ---------------------------------------------------------------------------
-// Cisim detayı
+// cisim detayı
 // ---------------------------------------------------------------------------
 
 function detailHtml() {
@@ -402,7 +405,7 @@ function openObject(id) {
 }
 
 // ---------------------------------------------------------------------------
-// Olaylar (tıklama / değişiklik)
+// olaylar (tıklama / değişiklik)
 // ---------------------------------------------------------------------------
 
 function bindHandlers() {
@@ -415,6 +418,7 @@ function bindHandlers() {
       state.night = state.week.find((n) => n.key === state.selectedKey);
       computeTargets();
       render();
+      openPage('tonight');
     },
     'open-object': (el) => openObject(el.dataset.id),
     'toggle-reminder': (el) => {
@@ -439,6 +443,10 @@ function bindHandlers() {
     'show-more': () => {
       state.listLimit += PAGE_SIZE;
       renderList();
+    },
+    'more-events': () => {
+      state.eventLimit = Infinity;
+      renderEventsSection();
     },
     retry: () => refresh({ force: true }),
     'save-temp-location': () => {
@@ -466,13 +474,13 @@ function bindHandlers() {
     },
   });
 
-  // Sayfa uzun süre arka planda kaldıysa geri gelince tazele.
+  // sayfa uzun süre arka planda kaldıysa geri gelince tazele.
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && state.location) tick();
   });
 }
 
-/** Periyodik tazeleme: hava eskidiyse yeniden çek, değilse sadece "şimdi"ye göre yeniden hesapla. */
+/** periyodik tazeleme: hava eskidiyse yeniden çek, değilse sadece "şimdi"ye göre yeniden hesapla. */
 function tick() {
   if (!state.location || !state.data) return;
   if (Date.now() - state.weatherAt > WEATHER_MAX_AGE) {
@@ -483,18 +491,33 @@ function tick() {
   }
 }
 
+function openPage(page) {
+  if (pageOf(window.location.hash) === page) window.scrollTo(0, 0);
+  else window.location.hash = page;
+}
+
+function showPage() {
+  const page = pageOf(window.location.hash);
+  document.body.dataset.page = page;
+  for (const el of document.querySelectorAll('[data-menu]')) {
+    if (el.dataset.menu === page) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
+  }
+  window.scrollTo(0, 0);
+}
+
 function applyTheme() {
   const red = state.prefs.theme === 'red';
   document.documentElement.dataset.theme = red ? 'red' : 'dark';
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = red ? '#000000' : '#15161d';
+  if (meta) meta.content = red ? '#000000' : '#161c18';
   const toggle = $('[data-action="toggle-red"]');
   if (toggle) toggle.setAttribute('aria-pressed', String(red));
 }
 
 /**
  * E-postalardaki bağlantılar: ?confirm=<token> aboneliği onaylar ve bu cihaza anahtarı kaydeder,
- * ?unsubscribe=<token> aboneliği bitirir. İşlemden sonra parametre adres çubuğundan silinir.
+ * ?unsubscribe=<token> aboneliği bitirir. işlemden sonra parametre adres çubuğundan silinir.
  */
 async function handleMailLinks() {
   const url = new URL(window.location.href);
@@ -536,7 +559,7 @@ function applyStaticTexts() {
   }
 }
 
-/** Dil değişince: veri çevirisi yüklenir, hedefler ve olaylar yeniden üretilir. */
+/** dil değişince: veri çevirisi yüklenir, hedefler ve olaylar yeniden üretilir. */
 async function applyLanguage() {
   setLang(state.prefs.lang);
   applyStaticTexts();
@@ -548,7 +571,7 @@ async function applyLanguage() {
   }
   state.targets = buildTargets(state.data);
   state.eventsKey = null;
-  // Hatırlatıcı başlıkları da yeni dilde görünsün.
+  // hatırlatıcı başlıkları da yeni dilde görünsün.
   if (state.location) {
     computeAll();
     const titles = new Map(state.events.map((e) => [e.id, e.title]));
@@ -567,14 +590,16 @@ function registerServiceWorker() {
 }
 
 // ---------------------------------------------------------------------------
-// Başlangıç
+// başlangıç
 // ---------------------------------------------------------------------------
 
 async function init() {
-  // Tarihi geçmiş hatırlatıcılar listeyi doldurmasın.
+  // tarihi geçmiş hatırlatıcılar listeyi doldurmasın.
   const cutoff = Date.now() - 2 * 86400e3;
   state.prefs.reminders = state.prefs.reminders.filter((r) => new Date(r.time).getTime() > cutoff);
   applyTheme();
+  showPage();
+  window.addEventListener('hashchange', showPage);
   bindHandlers();
   registerServiceWorker();
   renderLocationLabel();

@@ -1,13 +1,13 @@
 /**
- * night.js — Bir gecenin bütün değerlendirmesini tek yerde toplar (orkestra şefi).
+ * bir gecenin bütün değerlendirmesini tek yerde toplar (orkestra şefi).
  *
  *   konum + tarih + hava tahmini
  *        │
  *        ├─ nightWindow(): gün batımı, alacakaranlıklar, şafak
- *        ├─ saat saat: Güneş/Ay irtifası, parlak gezegen var mı, hava → hourScores()
+ *        ├─ saat saat: güneş/ay irtifası, parlak gezegen var mı, hava → hourScores()
  *        └─ summarizeNight(): iki alt skor, genel renk, özet, gerekçeler
  *
- * Hem tarayıcı (js/app.js) hem e-posta betiği (notifier/run.mjs) bu dosyayı kullanır;
+ * hem tarayıcı (js/app.js) hem e-posta betiği (notifier/run.mjs) bu dosyayı kullanır;
  * böylece sitede gördüğün skorla e-postadaki skor hep aynıdır.
  */
 
@@ -16,13 +16,13 @@ import { weatherAt } from './weather.js';
 import { hourScores, summarizeNight } from './scoring.js';
 import { addDaysToKey, daysBetweenKeys, parseDateKey, zonedTimeToUtc } from './format.js';
 
-/** Gezegen skorunu "anlamlı" kılan parlak hedefler (Merkür hep alçakta, hariç). */
+/** gezegen skorunu "anlamlı" kılan parlak hedefler (merkür hep alçakta, hariç). */
 const BRIGHT_PLANETS = ['Venus', 'Mars', 'Jupiter', 'Saturn'];
 
 const HOUR = 3600e3;
 
 /**
- * Kullanıcının "en geç saat kaçta yatarım" tercihini ana çevirir.
+ * kullanıcının "en geç saat kaçta yatarım" tercihini ana çevirir.
  * untilHour: 0–11 → ertesi gün o saat, 12–23 → aynı akşam, null → sabaha kadar.
  */
 export function untilCutoff(key, untilHour, timeZone) {
@@ -33,7 +33,7 @@ export function untilCutoff(key, untilHour, timeZone) {
 }
 
 /**
- * Bir geceyi değerlendirir.
+ * bir geceyi değerlendirir.
  * @param {object} p
  * @param {string} p.key gece anahtarı "2026-10-20"
  * @param {{lat:number, lon:number, elevation?:number}} p.location
@@ -47,7 +47,7 @@ export function evaluateNight({ key, location, timeZone, weather, bortle, untilH
   const observer = makeObserver(location);
   const window = nightWindow(key, observer, timeZone);
 
-  // Değerlendirme gün batımından başlar; "en geç saat" ya da gün doğumunda biter.
+  // değerlendirme gün batımından başlar; "en geç saat" ya da gün doğumunda biter.
   const cutoff = untilCutoff(key, untilHour, timeZone);
   const minEnd = new Date(window.darkStart.getTime() + HOUR);
   const evalEnd = cutoff && cutoff < window.sunrise ? new Date(Math.max(cutoff, minEnd)) : window.sunrise;
@@ -55,7 +55,7 @@ export function evaluateNight({ key, location, timeZone, weather, bortle, untilH
   const midDark = new Date((window.darkStart.getTime() + window.darkEnd.getTime()) / 2);
   const moon = moonInfo(midDark);
 
-  // Saat başı örnekler (hava tahmini saat başlarında verildiği için).
+  // saat başı örnekler (hava tahmini saat başlarında verildiği için).
   const hours = [];
   for (let t = Math.ceil(window.sunset.getTime() / HOUR) * HOUR; t <= evalEnd.getTime(); t += HOUR) {
     const time = new Date(t);
@@ -69,7 +69,7 @@ export function evaluateNight({ key, location, timeZone, weather, bortle, untilH
 
   const summary = summarizeNight(hours, { bortle, moonIllum: moon.illumination, hasAstroDark: window.hasAstroDark });
 
-  // Ay bu gece ne zaman doğuyor/batıyor?
+  // ay bu gece ne zaman doğuyor/batıyor?
   const nightDays = (window.sunrise - window.sunset) / 86400e3;
   const moonUpAtSunset = bodyPosition('Moon', window.sunset, observer).alt > 0;
   const moonRise = Astronomy.SearchRiseSet('Moon', observer, +1, window.sunset, nightDays);
@@ -99,14 +99,14 @@ export function evaluateNight({ key, location, timeZone, weather, bortle, untilH
   };
 }
 
-/** Gece boyunca ortalama seeing çarpanı (çift yıldız değerlendirmesi için). */
+/** gece boyunca ortalama seeing çarpanı (çift yıldız değerlendirmesi için). */
 export function averageSeeing(night) {
   const values = night.hours.filter((h) => h.scores && h.sunAlt < -6).map((h) => h.scores.factors.seeing);
   return values.length ? values.reduce((s, v) => s + v, 0) / values.length : 0.7;
 }
 
 /**
- * Önümüzdeki günlerin kısa özeti ("7 gecelik şerit").
+ * önümüzdeki günlerin kısa özeti ("7 gecelik şerit").
  * @returns {Array<ReturnType<typeof evaluateNight>>}
  */
 export function evaluateWeek({ startKey, days = 7, ...rest }) {

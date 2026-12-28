@@ -1,5 +1,5 @@
 /**
- * template.js — E-posta metnini (düz metin + HTML) üretir. Dil, çağırmadan önce
+ * E-posta metnini (düz metin + HTML) üretir. dil, çağırmadan önce
  * setLang() ile seçilmiş olmalı (run.mjs her abone için ayarlar).
  */
 
@@ -12,7 +12,7 @@ import { formatKp, auroraText } from '../core/aurora.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-/** Sitedeki pastel durum renkleri; e-posta açık zeminli olduğu için biraz koyulaştırılmış. */
+/** sitedeki pastel durum renkleri; e-posta açık zeminli olduğu için biraz koyulaştırılmış. */
 const STATUS_COLOR = { good: '#5fa883', ok: '#c9a24b', bad: '#c97373', none: '#8d8b9c' };
 
 function targetName(r) {
@@ -24,8 +24,8 @@ function targetLine(r, tz) {
   return `${targetName(r)} — ${formatTime(r.best.time, tz)}, ${where}${r.photo ? ` (${t('mail.photo')})` : ''}`;
 }
 
-/** Siteye derin bağlantı: e-postadaki düğme siteyi doğrudan o konum, gece ve dille açar. */
-/** Tek tıkla abonelikten çıkma bağlantısı (site, sunucuya sorup sonucu gösterir). */
+/** siteye derin bağlantı: e-postadaki düğme siteyi doğrudan o konum, gece ve dille açar. */
+/** tek tıkla abonelikten çıkma bağlantısı (site, sunucuya sorup sonucu gösterir). */
 export function unsubscribeLink(siteUrl, sub) {
   return sub.token ? `${siteUrl.replace(/\/?$/, '/')}?unsubscribe=${encodeURIComponent(sub.token)}` : null;
 }
@@ -54,7 +54,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
   const s = night.summary;
   const w = night.window;
 
-  // Hatırlatılan olaylar "önemli olaylar" listesinde iki kez görünmesin.
+  // hatırlatılan olaylar "önemli olaylar" listesinde iki kez görünmesin.
   const reminded = new Set(reminders.map((e) => e.id));
   const otherEvents = events.filter((e) => !reminded.has(e.id));
 
@@ -79,7 +79,7 @@ export function buildMessage({ sub, night, picks, events, reminders = [], great,
     : '';
   const place = sub.place || t('mail.yourPlace');
 
-  // --- Düz metin -------------------------------------------------------------------
+  // --- düz metin -------------------------------------------------------------------
   const lines = [];
   if (auroraInfo) lines.push(`${t('aurora.title')}: ${auroraInfo.level}`, ...auroraInfo.lines, '');
   for (const e of reminders) lines.push(`${t('mail.reminder')}: ${e.title}`, e.text, '');

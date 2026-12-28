@@ -1,8 +1,8 @@
 /**
- * subscription.js — Talks to the subscription server (server/Code.gs, a Google Apps Script
- * web app). Its URL comes from config.json; when it is empty, email is simply unavailable.
+ * talks to the subscription server (server/Code.gs, a google apps script
+ * web app). its URL comes from config.json; when it is empty, email is simply unavailable.
  *
- * Requests are POSTs with a text/plain JSON body: Apps Script cannot answer CORS preflight
+ * requests are POSTs with a text/plain JSON body: apps script cannot answer CORS preflight
  * requests, and text/plain avoids them.
  */
 

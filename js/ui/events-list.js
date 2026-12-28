@@ -1,6 +1,6 @@
 /**
- * events-list.js — Yaklaşan gökyüzü olayları listesi.
- * Her olayda bir "E-postayla hatırlat" düğmesi var: işaretlenen olaylar abone satırına
+ * yaklaşan gökyüzü olayları listesi.
+ * her olayda bir "E-postayla hatırlat" düğmesi var: işaretlenen olaylar abone satırına
  * eklenir, günlük e-posta betiği olay günü olayı ve o gecenin skorunu gönderir.
  */
 
@@ -23,6 +23,8 @@ function eventIcon(e) {
   return EVENT_ICONS[e.icon] || EVENT_ICONS.planet;
 }
 
+export const EVENTS_SHOWN = 10;
+
 /**
  * @param {HTMLElement} el
  * @param {object} p
@@ -31,7 +33,7 @@ function eventIcon(e) {
  * @param {string} p.todayKey
  * @param {Set<string>} p.reminders hatırlatıcı kurulmuş olay kimlikleri
  */
-export function renderEvents(el, { events, tz, todayKey, reminders = new Set(), limit = 14 }) {
+export function renderEvents(el, { events, tz, todayKey, reminders = new Set(), limit = EVENTS_SHOWN }) {
   if (!events.length) {
     el.innerHTML = '';
     return;
@@ -42,24 +44,30 @@ export function renderEvents(el, { events, tz, todayKey, reminders = new Set(), 
     const on = reminders.has(e.id);
     const upcoming = e.time > Date.now();
     const when = [relativeDay(days)];
-    // Ay evresi, karşı konum ve uzanım "an" değil dönem bildirir; saat göstermek yanıltır.
+    // ay evresi, karşı konum ve uzanım "an" değil dönem bildirir; saat göstermek yanıltır.
     if (!['moon', 'opposition', 'elongation'].includes(e.type)) when.push(formatTime(e.time, tz));
-    return `<li class="event imp-${e.importance}${e.visible === false ? ' not-visible' : ''}">
-        <div class="event-date"><span class="event-day">${esc(day)}</span><span class="event-month">${esc(month)}</span></div>
+    return `<li><details class="event${e.visible === false ? ' not-visible' : ''}">
+        <summary>
+          <span class="event-date"><span class="event-day">${esc(day)}</span><span class="event-month">${esc(month)}</span></span>
+          <span class="event-title"><h3>${esc(e.title)}</h3><span class="event-when">${esc(when.join(' · '))}${e.visible === false ? ` · ${esc(t('events.notVisible'))}` : ''}${on ? ` · ${esc(t('events.reminderOn'))}` : ''}</span></span>
+          <span class="event-icon" aria-hidden="true">${eventIcon(e)}</span>
+        </summary>
         <div class="event-body">
-          <h3><span class="event-icon" aria-hidden="true">${eventIcon(e)}</span>${esc(e.title)}</h3>
-          <p class="event-when">${esc(when.join(' · '))}${e.visible === false ? ` · <span class="tag">${esc(t('events.notVisible'))}</span>` : ''}</p>
-          <p class="event-text">${esc(e.text)}</p>
-          ${upcoming ? `<button class="remind-btn${on ? ' on' : ''}" data-action="toggle-reminder" data-id="${esc(e.id)}" aria-pressed="${on}">
+          <p>${esc(e.text)}</p>
+          ${upcoming ? `<button class="btn small${on ? '' : ' ghost'} remind-btn" data-action="toggle-reminder" data-id="${esc(e.id)}" aria-pressed="${on}">
             ${on ? ICONS.check : ICONS.mail}<span>${esc(t(on ? 'events.reminderOn' : 'events.reminderAdd'))}</span></button>` : ''}
         </div>
-      </li>`;
+      </details></li>`;
   }).join('');
 
+  const open = new Set([...el.querySelectorAll('details[open] [data-id]')].map((b) => b.dataset.id));
   el.innerHTML = `
     <div class="section-head">
-      <h2>${esc(t('events.heading'))}</h2>
-      <span class="section-note">${esc(t('events.note'))}</span>
+      <h1>${esc(t('events.heading'))}</h1>
+      <p class="section-note">${esc(t('events.note'))}</p>
     </div>
-    <ol class="events">${items}</ol>`;
+    <ol class="events">${items}</ol>
+    ${events.length > limit ? `<button class="btn ghost more" data-action="more-events">${esc(t('list.more', { n: events.length - limit }))}</button>` : ''}`;
+  // drawn again every few minutes: keep open what the reader opened
+  for (const b of el.querySelectorAll('[data-id]')) if (open.has(b.dataset.id)) b.closest('details').open = true;
 }

@@ -46,7 +46,7 @@ test('Hatırlatıcı e-postası olayı ve o gecenin skorunu içerir', () => {
   const msg = buildMessage({ sub, night, picks: [], events: [reminder], reminders: [reminder], great: false, link: 'https://x.test/' });
   assert.match(msg.subject, /^Hatırlatma: Orionid meteor yağmuru zirvesi · bu gece \d+\/100$/);
   assert.match(msg.text, /Saatte ~20 meteor/);
-  // Hatırlatılan olay, "bu geceki olaylar" listesinde ikinci kez yazılmaz.
+  // hatırlatılan olay, "bu geceki olaylar" listesinde ikinci kez yazılmaz.
   assert.equal(msg.text.split('Orionid').length - 1, 1);
 });
 
@@ -71,7 +71,7 @@ test('Abone listesi: e-posta zorunlu, hatalı kayıtlar atlanır', () => {
 });
 
 test('Hatırlatıcı günü: bugün 16:00 – yarın 16:00 arası olaylar bugün gönderilir', () => {
-  const now = new Date('2026-10-20T13:10:00Z'); // 16:10 İstanbul
+  const now = new Date('2026-10-20T13:10:00Z'); // 16:10 istanbul
   const at = (iso) => ({ time: new Date(iso) });
   assert.ok(remindToday(at('2026-10-20T19:00:00Z'), now, TZ), 'bu akşam 22:00');
   assert.ok(remindToday(at('2026-10-21T00:30:00Z'), now, TZ), 'gece 03:30');
@@ -87,11 +87,11 @@ test('Sitede kurulan her hatırlatıcı, olay günü betikte aynı kimlikle bulu
   const meteorShowers = JSON.parse(readFileSync(new URL('../data/meteor-showers.json', import.meta.url), 'utf8'));
   const location = { lat: 41.01, lon: 28.97, elevation: 40 };
   const startKey = '2026-11-28';
-  // Sitenin gösterdiği liste (60 gün; tutulma/karşı konum için ufuk daha uzun).
+  // sitenin gösterdiği liste (60 gün; tutulma/karşı konum için ufuk daha uzun).
   const site = upcomingEvents({ location, timeZone: TZ, startKey, meteorShowers }).filter((e) => e.time < new Date('2027-01-25'));
   assert.ok(site.length > 5);
   for (const e of site) {
-    // Betiğin hatırlatıcıyı göndermesi gereken gün: olaydan 16 saat önceki yerel tarih, saat 16:30.
+    // betiğin hatırlatıcıyı göndermesi gereken gün: olaydan 16 saat önceki yerel tarih, saat 16:30.
     const day = dateKey(new Date(e.time.getTime() - 16 * 3600e3), TZ);
     const runAt = zonedTimeToUtc({ ...parseDateKey(day), hour: 16, minute: 30 }, TZ);
     const key = currentNightKey(runAt, TZ);

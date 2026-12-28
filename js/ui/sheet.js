@@ -1,6 +1,6 @@
 /**
- * sheet.js — Alttan açılan panel (mobilde "bottom sheet", masaüstünde ortada pencere).
- * Aynı anda tek panel açık olur. Escape tuşu ve arka plana dokunmak paneli kapatır.
+ * alttan açılan panel (mobilde "bottom sheet", masaüstünde ortada pencere).
+ * aynı anda tek panel açık olur. escape tuşu ve arka plana dokunmak paneli kapatır.
  */
 
 import { ICONS } from './icons.js';
@@ -17,19 +17,18 @@ function onKey(event) {
 }
 
 /**
- * Paneli açar ve içerik kapsayıcısını döndürür (olay dinleyicileri buna bağlanır).
+ * paneli açar ve içerik kapsayıcısını döndürür (olay dinleyicileri buna bağlanır).
  * @param {string} html
  * @param {{className?:string, onClose?:() => void}} [options]
  * @returns {HTMLElement} .sheet-body öğesi
  */
 export function openSheet(html, { className = '', onClose = null } = {}) {
-  // Önceki panel kapanırken onClose'u da çalışır (ör. açık cisim detayının durumu temizlenir).
+  // önceki panel kapanırken onClose'u da çalışır (ör. açık cisim detayının durumu temizlenir).
   closeSheet({ restoreFocus: false });
   const r = root();
   r.innerHTML = `
     <div class="sheet-backdrop" data-sheet-close></div>
     <div class="sheet ${className}" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
-      <div class="sheet-grip" aria-hidden="true"></div>
       <button class="icon-btn sheet-close" data-sheet-close aria-label="${t('common.close')}">${ICONS.close}</button>
       <div class="sheet-body">${html}</div>
     </div>`;
@@ -42,7 +41,7 @@ export function openSheet(html, { className = '', onClose = null } = {}) {
   return r.querySelector('.sheet-body');
 }
 
-/** Açık panelin içeriğini değiştirir (kaydırma konumunu korur). */
+/** açık panelin içeriğini değiştirir (kaydırma konumunu korur). */
 export function updateSheet(html) {
   const body = root().querySelector('.sheet-body');
   if (body) body.innerHTML = html;

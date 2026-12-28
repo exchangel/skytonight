@@ -1,11 +1,11 @@
 /**
- * geo.js — Konum servisleri.
+ * konum servisleri.
  *
- *  - Otomatik konum: tarayıcının Geolocation API'si (kullanıcı izin vermelidir; iPhone'da
- *    Safari "Konum" izni ister). Koordinat ~100 m hassasiyete yuvarlanır: gökyüzü
+ *  - otomatik konum: tarayıcının geolocation API'si (kullanıcı izin vermelidir; iPhone'da
+ *    safari "konum" izni ister). koordinat ~100 m hassasiyete yuvarlanır: gökyüzü
  *    hesabı için fazlası gereksiz, gizlilik için de daha iyi.
- *  - Konuma isim: BigDataCloud'un anahtarsız istemci uç noktası (ters geokodlama).
- *  - Şehir arama: Open-Meteo Geocoding API (anahtarsız, sonuçlar seçili dilde).
+ *  - konuma isim: BigDataCloud'un anahtarsız istemci uç noktası (ters geokodlama).
+ *  - şehir arama: open-meteo geocoding API (anahtarsız, sonuçlar seçili dilde).
  */
 
 import { t, getLang } from '../../core/i18n.js';
@@ -34,7 +34,7 @@ export function getCurrentPosition() {
   });
 }
 
-/** Koordinata yer adı bulur; başarısız olursa koordinatları döndürür. */
+/** koordinata yer adı bulur; başarısız olursa koordinatları döndürür. */
 export async function reverseGeocode(lat, lon) {
   try {
     const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${getLang()}`;
@@ -50,7 +50,7 @@ export async function reverseGeocode(lat, lon) {
 }
 
 /**
- * Şehir/yer arar.
+ * şehir/yer arar.
  * @returns {Promise<Array<{name:string, detail:string, lat:number, lon:number, elevation:number|null, timezone:string, population:number}>>}
  */
 export async function searchPlaces(query) {
@@ -72,8 +72,8 @@ export async function searchPlaces(query) {
 }
 
 /**
- * Nüfusa göre kaba bir ışık kirliliği tahmini (kullanıcı sonra düzeltebilir).
- * Büyük şehir merkezleri Bortle 8–9, kasabalar 5–6 civarındadır.
+ * nüfusa göre kaba bir ışık kirliliği tahmini (kullanıcı sonra düzeltebilir).
+ * büyük şehir merkezleri bortle 8–9, kasabalar 5–6 civarındadır.
  */
 export function guessBortle(population) {
   if (population > 1_000_000) return 8;
@@ -83,7 +83,7 @@ export function guessBortle(population) {
   return 4;
 }
 
-/** lightpollutionmap.info'da bu koordinatı açan bağlantı (Bortle'ı görmek için). */
+/** lightpollutionmap.info'da bu koordinatı açan bağlantı (bortle'ı görmek için). */
 export function lightPollutionMapUrl(lat, lon) {
   return `https://www.lightpollutionmap.info/#zoom=10.00&lat=${lat}&lon=${lon}`;
 }

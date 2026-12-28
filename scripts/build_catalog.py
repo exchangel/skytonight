@@ -50,7 +50,7 @@ TYPE_MAP = {
     "**": "double",
 }
 
-# OpenNGC Yılan takımyıldızını ikiye böler (Baş / Kuyruk); IAU tek kısaltma kullanır.
+# OpenNGC yılan takımyıldızını ikiye böler (baş / kuyruk); IAU tek kısaltma kullanır.
 CONSTELLATION_FIX = {"Se1": "Ser", "Se2": "Ser"}
 
 
@@ -182,10 +182,10 @@ def build(openngc_dir):
 
     objects = []
 
-    # 1) Messier kataloğu: OpenNGC'de 'M' sütunu dolu olan her kayıt.
+    # 1) messier kataloğu: OpenNGC'de 'M' sütunu dolu olan her kayıt.
     for name, row in rows.items():
         if not row["M"] or row["Type"] == "Dup":
-            continue  # M102 tartışmalı bir kopya (Dup) kaydı; atlanır.
+            continue  # M102 tartışmalı bir kopya (dup) kaydı; atlanır.
         m_number = int(row["M"])
         alt = display_code(name) if name.startswith(("NGC", "IC")) else None
         row = {**row}
@@ -198,7 +198,7 @@ def build(openngc_dir):
             obj["kind"] = ov["kind"]
         objects.append(apply_text(obj, texts))
 
-    # 2) Seçilmiş ek NGC/IC/Melotte cisimleri.
+    # 2) seçilmiş ek NGC/IC/melotte cisimleri.
     for name in src["include"]:
         row = rows[name]
         final_name = rename.get(name, name)
@@ -212,7 +212,7 @@ def build(openngc_dir):
         obj = {**m, "ra": parse_ra(m["ra"]), "dec": parse_dec(m["dec"])}
         objects.append(apply_text(obj, texts))
 
-    # 4) Çift yıldızlar ve parlak yıldızlar.
+    # 4) çift yıldızlar ve parlak yıldızlar.
     for fname, kind, prefix in (("doubles.json", "double", "double"), ("stars.json", "star", "star")):
         data = json.loads((SRC / fname).read_text(encoding="utf-8"))
         for s in data["objects"]:
@@ -220,7 +220,7 @@ def build(openngc_dir):
             obj["featured"] = bool(s.get("featured", False))
             objects.append(obj)
 
-    # Sağlamlık kontrolleri: her cismin kadiri olmalı, kimlikler tekil olmalı.
+    # sağlamlık kontrolleri: her cismin kadiri olmalı, kimlikler tekil olmalı.
     ids = [o["id"] for o in objects]
     duplicates = {i for i in ids if ids.count(i) > 1}
     if duplicates:
@@ -252,14 +252,14 @@ def build(openngc_dir):
 
 
 def write(catalog):
-    # Her cisim tek satırda: hem küçük dosya hem okunabilir git diff'leri.
+    # her cisim tek satırda: hem küçük dosya hem okunabilir git diff'leri.
     lines = ",\n".join("    " + json.dumps(o, ensure_ascii=False) for o in catalog["objects"])
     meta = json.dumps(catalog["meta"], ensure_ascii=False, indent=2).replace("\n", "\n  ")
     OUT.write_text(f'{{\n  "meta": {meta},\n  "objects": [\n{lines}\n  ]\n}}\n', encoding="utf-8", newline="\n")
 
 
 def main():
-    # Windows konsolunda Türkçe karakterler bozulmasın.
+    # windows konsolunda türkçe karakterler bozulmasın.
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

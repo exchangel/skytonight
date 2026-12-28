@@ -1,17 +1,17 @@
 /**
- * weather.js — Open-Meteo'dan saatlik hava tahmini çeker ve tek tipe dönüştürür.
+ * open-meteo'dan saatlik hava tahmini çeker ve tek tipe dönüştürür.
  *
- * Neden Open-Meteo? Ücretsiz, API anahtarı istemiyor, tarayıcıdan doğrudan çağrılabiliyor
- * (CORS açık) ve astronomi için kritik olan bulut KATMANLARINI ayrı veriyor:
+ * neden open-meteo? ücretsiz, API anahtarı istemiyor, tarayıcıdan doğrudan çağrılabiliyor
+ * (CORS açık) ve astronomi için kritik olan bulut katmanlarını ayrı veriyor:
  *   - alçak bulut (< 2 km): gökyüzünü tamamen kapatır
  *   - orta bulut (2–6 km): yine kapatır
  *   - yüksek bulut (sirrus, > 6 km): ince bir tül gibi; parlak cisimler görünür ama
  *     sönük galaksiler kaybolur
- * Ayrıca 250 hPa (~10 km) rüzgarı = jet akımı. Jet akımı güçlüyse atmosfer çalkantılı
+ * ayrıca 250 hPa (~10 km) rüzgarı = jet akımı. jet akımı güçlüyse atmosfer çalkantılı
  * olur, yıldızlar titrer ("seeing" kötüleşir) ve gezegen ayrıntısı kaybolur.
  *
- * Hava kalitesi API'sinden aerosol optik derinliği ve toz da alınır (Sahra tozu
- * Akdeniz çevresinde şeffaflığı ciddi düşürür). Bu ikinci istek başarısız olursa sorun değil.
+ * hava kalitesi API'sinden aerosol optik derinliği ve toz da alınır (sahra tozu
+ * akdeniz çevresinde şeffaflığı ciddi düşürür). bu ikinci istek başarısız olursa sorun değil.
  */
 
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
@@ -34,17 +34,17 @@ const FORECAST_VARS = [
 
 const AIR_VARS = ['aerosol_optical_depth', 'dust'];
 
-/** Tahmin kaç gün ileri (bugün dahil). 7 gece + yarın sabah için 9 gün yeterli. */
+/** tahmin kaç gün ileri (bugün dahil). 7 gece + yarın sabah için 9 gün yeterli. */
 export const FORECAST_DAYS = 9;
 
-/** Geçici hatalarda yeniden deneme beklemeleri (ms). Toplam 3 deneme. */
+/** geçici hatalarda yeniden deneme beklemeleri (ms). toplam 3 deneme. */
 const RETRY_DELAYS = [2000, 6000];
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
- * JSON getirir; geçici sunucu hatalarında birkaç kez yeniden dener. Open-Meteo yoğunken
- * bazen HTTP 200 ile "Unexpected error..." gibi düz metin döndürüyor, bu yüzden gövde
+ * JSON getirir; geçici sunucu hatalarında birkaç kez yeniden dener. open-meteo yoğunken
+ * bazen HTTP 200 ile "unexpected error..." gibi düz metin döndürüyor, bu yüzden gövde
  * önce metin olarak okunup sonra ayrıştırılır.
  */
 async function getJson(url, fetchImpl) {
@@ -68,21 +68,21 @@ async function getJson(url, fetchImpl) {
 }
 
 /**
- * Konum için saatlik tahmini getirir.
+ * konum için saatlik tahmini getirir.
  * @param {number} lat
  * @param {number} lon
  * @param {{fetchImpl?: typeof fetch}} [options] testlerde sahte fetch vermek için
  * @returns {Promise<{timezone:string, utcOffsetSeconds:number, elevation:number,
- *                    fetchedAt:Date, hours:Array<object>}>}
+ *                    fetchedAt:date, hours:array<object>}>}
  */
 export async function fetchWeather(lat, lon, { fetchImpl = fetch } = {}) {
   // past_days=1: gece yarısını geçtikten sonra da içinde bulunduğumuz gecenin akşam
-  // saatleri (dün tarihli) veride kalsın; Open-Meteo aksi hâlde bugünün 00:00'ından başlar.
+  // saatleri (dün tarihli) veride kalsın; open-meteo aksi hâlde bugünün 00:00'ından başlar.
   const common = `latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&timezone=auto&timeformat=unixtime&past_days=1`;
   const forecastUrl = `${FORECAST_URL}?${common}&hourly=${FORECAST_VARS.join(',')}&forecast_days=${FORECAST_DAYS}`;
   const airUrl = `${AIR_QUALITY_URL}?${common}&hourly=${AIR_VARS.join(',')}&forecast_days=5`;
 
-  // Hava kalitesi isteği opsiyonel: allSettled ile ana tahmini bekletmeden/bozmadan alınır.
+  // hava kalitesi isteği opsiyonel: allSettled ile ana tahmini bekletmeden/bozmadan alınır.
   const [forecast, air] = await Promise.allSettled([getJson(forecastUrl, fetchImpl), getJson(airUrl, fetchImpl)]);
   if (forecast.status === 'rejected') throw forecast.reason;
 
@@ -90,8 +90,8 @@ export async function fetchWeather(lat, lon, { fetchImpl = fetch } = {}) {
 }
 
 /**
- * Ham API yanıtlarını saatlik kayıt listesine çevirir. (Ayrı fonksiyon: test edilebilir.)
- * Her kayıt: { time: Date, temp, rh, dew, pop, cloud, low, mid, high, visibility, wind, gust, jet, aod, dust }
+ * ham API yanıtlarını saatlik kayıt listesine çevirir. (ayrı fonksiyon: test edilebilir.)
+ * her kayıt: { time: date, temp, rh, dew, pop, cloud, low, mid, high, visibility, wind, gust, jet, aod, dust }
  */
 export function normalizeWeather(forecast, air) {
   const h = forecast.hourly;
@@ -133,10 +133,10 @@ export function normalizeWeather(forecast, air) {
 }
 
 /**
- * Verilen ana en yakın saatlik kaydı döndürür (en fazla 90 dk uzaklıkta).
- * Tahmin aralığının dışındaysa null — o saat için "veri yok" demektir.
+ * verilen ana en yakın saatlik kaydı döndürür (en fazla 90 dk uzaklıkta).
+ * tahmin aralığının dışındaysa null — o saat için "veri yok" demektir.
  *
- * Kayıtlar saat başına göre bir Map'te tutulur: eksik (null) saatler listeden atıldığı
+ * kayıtlar saat başına göre bir map'te tutulur: eksik (null) saatler listeden atıldığı
  * için "ilk kayıttan bu yana kaç saat geçti" diye dizinle bulmak kaymalara yol açar.
  */
 export function weatherAt(weather, date) {

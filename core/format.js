@@ -1,14 +1,14 @@
 /**
- * format.js — Tarih/saat/sayı biçimlendirme ve saat dilimi yardımcıları.
- * Ekrana yazılan biçimler seçili dile göre değişir (i18n.js).
+ * tarih/saat/sayı biçimlendirme ve saat dilimi yardımcıları.
+ * ekrana yazılan biçimler seçili dile göre değişir (i18n.js).
  *
- * Kural: Program içinde bütün anlar UTC tabanlı `Date` nesneleri olarak dolaşır.
- * Ekrana yazarken her zaman GÖZLEM KONUMUNUN saat dilimine (ör. "Europe/Istanbul")
- * çevrilir. Böylece başka şehirde/ülkede olan bir arkadaş da kendi yerel saatini görür,
+ * kural: program içinde bütün anlar UTC tabanlı `Date` nesneleri olarak dolaşır.
+ * ekrana yazarken her zaman gözlem konumunun saat dilimine (ör. "Europe/Istanbul")
+ * çevrilir. böylece başka şehirde/ülkede olan bir arkadaş da kendi yerel saatini görür,
  * e-posta betiği de (GitHub sunucusu UTC'de çalışsa bile) doğru saati yazar.
  *
- * "Gece anahtarı" (nightKey): "2026-10-20" biçiminde, gecenin BAŞLADIĞI akşamın
- * yerel tarihi. 21 Ekim 02:00'deki gözlem, "2026-10-20" gecesine aittir.
+ * "gece anahtarı" (nightKey): "2026-10-20" biçiminde, gecenin başladığı akşamın
+ * yerel tarihi. 21 ekim 02:00'deki gözlem, "2026-10-20" gecesine aittir.
  */
 
 import { getLang, getLocale, t } from './i18n.js';
@@ -27,7 +27,7 @@ function getFormatter(locale, timeZone, options) {
 }
 
 /**
- * Bir anın verilen saat dilimindeki takvim parçalarını döndürür.
+ * bir anın verilen saat dilimindeki takvim parçalarını döndürür.
  * @param {Date} date
  * @param {string} timeZone IANA adı, ör. "Europe/Istanbul"
  * @returns {{year:number, month:number, day:number, hour:number, minute:number, second:number}}
@@ -49,8 +49,8 @@ export function localParts(date, timeZone) {
 }
 
 /**
- * Saat diliminin o andaki UTC farkı (dakika). Berlin için kışın +60, yazın +120.
- * Yaz/kış saati geçişlerini de doğru verir, çünkü tarihe göre hesaplanır.
+ * saat diliminin o andaki UTC farkı (dakika). berlin için kışın +60, yazın +120.
+ * yaz/kış saati geçişlerini de doğru verir, çünkü tarihe göre hesaplanır.
  */
 export function tzOffsetMinutes(timeZone, date) {
   const p = localParts(date, timeZone);
@@ -59,8 +59,8 @@ export function tzOffsetMinutes(timeZone, date) {
 }
 
 /**
- * Yerel "duvar saati"ni (ör. 2026-10-20 12:00, Europe/Istanbul) gerçek UTC ana çevirir.
- * Yaz saati geçiş günlerinde ofset değişebileceği için iki kez düzeltme yapılır.
+ * yerel "duvar saati"ni (ör. 2026-10-20 12:00, Europe/Istanbul) gerçek UTC ana çevirir.
+ * yaz saati geçiş günlerinde ofset değişebileceği için iki kez düzeltme yapılır.
  * @returns {Date}
  */
 export function zonedTimeToUtc({ year, month, day, hour = 0, minute = 0 }, timeZone) {
@@ -74,7 +74,7 @@ export function zonedTimeToUtc({ year, month, day, hour = 0, minute = 0 }, timeZ
 
 const pad2 = (n) => String(n).padStart(2, '0');
 
-/** Bir anın yerel tarih anahtarı: "2026-10-20". */
+/** bir anın yerel tarih anahtarı: "2026-10-20". */
 export function dateKey(date, timeZone) {
   const p = localParts(date, timeZone);
   return `${p.year}-${pad2(p.month)}-${pad2(p.day)}`;
@@ -86,14 +86,14 @@ export function parseDateKey(key) {
   return { year, month, day };
 }
 
-/** Tarih anahtarına gün ekler (takvim aritmetiği, saat diliminden bağımsız). */
+/** tarih anahtarına gün ekler (takvim aritmetiği, saat diliminden bağımsız). */
 export function addDaysToKey(key, days) {
   const { year, month, day } = parseDateKey(key);
   const d = new Date(Date.UTC(year, month - 1, day + days));
   return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}`;
 }
 
-/** İki tarih anahtarı arasındaki gün farkı (b - a). */
+/** iki tarih anahtarı arasındaki gün farkı (b - a). */
 export function daysBetweenKeys(a, b) {
   const pa = parseDateKey(a);
   const pb = parseDateKey(b);
@@ -101,7 +101,7 @@ export function daysBetweenKeys(a, b) {
 }
 
 /**
- * Şu an hangi gecenin içindeyiz? Yerel saat öğleden önceyse gece hâlâ
+ * şu an hangi gecenin içindeyiz? yerel saat öğleden önceyse gece hâlâ
  * dünkü akşam başlayan gecedir (ör. 02:00 → dünün anahtarı).
  */
 export function currentNightKey(now, timeZone) {
@@ -110,13 +110,13 @@ export function currentNightKey(now, timeZone) {
   return p.hour < 12 ? addDaysToKey(today, -1) : today;
 }
 
-/** Gece anahtarının yerel öğle saati (12:00); bütün gece aramaları buradan başlar. */
+/** gece anahtarının yerel öğle saati (12:00); bütün gece aramaları buradan başlar. */
 export function nightNoon(key, timeZone) {
   return zonedTimeToUtc({ ...parseDateKey(key), hour: 12 }, timeZone);
 }
 
 // ---------------------------------------------------------------------------
-// Ekrana yazdırma
+// ekrana yazdırma
 // ---------------------------------------------------------------------------
 
 /** "22:30" */
@@ -126,7 +126,7 @@ export function formatTime(date, timeZone) {
 }
 
 /**
- * Bulunma hâli eki, sayının okunuşunun son kelimesine göre seçilir (ünlü uyumu + sertleşme):
+ * bulunma hâli eki, sayının okunuşunun son kelimesine göre seçilir (ünlü uyumu + sertleşme):
  * sıfır→da, bir→de, iki→de, üç→te, dört→te, beş→te, altı→da, yedi→de, sekiz→de, dokuz→da;
  * on→da, yirmi→de, otuz→da, kırk→ta, elli→de.
  */
@@ -140,8 +140,8 @@ function locativeSuffix(n) {
 }
 
 /**
- * "Saat şu kaçta" ifadesi. Türkçe: "22:30'da", "21:40'ta", "23:00'te" — tam saatlerde saat,
- * diğerlerinde dakika okunur. İngilizce "At 22:30,", Almanca "Um 22:30".
+ * "saat şu kaçta" ifadesi. türkçe: "22:30'da", "21:40'ta", "23:00'te" — tam saatlerde saat,
+ * diğerlerinde dakika okunur. ingilizce "at 22:30,", almanca "um 22:30".
  */
 export function formatTimeAt(date, timeZone) {
   const text = formatTime(date, timeZone);
@@ -150,34 +150,34 @@ export function formatTimeAt(date, timeZone) {
   return `${text}'${locativeSuffix(m === 0 ? h : m)}`;
 }
 
-/** "21 Ekim Çarşamba" / "Wednesday 21 October" */
+/** "21 ekim çarşamba" / "wednesday 21 october" */
 export function formatDate(date, timeZone) {
   return getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'long', weekday: 'long' }).format(date);
 }
 
-/** "21 Ekim 2027" */
+/** "21 ekim 2027" */
 export function formatDateLong(date, timeZone) {
   return getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }
 
-/** "21 Eki" */
+/** "21 eki" */
 export function formatDayMonth(date, timeZone) {
   return getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'short' }).format(date);
 }
 
-/** Takvim yaprağı için gün ve ay ayrı ayrı: { day: "21", month: "Eki" }. */
+/** takvim yaprağı için gün ve ay ayrı ayrı: { day: "21", month: "eki" }. */
 export function dayMonthParts(date, timeZone) {
   const parts = getFormatter(getLocale(), timeZone, { day: 'numeric', month: 'short' }).formatToParts(date);
   const get = (type) => (parts.find((p) => p.type === type) || {}).value || '';
   return { day: get('day'), month: get('month').replace(/\.$/, '') };
 }
 
-/** "Çar" */
+/** "çar" */
 export function formatWeekdayShort(date, timeZone) {
   return getFormatter(getLocale(), timeZone, { weekday: 'short' }).format(date);
 }
 
-/** Gece anahtarını okunur yapar: "20 Ekim Salı gecesi" gibi metinler için. */
+/** gece anahtarını okunur yapar: "20 ekim salı gecesi" gibi metinler için. */
 export function formatNightKey(key, timeZone) {
   return formatDate(nightNoon(key, timeZone), timeZone);
 }
@@ -189,19 +189,19 @@ export function formatDuration(minutes) {
   return t('duration', { h: Math.floor(m / 60), m: m % 60 });
 }
 
-/** Dile uygun ondalık ayırıcıyla sayı: 3.5 → "3,5" (tr, de) ya da "3.5" (en) */
+/** dile uygun ondalık ayırıcıyla sayı: 3.5 → "3,5" (tr, de) ya da "3.5" (en) */
 export function formatNumber(value, maximumFractionDigits = 1) {
   if (value == null || !Number.isFinite(value)) return '—';
   return new Intl.NumberFormat(getLocale(), { maximumFractionDigits }).format(value);
 }
 
-/** Yüzde: 0.42 → "%42" (tr), "42%" (en), "42 %" (de). */
+/** yüzde: 0.42 → "%42" (tr), "42%" (en), "42 %" (de). */
 export function formatPercent(fraction) {
   if (fraction == null || !Number.isFinite(fraction)) return '—';
   return t('percent', { n: Math.round(fraction * 100) });
 }
 
-/** Işık yılı mesafesini okunur yazar: 2500000 → "2,5 milyon ışık yılı" */
+/** ışık yılı mesafesini okunur yazar: 2500000 → "2,5 milyon ışık yılı" */
 export function formatLightYears(ly) {
   if (!ly) return null;
   if (ly >= 1e9) return t('ly.billion', { n: formatNumber(ly / 1e9, 1) });

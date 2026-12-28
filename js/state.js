@@ -1,9 +1,9 @@
 /**
- * state.js — Kullanıcı tercihlerini tarayıcıda (localStorage) saklar.
+ * kullanıcı tercihlerini tarayıcıda (localStorage) saklar.
  *
- * Hesap/sunucu yok: kayıtlı konumlar, ekipman ve görünüm tercihleri yalnızca bu
- * tarayıcıda durur. Arkadaşların siteyi açınca kendi tercihlerini kendi cihazlarında tutar.
- * Gizli sekme gibi durumlarda localStorage kullanılamayabilir; o zaman uygulama
+ * hesap/sunucu yok: kayıtlı konumlar, ekipman ve görünüm tercihleri yalnızca bu
+ * tarayıcıda durur. arkadaşların siteyi açınca kendi tercihlerini kendi cihazlarında tutar.
+ * gizli sekme gibi durumlarda localStorage kullanılamayabilir; o zaman uygulama
  * varsayılanlarla yine çalışır, sadece tercihler hatırlanmaz.
  */
 
@@ -30,8 +30,8 @@ export function loadPrefs() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_PREFS);
     const saved = JSON.parse(raw);
-    // Yeni sürümlerde eklenen alanlar eksik kalmasın diye varsayılanlarla birleştir.
-    // Eski sürümün ntfy alanı artık kullanılmıyor; atılır.
+    // yeni sürümlerde eklenen alanlar eksik kalmasın diye varsayılanlarla birleştir.
+    // eski sürümün ntfy alanı artık kullanılmıyor; atılır.
     const { ntfy, ...notify } = saved.notify || {};
     return {
       ...structuredClone(DEFAULT_PREFS),
@@ -51,11 +51,11 @@ export function savePrefs(prefs) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
   } catch {
-    // Depolama kapalı ya da dolu: sessizce devam et.
+    // depolama kapalı ya da dolu: sessizce devam et.
   }
 }
 
-/** Kısa, benzersiz kimlik (konumlar için). */
+/** kısa, benzersiz kimlik (konumlar için). */
 export function makeId() {
   return Math.random().toString(36).slice(2, 10);
 }

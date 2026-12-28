@@ -1,7 +1,7 @@
 /**
- * settings-sheet.js — Ayarlar: dil, kayıtlı konumlar, ekipman, gözlem saatleri, e-posta.
+ * ayarlar: dil, kayıtlı konumlar, ekipman, gözlem saatleri, e-posta.
  *
- * E-posta aboneliği abonelik sunucusunda (server/Code.gs) tutulur. Abone olurken o anki
+ * E-posta aboneliği abonelik sunucusunda (server/Code.gs) tutulur. abone olurken o anki
  * konum, ekipman ve saat sunucuya gönderilir; onay bağlantısına tıklanınca bu cihaz bir
  * erişim anahtarı (token) alır ve sonraki güncellemeler (hatırlatıcılar dahil) onunla yapılır.
  */
@@ -19,7 +19,7 @@ import { requiredKp, formatRequired } from '../../core/aurora.js';
 const UNTIL_HOURS = [null, 22, 23, 0, 1, 2, 3, 4];
 const AURORA_PREFS = ['eye', 'camera', 'off'];
 
-/** Kutup ışığı tercihi + seçili konum için gereken Kp. */
+/** kutup ışığı tercihi + seçili konum için gereken kp. */
 function auroraField(app) {
   const pref = app.prefs.notify.aurora || 'eye';
   const options = AURORA_PREFS.map((v) => `<option value="${v}"${v === pref ? ' selected' : ''}>${esc(t(`settings.mail.aurora.${v}`))}</option>`).join('');
@@ -32,7 +32,7 @@ function auroraField(app) {
     <p class="hint">${esc(hint)}</p>`;
 }
 
-/** Yalnızca henüz gerçekleşmemiş hatırlatıcılar. */
+/** yalnızca henüz gerçekleşmemiş hatırlatıcılar. */
 export function activeReminders(prefs, now = Date.now()) {
   return prefs.reminders.filter((r) => new Date(r.time).getTime() > now - 12 * 3600e3);
 }
@@ -53,8 +53,8 @@ function mailSection(app, status) {
       <p class="hint">${esc(t('settings.mail.intro'))}</p>
       ${threshold}
       <div class="row-actions start">
-        <button class="btn btn-primary" data-action="mail-update">${esc(t('settings.mail.save'))}</button>
-        <button class="btn btn-ghost" data-action="mail-unsubscribe">${esc(t('settings.mail.unsubscribe'))}</button>
+        <button class="btn" data-action="mail-update">${esc(t('settings.mail.save'))}</button>
+        <button class="btn ghost" data-action="mail-unsubscribe">${esc(t('settings.mail.unsubscribe'))}</button>
       </div>
       ${statusLine}`;
   }
@@ -63,7 +63,7 @@ function mailSection(app, status) {
     <label class="field block"><span>${esc(t('settings.mail.name'))}</span><input type="text" data-input="notify-name" value="${esc(p.notify.name)}" maxlength="30" autocomplete="given-name"></label>
     <label class="field block"><span>${esc(t('settings.mail.email'))}</span><input type="email" data-input="notify-email" value="${esc(p.notify.email)}" autocomplete="email"></label>
     ${threshold}
-    <div class="row-actions start"><button class="btn btn-primary" data-action="mail-subscribe">${ICONS.mail}<span>${esc(t('settings.mail.subscribe'))}</span></button></div>
+    <div class="row-actions start"><button class="btn" data-action="mail-subscribe">${ICONS.mail}<span>${esc(t('settings.mail.subscribe'))}</span></button></div>
     ${statusLine}`;
 }
 
@@ -100,7 +100,7 @@ function view(app, status = '') {
 
     <section class="setting">
       <h3>${esc(t('settings.language'))}</h3>
-      <label class="field block"><span class="sr-only">${esc(t('settings.language'))}</span><select data-input="lang">${languages}</select></label>
+      <label class="field block"><span class="visually-hidden">${esc(t('settings.language'))}</span><select data-input="lang">${languages}</select></label>
     </section>
 
     <section class="setting">
@@ -158,7 +158,7 @@ export function openSettingsSheet(app, { focus = null } = {}) {
     }
   }
 
-  // Ağ isteği sürerken düğmeye tekrar basılmasın.
+  // ağ isteği sürerken düğmeye tekrar basılmasın.
   const busy = async (el, fn) => {
     if (el.disabled) return;
     el.disabled = true;

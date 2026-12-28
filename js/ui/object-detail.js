@@ -1,8 +1,8 @@
 /**
- * object-detail.js — Bir cisme dokununca açılan panel.
- *   1) Nasıl gözlemlerim: ne zaman, hangi yöne, ne kadar yukarı; pusula/kubbe, irtifa grafiği,
+ * bir cisme dokununca açılan panel.
+ *   1) nasıl gözlemlerim: ne zaman, hangi yöne, ne kadar yukarı; pusula/kubbe, irtifa grafiği,
  *      göz merceği, bulma tarifi, kundak ve fotoğraf ipuçları.
- *   2) Bilgi: ne olduğu, uzaklığı, boyutu ve (gezegenlerde) bu geceki canlı değerleri.
+ *   2) bilgi: ne olduğu, uzaklığı, boyutu ve (gezegenlerde) bu geceki canlı değerleri.
  */
 
 import { esc } from './dom.js';
@@ -48,7 +48,7 @@ function liveFacts(details, target) {
  * @param {object} ctx.night
  * @param {object} ctx.equipment
  * @param {Record<string,string>} ctx.conNames
- * @param {object|null} ctx.moonResult Ay'ın sonucu (eğrisi grafikte gösterilir)
+ * @param {object|null} ctx.moonResult Ay'in sonucu (eğrisi grafikte gösterilir)
  * @param {'how'|'info'} ctx.tab
  * @param {Date} ctx.now
  */
@@ -57,7 +57,7 @@ export function renderObjectDetail(r, { night, equipment, conNames, moonResult, 
   const tz = night.timeZone;
   const name = displayName(tg);
 
-  // Pusula için kullanılacak an: gece sürüyorsa ve cisim ufkun üstündeyse "şimdi", yoksa en iyi an.
+  // pusula için kullanılacak an: gece sürüyorsa ve cisim ufkun üstündeyse "şimdi", yoksa en iyi an.
   const useNow = preferNow(r);
   const moment = useNow ? { time: now, ...r.now } : r.best ? { ...r.best } : null;
   const moonThen = moment && tg.body !== 'Moon' ? bodyPosition('Moon', moment.time, night.observer) : null;
@@ -102,7 +102,7 @@ export function renderObjectDetail(r, { night, equipment, conNames, moonResult, 
         <figcaption>${esc(t('detail.chartCaption'))}</figcaption>
       </figure>
     </div>
-    <dl class="facts compact">${times.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <dl class="facts">${times.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${tips.map(([title, text]) => `<div class="tip"><h4>${esc(title)}</h4><p>${esc(text)}</p></div>`).join('')}`;
 
   const facts = [
@@ -121,21 +121,21 @@ export function renderObjectDetail(r, { night, equipment, conNames, moonResult, 
   const infoTab = `
     <p class="info-text">${esc(tg.info || (hasKindInfo ? kindInfo : ''))}</p>
     ${tg.info && hasKindInfo && tg.kind !== 'planet' && tg.kind !== 'moon' ? `<p class="info-text muted">${esc(kindInfo)}</p>` : ''}
-    <dl class="facts compact">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     <p class="fineprint">${esc(t('detail.magNote'))}</p>`;
 
   return `
     <header class="detail-head">
-      <span class="obj-icon big kind-${tg.kind}">${KIND_ICONS[tg.kind] || ''}</span>
+      <span class="obj-icon">${KIND_ICONS[tg.kind] || ''}</span>
       <div>
         <h2 id="sheet-title">${esc(name)}</h2>
         <p class="obj-meta">${esc([tg.name ? tg.code : null, kindLabel(tg.kind)].filter(Boolean).join(' · '))}</p>
       </div>
       <span class="level level-${r.level}">${esc(r.levelLabel)}</span>
     </header>
-    <div class="tabs" role="tablist">
-      <button role="tab" class="tab${tab === 'how' ? ' active' : ''}" aria-selected="${tab === 'how'}" data-action="detail-tab" data-tab="how">${esc(t('detail.tabHow'))}</button>
-      <button role="tab" class="tab${tab === 'info' ? ' active' : ''}" aria-selected="${tab === 'info'}" data-action="detail-tab" data-tab="info">${esc(t('detail.tabInfo'))}</button>
+    <div class="seg tabs" role="tablist">
+      <button role="tab" aria-selected="${tab === 'how'}" data-action="detail-tab" data-tab="how">${esc(t('detail.tabHow'))}</button>
+      <button role="tab" aria-selected="${tab === 'info'}" data-action="detail-tab" data-tab="info">${esc(t('detail.tabInfo'))}</button>
     </div>
     <div class="tab-body">${tab === 'how' ? howTab : infoTab}</div>`;
 }

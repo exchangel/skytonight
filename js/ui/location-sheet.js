@@ -1,7 +1,7 @@
 /**
- * location-sheet.js — Konum seçme paneli.
- *   1) Liste görünümü: şehir arama, "Konumumu bul", kayıtlı konumlar
- *   2) Onay görünümü: seçilen yere ad ver, ışık kirliliğini (Bortle) seç, kaydet/kullan
+ * konum seçme paneli.
+ *   1) liste görünümü: şehir arama, "konumumu bul", kayıtlı konumlar
+ *   2) onay görünümü: seçilen yere ad ver, ışık kirliliğini (bortle) seç, kaydet/kullan
  */
 
 import { esc, delegate } from './dom.js';
@@ -26,7 +26,7 @@ function savedList(prefs) {
 function listView(prefs, status = '') {
   return `
     <h2 id="sheet-title">${esc(t('loc.title'))}</h2>
-    <button class="btn btn-primary wide" data-action="locate">${ICONS.locate}<span>${esc(t('loc.locate'))}</span></button>
+    <button class="btn wide" data-action="locate">${ICONS.locate}<span>${esc(t('loc.locate'))}</span></button>
     <p class="status-line" aria-live="polite">${esc(status)}</p>
     <label class="search">
       ${ICONS.search}
@@ -57,8 +57,8 @@ function confirmView(p) {
       <span>${esc(t('loc.save'))}</span>
     </label>
     <div class="row-actions">
-      <button class="btn btn-ghost" data-action="back">${esc(t('common.back'))}</button>
-      <button class="btn btn-primary" data-action="confirm">${esc(t('loc.use'))}</button>
+      <button class="btn ghost" data-action="back">${esc(t('common.back'))}</button>
+      <button class="btn" data-action="confirm">${esc(t('loc.use'))}</button>
     </div>`;
 }
 
@@ -106,7 +106,7 @@ export function openLocationSheet(app) {
     },
   });
 
-  // Arama: yazmayı bırakınca (350 ms) sorgula; giriş kutusu yeniden çizilmez, odak kaybolmaz.
+  // arama: yazmayı bırakınca (350 ms) sorgula; giriş kutusu yeniden çizilmez, odak kaybolmaz.
   sheet.addEventListener('input', (event) => {
     if (event.target.dataset.input !== 'search') return;
     clearTimeout(searchTimer);
@@ -128,7 +128,7 @@ export function openLocationSheet(app) {
     }, 350);
   });
 
-  // Bortle seçimi değişince açıklamayı güncelle.
+  // bortle seçimi değişince açıklamayı güncelle.
   sheet.addEventListener('change', (event) => {
     if (event.target.dataset.input !== 'bortle') return;
     const hint = sheet.querySelector('[data-bortle-hint]');

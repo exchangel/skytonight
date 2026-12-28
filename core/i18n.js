@@ -1,14 +1,14 @@
 /**
- * i18n.js — Dil seçimi ve çeviri.
+ * dil seçimi ve çeviri.
  *
- * Site ve e-posta betiği aynı sözlükleri kullanır. Dil modül düzeyinde tutulur
+ * site ve e-posta betiği aynı sözlükleri kullanır. dil modül düzeyinde tutulur
  * (setLang): tarayıcıda kullanıcı seçer, e-posta betiğinde her abone için ayrı ayarlanır.
  *
- * Sözlük değerleri ya düz metin ya da parametre alan fonksiyondur. Fonksiyon kullanmamızın
- * sebebi dilbilgisi: Türkçedeki ekler, Almancadaki büyük harfler gibi şeyleri her dil
+ * sözlük değerleri ya düz metin ya da parametre alan fonksiyondur. fonksiyon kullanmamızın
+ * sebebi dilbilgisi: türkçedeki ekler, almancadaki büyük harfler gibi şeyleri her dil
  * kendi içinde çözer.
  *
- * Gök cismi açıklamaları gibi uzun metinler sözlükte değil, data/i18n/<dil>.json
+ * gök cismi açıklamaları gibi uzun metinler sözlükte değil, data/i18n/<dil>.json
  * dosyalarındadır; localizeData() bunları ana veri dosyalarının üstüne yazar.
  */
 
@@ -32,7 +32,7 @@ export function normalizeLang(lang, fallback = 'en') {
   return DICTS[code] ? code : fallback;
 }
 
-/** Tarayıcının dil listesinden ilk desteklenen dili seçer. */
+/** tarayıcının dil listesinden ilk desteklenen dili seçer. */
 export function detectLang(preferred = []) {
   for (const p of preferred) {
     const code = normalizeLang(p, null);
@@ -56,7 +56,7 @@ export function getLocale() {
 }
 
 /**
- * Çeviri. Eksik anahtar önce Türkçeye (kaynak dil), o da yoksa anahtarın kendisine düşer;
+ * çeviri. eksik anahtar önce türkçeye (kaynak dil), o da yoksa anahtarın kendisine düşer;
  * testler üç sözlüğün aynı anahtarlara sahip olduğunu ayrıca denetler.
  */
 export function t(key, params) {
@@ -65,14 +65,14 @@ export function t(key, params) {
   return typeof value === 'function' ? value(params || {}) : value;
 }
 
-/** Sözlük anahtarları (testler için). */
+/** sözlük anahtarları (testler için). */
 export function dictionaryKeys(lang) {
   return Object.keys(DICTS[lang] || {});
 }
 
 /**
- * Veri dosyalarındaki Türkçe metinlerin yerine seçilen dilin metinlerini koyar.
- * Orijinal nesneler değiştirilmez; dil değişince ham veriden yeniden üretilebilir.
+ * veri dosyalarındaki türkçe metinlerin yerine seçilen dilin metinlerini koyar.
+ * orijinal nesneler değiştirilmez; dil değişince ham veriden yeniden üretilebilir.
  *
  * @param {{catalog:object, planets:object, constellations:object, meteorShowers?:Array}} data
  * @param {object|null} overlay data/i18n/<dil>.json (Türkçe için null)

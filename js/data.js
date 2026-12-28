@@ -1,6 +1,6 @@
 /**
- * data.js — Statik veri dosyalarını (katalog, gezegen metinleri, takımyıldızlar,
- * meteor yağmurları) ve seçili dilin çeviri dosyasını yükler. Service worker bunları
+ * statik veri dosyalarını (katalog, gezegen metinleri, takımyıldızlar,
+ * meteor yağmurları) ve seçili dilin çeviri dosyasını yükler. service worker bunları
  * önbelleğe aldığı için ikinci açılıştan itibaren çevrimdışı da çalışır.
  */
 
@@ -12,7 +12,7 @@ async function getJson(path) {
   return res.json();
 }
 
-/** Ham (Türkçe) veri; dil değişince yeniden indirmemek için saklanır. */
+/** ham (türkçe) veri; dil değişince yeniden indirmemek için saklanır. */
 let raw = null;
 const overlays = new Map();
 

@@ -1,6 +1,6 @@
 /**
- * icons.js — Satır içi SVG ikonlar (harici ikon kütüphanesi yok, çevrimdışı çalışır).
- * Hepsi 24×24, `currentColor` ile çizilir; böylece kırmızı gece modunda otomatik kırmızılaşır.
+ * satır içi SVG ikonlar (harici ikon kütüphanesi yok, çevrimdışı çalışır).
+ * hepsi 24×24, `currentColor` ile çizilir; böylece kırmızı gece modunda otomatik kırmızılaşır.
  */
 
 const svg = (body, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
@@ -28,8 +28,8 @@ export const ICONS = {
 };
 
 /**
- * Ay evresi simgesi (emoji yerine). Kuzey yarımküreden görünüş: büyüyen Ay'ın sağı aydınlık.
- * Aydınlık kısım, yarım daire + "terminatör" elipsinden oluşan tek bir yol olarak çizilir.
+ * ay evresi simgesi (emoji yerine). kuzey yarımküreden görünüş: büyüyen ay'in sağı aydınlık.
+ * aydınlık kısım, yarım daire + "terminatör" elipsinden oluşan tek bir yol olarak çizilir.
  * @param {number} phaseAngle 0 = yeni ay, 90 = ilk dördün, 180 = dolunay, 270 = son dördün
  */
 export function moonPhaseIcon(phaseAngle, cls = '') {
@@ -37,7 +37,7 @@ export function moonPhaseIcon(phaseAngle, cls = '') {
   const r = 8;
   const illum = (1 - Math.cos((a * Math.PI) / 180)) / 2; // aydınlık oran 0–1
   const waxing = a < 180;
-  // Terminatör elipsinin yatay yarıçapı: yarım Ay'da 0, hilalde/şişkinde r'ye yaklaşır.
+  // terminatör elipsinin yatay yarıçapı: yarım ay'da 0, hilalde/şişkinde r'ye yaklaşır.
   const rx = Math.abs(1 - 2 * illum) * r;
   const outerSweep = waxing ? 1 : 0; // aydınlık kenar: büyürken sağ, küçülürken sol
   const innerSweep = illum < 0.5 ? (waxing ? 0 : 1) : (waxing ? 1 : 0);
@@ -49,7 +49,7 @@ export function moonPhaseIcon(phaseAngle, cls = '') {
   return `<svg class="icon moon-phase ${cls}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="${r}" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/>${lit}</svg>`;
 }
 
-/** Olay listesindeki simgeler. */
+/** olay listesindeki simgeler. */
 export const EVENT_ICONS = {
   meteor: svg('<path d="M4 4l10 10"/><path d="M8 3.5l7.5 7.5" opacity=".55"/><path d="M3.5 8l7.5 7.5" opacity=".55"/><circle cx="17" cy="17" r="3" fill="currentColor"/>'),
   'eclipse-lunar': svg('<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16a10 10 0 0 0 0-16z" fill="currentColor" stroke="none" opacity=".55"/>'),
@@ -58,7 +58,7 @@ export const EVENT_ICONS = {
   conjunction: svg('<circle cx="9" cy="12" r="3.6"/><circle cx="16.5" cy="10" r="2.2" fill="currentColor" stroke="none"/>'),
 };
 
-/** Gök cismi türlerine özel küçük simgeler. */
+/** gök cismi türlerine özel küçük simgeler. */
 export const KIND_ICONS = {
   moon: svg('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'),
   planet: svg('<circle cx="12" cy="12" r="5"/><path d="M3 15.5c3 2 15-3 18-7.5" />'),

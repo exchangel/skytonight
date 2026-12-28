@@ -1,18 +1,18 @@
-# Bağımlılıklar (sadece notifier + testler için)
+# bağımlılıklar (sadece notifier + testler için)
 node_modules/
 
-# Katalog betiğinin indirdiği ham OpenNGC dosyaları
+# katalog betiğinin indirdiği ham OpenNGC dosyaları
 .cache/
 
-# Yerel ortam / gizli bilgiler — asla commit'leme
+# yerel ortam / gizli bilgiler — asla commit'leme
 .env
 .env.*
 
-# Editör ve işletim sistemi artıkları
+# editör ve işletim sistemi artıkları
 .vscode/
 .DS_Store
 Thumbs.db
 *.log
 
-# E-posta betiğinin kutup ışığı durum dosyası (Actions önbelleğinde tutulur)
+# E-posta betiğinin kutup ışığı durum dosyası (actions önbelleğinde tutulur)
 .aurora-state.json

@@ -1,10 +1,10 @@
 /**
- * charts.js — Detay panelindeki SVG çizimler (kütüphanesiz).
+ * detay panelindeki SVG çizimler (kütüphanesiz).
  *
- *  - skyDome(): Yukarıdan bakılmış gökyüzü kubbesi. Merkez = tam tepe (zenit), kenar = ufuk.
- *    Yukarı = Kuzey, sağ = Doğu (harita gibi, "hangi yöne döneceğim" sorusu için).
- *  - altitudeChart(): Cismin gece boyunca ufuktan yüksekliği; karanlık saatler koyu,
- *    en iyi an işaretli, "şimdi" çizgisi ve (varsa) Ay'ın eğrisi.
+ *  - skyDome(): yukarıdan bakılmış gökyüzü kubbesi. merkez = tam tepe (zenit), kenar = ufuk.
+ *    yukarı = kuzey, sağ = doğu (harita gibi, "hangi yöne döneceğim" sorusu için).
+ *  - altitudeChart(): cismin gece boyunca ufuktan yüksekliği; karanlık saatler koyu,
+ *    en iyi an işaretli, "şimdi" çizgisi ve (varsa) ay'in eğrisi.
  */
 
 import { esc } from './dom.js';
@@ -14,7 +14,7 @@ import { t } from '../../core/i18n.js';
 
 const D2R = Math.PI / 180;
 
-/** Kubbe üzerinde bir (azimut, irtifa) noktasının SVG koordinatı. */
+/** kubbe üzerinde bir (azimut, irtifa) noktasının SVG koordinatı. */
 function domePoint(cx, cy, radius, az, alt) {
   const r = radius * (90 - Math.max(0, alt)) / 90;
   return [cx + r * Math.sin(az * D2R), cy - r * Math.cos(az * D2R)];
@@ -23,7 +23,7 @@ function domePoint(cx, cy, radius, az, alt) {
 /**
  * @param {{az:number, alt:number}} position
  * @param {object} [options]
- * @param {{az:number, alt:number}|null} [options.moon] aynı anda Ay'ın konumu
+ * @param {{az:number, alt:number}|null} [options.moon] aynı anda Ay'in konumu
  */
 export function skyDome(position, { moon = null, label = '' } = {}) {
   const size = 220;
@@ -62,7 +62,7 @@ export function skyDome(position, { moon = null, label = '' } = {}) {
 }
 
 /**
- * Gece boyunca irtifa eğrisi.
+ * gece boyunca irtifa eğrisi.
  * @param {Array<{t:Date, alt:number}>} curve
  * @param {object} night evaluateNight() çıktısı
  * @param {object} [options]
@@ -71,7 +71,8 @@ export function skyDome(position, { moon = null, label = '' } = {}) {
  * @param {Date} [options.now]
  */
 export function altitudeChart(curve, night, { best = null, moonCurve = null, now = new Date() } = {}) {
-  const W = 640;
+  // as wide as the panel, so the labels stay readable on a phone
+  const W = Math.max(280, Math.min(640, document.documentElement.clientWidth - 32));
   const H = 210;
   const pad = { l: 34, r: 12, t: 12, b: 28 };
   const t0 = night.window.sunset.getTime();
@@ -80,10 +81,10 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
   const y = (alt) => pad.t + (1 - Math.max(0, Math.min(90, alt)) / 90) * (H - pad.t - pad.b);
   const tz = night.timeZone;
 
-  // Karanlık bölge (astronomik ya da nautik) koyu bant.
+  // karanlık bölge (astronomik ya da nautik) koyu bant.
   const darkBand = `<rect x="${x(night.window.darkStart)}" y="${pad.t}" width="${x(night.window.darkEnd) - x(night.window.darkStart)}" height="${H - pad.t - pad.b}" class="chart-dark"/>`;
 
-  // "En geç" tercihinden sonrası soluk.
+  // "en geç" tercihinden sonrası soluk.
   const late = night.evalEnd < night.window.sunrise
     ? `<rect x="${x(night.evalEnd)}" y="${pad.t}" width="${x(night.window.sunrise) - x(night.evalEnd)}" height="${H - pad.t - pad.b}" class="chart-late"/>`
     : '';
@@ -92,16 +93,16 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
     <line x1="${pad.l}" x2="${W - pad.r}" y1="${y(a)}" y2="${y(a)}" class="chart-grid${a === 0 ? ' horizon' : ''}"/>
     <text x="${pad.l - 6}" y="${y(a)}" class="chart-axis" text-anchor="end" dominant-baseline="central">${a}°</text>`).join('');
 
-  // İki saatte bir saat etiketi (tam saatlere hizalı).
+  // iki saatte bir (dar ekranda dört) saat etiketi, tam saatlere hizalı.
   const ticks = [];
   for (let t = Math.ceil(t0 / 3600e3) * 3600e3; t <= t1; t += 3600e3) {
     const d = new Date(t);
-    if (Math.round((t - Math.ceil(t0 / 3600e3) * 3600e3) / 3600e3) % 2 !== 0) continue;
+    if (Math.round((t - Math.ceil(t0 / 3600e3) * 3600e3) / 3600e3) % (W < 450 ? 4 : 2) !== 0) continue;
     ticks.push(`<text x="${x(t)}" y="${H - 8}" class="chart-axis" text-anchor="middle">${formatTime(d, tz)}</text>`);
   }
 
   const path = (points, cls) => {
-    // Ufkun altındaki kısımlar çizilmez; çizgi oralarda bölünür.
+    // ufkun altındaki kısımlar çizilmez; çizgi oralarda bölünür.
     let d = '';
     let pen = false;
     for (const p of points) {
@@ -153,7 +154,7 @@ export function altitudeChart(curve, night, { best = null, moonCurve = null, now
   </svg>`;
 }
 
-/** Kartlardaki küçük yön oku: azimuta göre döndürülmüş ok + kısa yön adı. */
+/** kartlardaki küçük yön oku: azimuta göre döndürülmüş ok + kısa yön adı. */
 export function miniCompass(az) {
   return `<span class="mini-compass" title="${esc(compassPoint(az).name)}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M10 3.5 13 12 10 10.5 7 12z" transform="rotate(${Math.round(az)} 10 10)"/></svg></span>`;
 }

@@ -1,8 +1,8 @@
 /**
- * senders.js — E-posta gönderimi (Gmail SMTP).
+ * E-posta gönderimi (gmail SMTP).
  *
- * Normal Gmail şifresi değil, "uygulama şifresi" gerekir (Google hesabında 2 adımlı
- * doğrulama açıkken oluşturulur; README'ye bak). Bağlantı 465 portundan TLS ile kurulur.
+ * normal gmail şifresi değil, "uygulama şifresi" gerekir (google hesabında 2 adımlı
+ * doğrulama açıkken oluşturulur; README'ye bak). bağlantı 465 portundan TLS ile kurulur.
  */
 
 import nodemailer from 'nodemailer';

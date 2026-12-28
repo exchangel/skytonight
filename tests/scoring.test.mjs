@@ -1,10 +1,10 @@
-// Skor motorunun sınır durumları: "mantıklı" kararlar veriyor mu?
+// skor motorunun sınır durumları: "mantıklı" kararlar veriyor mu?
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { hourScores, effectiveCloud, statusFromScore, bestBlock, summarizeNight } from '../core/scoring.js';
 
-/** Kusursuz bir saatlik hava kaydı; testler istediği alanı değiştirir. */
+/** kusursuz bir saatlik hava kaydı; testler istediği alanı değiştirir. */
 const clearHour = (over = {}) => ({
   temp: 12, rh: 55, dew: 3, pop: 0, cloud: 0, low: 0, mid: 0, high: 0,
   visibility: 40000, wind: 5, gust: 8, jet: 40, aod: 0.08, dust: 0, ...over,
@@ -48,7 +48,7 @@ test('Şehir ışığı derin uzay skorunu hafifçe düşürür, gezegeni etkile
   const village = hourScores({ weather: clearHour(), ...dark, bortle: 2 });
   const city = hourScores({ weather: clearHour(), ...dark, bortle: 9 });
   assert.ok(city.deepSky < village.deepSky * 0.8, `${village.deepSky} → ${city.deepSky}`);
-  // Açık, aysız bir gece şehirde de en azından "idare eder" olmalı.
+  // açık, aysız bir gece şehirde de en azından "idare eder" olmalı.
   assert.ok(city.deepSky >= 60, `şehir ${city.deepSky}`);
   assert.equal(city.planet, village.planet);
 });

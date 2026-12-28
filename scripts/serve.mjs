@@ -1,10 +1,10 @@
 /**
- * serve.mjs — Geliştirme için bağımlılıksız küçük statik sunucu.
+ * geliştirme için bağımlılıksız küçük statik sunucu.
  *
- * Neden `python -m http.server` değil? Site onlarca küçük ES modülünü aynı anda ister;
- * Python'un basit sunucusu Windows'ta bu paralel istekleri zaman zaman reddediyor.
+ * neden `python -m http.server` değil? site onlarca küçük ES modülünü aynı anda ister;
+ * python'un basit sunucusu windows'ta bu paralel istekleri zaman zaman reddediyor.
  *
- * Kullanım:  npm run serve        → http://localhost:8000
+ * kullanım:  npm run serve        → http://localhost:8000
  *            PORT=8080 npm run serve
  */
 
@@ -30,7 +30,7 @@ const MIME = {
 
 createServer((req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-  // Kök klasörün dışına çıkmayı (../) engelle.
+  // kök klasörün dışına çıkmayı (../) engelle.
   let file = normalize(join(ROOT, urlPath));
   if (!file.startsWith(ROOT)) {
     res.writeHead(403).end('Yasak');

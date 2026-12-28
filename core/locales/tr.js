@@ -1,13 +1,13 @@
 /**
- * Türkçe (kaynak dil). Yeni bir anahtar önce buraya, sonra en.js ve de.js'e eklenir;
+ * türkçe (kaynak dil). yeni bir anahtar önce buraya, sonra en.js ve de.js'e eklenir;
  * tests/i18n.test.mjs üç sözlüğün aynı anahtarları taşıdığını denetler.
  */
 
 const lower = (s) => s.toLocaleLowerCase('tr-TR');
 
 export default {
-  // --- Biçimler ---------------------------------------------------------------
-  'time.at': ({ time }) => time, // Türkçede ek format.js'de hesaplanır
+  // --- biçimler ---------------------------------------------------------------
+  'time.at': ({ time }) => time, // türkçede ek format.js'de hesaplanır
   duration: ({ h, m }) => (h === 0 ? `${m} dk` : m === 0 ? `${h} sa` : `${h} sa ${m} dk`),
   percent: ({ n }) => `%${n}`,
   ly: ({ n }) => `${n} ışık yılı`,
@@ -16,7 +16,7 @@ export default {
   'unit.mag': ({ mag }) => `${mag} kadir`,
   'unit.millionKm': ({ n }) => `${n} milyon km`,
 
-  // --- Yönler -------------------------------------------------------------------
+  // --- yönler -------------------------------------------------------------------
   compass: [
     { short: 'K', name: 'Kuzey', toward: 'Kuzeye' },
     { short: 'KD', name: 'Kuzeydoğu', toward: 'Kuzeydoğuya' },
@@ -36,7 +36,7 @@ export default {
   'point.instruction': ({ toward, az, alt, fists }) => `${toward} (${az}°) dön, ufkun ${alt}° üstüne bak (≈${fists} yumruk).`,
   'point.overhead': ({ alt, toward }) => `Neredeyse tam tepende (${alt}°) — başını dik yukarı kaldır, hafifçe ${lower(toward)} doğru bak.`,
 
-  // --- Gök cisimleri --------------------------------------------------------------
+  // --- gök cisimleri --------------------------------------------------------------
   'body.Sun': 'Güneş',
   'body.Moon': 'Ay',
   'body.Mercury': 'Merkür',
@@ -86,7 +86,7 @@ export default {
   'cat.star': 'Parlak yıldız',
   'cat.constellation': 'Takımyıldız',
 
-  // --- Skor ---------------------------------------------------------------------
+  // --- skor ---------------------------------------------------------------------
   'status.good': 'Gözlem gecesi',
   'status.ok': 'İdare eder',
   'status.bad': 'Bugün dinlen',
@@ -112,8 +112,8 @@ export default {
   'reason.clear': 'Gökyüzü açık görünüyor.',
   'reason.partly': ({ pct }) => `Parçalı bulut (%${pct}): bulut aralarından gözlem yapılabilir.`,
   'reason.cloudy': ({ pct }) => `Bulutlu (%${pct}).`,
-  'reason.rain': ({ pct }) => `Yağış ihtimali %${pct}; teleskobu dışarıda bırakma.`,
-  'reason.moonBright': ({ pct }) => `Parlak Ay (%${pct}) gecenin çoğunda gökyüzünde: sönük galaksiler zor; Ay'ın kendisi ve gezegenler için sorun yok.`,
+  'reason.rain': ({ pct }) => `Yağış ihtimali %${pct}.`,
+  'reason.moonBright': ({ pct }) => `Parlak Ay (%${pct}) gecenin çoğunda gökyüzünde: sönük galaksiler zor; Ay'in kendisi ve gezegenler için sorun yok.`,
   'reason.moonDark': 'Ay ışığı az; derin uzay için iyi karanlık.',
   'reason.moonPart': ({ pct }) => `Ay (%${pct}) gecenin bir kısmında gökyüzünde; Ay batınca galaksilere geç.`,
   'reason.seeingGood': 'Atmosfer sakin: gezegen ayrıntıları için iyi (tahmini seeing).',
@@ -128,9 +128,9 @@ export default {
   'reason.transparent': 'Hava berrak (şeffaflık iyi).',
   'reason.noAstroDark': 'Bu gece tam astronomik karanlık oluşmuyor.',
   'reason.lightPollution': ({ bortle }) => `Işık kirliliği yüksek (Bortle ${bortle}): Ay, gezegen, çift yıldız ve parlak kümelere odaklan.`,
-  'reason.cold': ({ temp }) => `Soğuk (${temp}°C): sıkı giyin; teleskobu 30 dk önceden dışarı çıkar ki ısısı dengelensin.`,
+  'reason.cold': ({ temp }) => `Soğuk (${temp}°C): teleskobu 30 dk önceden dışarı çıkar ki ısısı dengelensin.`,
 
-  // --- Görünürlük ---------------------------------------------------------------
+  // --- görünürlük ---------------------------------------------------------------
   'bortle.1.name': 'Mükemmel karanlık',
   'bortle.1.hint': 'Samanyolu gölge düşürecek kadar parlak. Türkiye\'de çok nadir.',
   'bortle.2.name': 'Çok karanlık',
@@ -173,7 +173,7 @@ export default {
   'vis.notRising': 'Bu gece (gözlem saatlerinde) ufkun üstüne çıkmıyor.',
   'vis.grazing': 'Ufkun hemen üstünde kalıyor; pratikte görülemez.',
 
-  // --- Ekipman ------------------------------------------------------------------
+  // --- ekipman ------------------------------------------------------------------
   'eq.eye': 'Çıplak göz',
   'eq.eye.short': 'Göz',
   'eq.bino': 'Dürbün 10×50',
@@ -188,13 +188,13 @@ export default {
   'ep.highPower': ({ low, high, barlow }) => `Önce ${low} ile bul ve ortala, sonra ${high} merceğe geç.${barlow ? ` 2× Barlow varsa ${barlow}× denenebilir (yalnızca çok sakin havada).` : ''}`,
   'ep.lowPower': ({ low, high }) => `${low} en iyisi: geniş alan ve parlak görüntü. Küçük ayrıntı için ${high} dene.`,
 
-  // --- Olaylar ------------------------------------------------------------------
+  // --- olaylar ------------------------------------------------------------------
   'ev.moon.0.title': 'Yeni ay',
   'ev.moon.0.text': 'Ay ışığı yok: galaksi ve bulutsular için ayın en karanlık geceleri başlıyor.',
   'ev.moon.1.title': 'İlk dördün',
-  'ev.moon.1.text': 'Ay\'ın yarısı aydınlık: gölge sınırındaki kraterler ve dağlar teleskopta en etkileyici hâlinde.',
+  'ev.moon.1.text': 'Ay\'in yarısı aydınlık: gölge sınırındaki kraterler ve dağlar teleskopta en etkileyici hâlinde.',
   'ev.moon.2.title': 'Dolunay',
-  'ev.moon.2.text': 'Ay en parlak hâlinde: sönük cisimler için kötü dönem. Ay\'ın kendisi düz ve parlak görünür (göz yorar, Ay filtresi işe yarar).',
+  'ev.moon.2.text': 'Ay en parlak hâlinde: sönük cisimler için kötü dönem. Ay\'in kendisi düz ve parlak görünür (göz yorar, Ay filtresi işe yarar).',
   'ev.meteor.title': ({ name }) => `${name} meteor yağmuru zirvesi`,
   'ev.meteor.rate': ({ zhr }) => `İdeal karanlıkta saatte ~${zhr} meteor (şehirde çok daha az).`,
   'ev.meteor.moonLow': ({ pct }) => `Ay ışığı az (%${pct}): koşullar iyi.`,
@@ -232,11 +232,18 @@ export default {
   'ev.conj.sameField': 'Teleskobun düşük büyütmesinde ikisi aynı görüş alanına sığabilir.',
   'ev.conj.eye': 'Çıplak gözle ve dürbünle güzel bir manzara.',
 
-  // --- Genel arayüz ---------------------------------------------------------------
+  // --- genel arayüz ---------------------------------------------------------------
+  'menu.aria': 'Sayfalar',
+  'menu.tonight': 'bu gece',
+  'menu.week': 'hafta',
+  'menu.objects': 'cisimler',
+  'menu.events': 'olaylar',
+  'menu.settings': 'ayarlar',
+  'tonight.back': 'bu geceye dön',
+  'tonight.moreReasons': ({ n }) => `${n} not daha`,
   'meta.title': 'SkyTonight — Bu gece gözlem yapmalı mıyım?',
   'meta.description': 'Konumuna göre bu gecenin gözlem koşulları (bulut, Ay, atmosfer, ışık kirliliği) ve teleskobunla görebileceğin gök cisimleri.',
   'footer.sources': 'Hava: Open-Meteo · Gökyüzü: Astronomy Engine · Katalog: OpenNGC (CC-BY-SA 4.0)',
-  'footer.disclaimer': 'Tahminler kesin değildir; gökyüzüne bir de kendin bak.',
   'common.back': 'Geri',
   'common.close': 'Kapat',
   'common.retry': 'Tekrar dene',
@@ -250,7 +257,7 @@ export default {
   'app.objectNotFound': 'Cisim bulunamadı.',
   'app.reminderRemoved': 'Hatırlatıcı kaldırıldı.',
   'welcome.title': 'Bu gece gözlem yapmalı mısın?',
-  'welcome.text': 'Bulut, nem, rüzgar, atmosfer titreşimi, Ay ve ışık kirliliğini senin için hesaplar; tek bakışta <span class="tone-good">yeşil</span>, <span class="tone-ok">sarı</span> ya da <span class="tone-bad">kırmızı</span> der. Sonra ekipmanınla neyi, ne zaman ve hangi yönde göreceğini gösterir.',
+  'welcome.text': 'Bulunduğun yerdeki bulut, rüzgar, hava, Ay ve ışık kirliliğine bakıp geceye 0 ile 100 arasında bir puan verir. Sonra ekipmanınla neyi, ne zaman ve hangi yönde göreceğini gösterir.',
   'welcome.privacy': 'Konumun yalnızca hesap için kullanılır ve sadece bu tarayıcıda saklanır.',
 
   'tonight.tonight': 'Bu gece',
@@ -276,8 +283,6 @@ export default {
   'tonight.sub.deepSkyHint': 'bulut, Ay ışığı, şeffaflık, ışık kirliliği',
   'tonight.sub.photo': 'Telefonla fotoğraf',
   'tonight.sub.photoHint': 'Ay/gezegen, göz merceğinden çekim',
-  'tonight.darkTotal': ({ dur }) => `Toplam astronomik karanlık: ${dur}`,
-  'tonight.darkTotalNautical': ({ dur }) => `Toplam nautik karanlık: ${dur}`,
 
   'timeline.heading': 'Saat saat',
   'timeline.good': 'iyi',
@@ -296,7 +301,7 @@ export default {
   'week.noneGood': 'Önümüzdeki günlerde belirgin iyi bir gece görünmüyor.',
   'week.aria': 'Gece seç',
   'week.moonTitle': ({ pct }) => `Ay ${pct}`,
-  'week.lowConfidence': 'Soluk kartlar 3+ gün sonrası: tahmin güveni düşük.',
+  'week.lowConfidence': '3 gün ve sonrası için bulut tahmini değişebilir.',
 
   'picks.heading': 'Bu gece bak',
   'picks.note': ({ eq }) => `${eq} için en iyi hedefler`,
@@ -413,7 +418,7 @@ export default {
   'settings.hours': 'Gözlem saatlerim',
   'settings.until': 'En geç saat kaça kadar gözlem yaparsın?',
   'settings.untilMorning': 'Sabaha kadar',
-  'settings.untilHint': 'Skor ve "en iyi saat" bu saate kadar hesaplanır; sabah 5\'teki harika bir pencere seni uyandırmasın.',
+  'settings.untilHint': 'Skor ve "en iyi saat" bu saate kadar hesaplanır.',
   'settings.mail.title': 'E-posta',
   'settings.mail.name': 'Adın',
   'settings.mail.defaultName': 'Ben',
@@ -457,7 +462,7 @@ export default {
   'mail.footer': ({ threshold }) => `SkyTonight · eşik ${threshold}/100`,
   'mail.unsubscribe': 'Aboneliği bitir',
 
-  // --- Kutup ışığı (Kp) --------------------------------------------------------
+  // --- kutup ışığı (kp) --------------------------------------------------------
   'aurora.title': 'Kutup ışığı',
   'aurora.need': ({ kp }) => `Kp ≥ ${kp}`,
   'aurora.needAny': 'her Kp değerinde',

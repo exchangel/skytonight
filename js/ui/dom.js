@@ -1,7 +1,7 @@
 /**
- * dom.js — Arayüz için küçük yardımcılar.
+ * arayüz için küçük yardımcılar.
  *
- * Arayüz, çerçeve (React vb.) kullanmadan şablon metinleriyle çizilir. Dışarıdan gelen
+ * arayüz, çerçeve (react vb.) kullanmadan şablon metinleriyle çizilir. dışarıdan gelen
  * her metin (şehir adları, kullanıcı girdileri) `esc()` ile kaçırılır; böylece bir şehir
  * adına gizlenmiş HTML/JS sayfada çalışamaz (XSS koruması).
  */
@@ -17,7 +17,7 @@ export function esc(value) {
 /** document.querySelector kısayolu. */
 export const $ = (selector, root = document) => root.querySelector(selector);
 
-/** Bir kapsayıcının içeriğini HTML metniyle değiştirir. */
+/** bir kapsayıcının içeriğini HTML metniyle değiştirir. */
 export function setHtml(el, html) {
   if (el) el.innerHTML = html;
 }
@@ -36,10 +36,10 @@ export function delegate(root, eventName, handlers) {
   });
 }
 
-/** Durum (good/ok/bad/none) → CSS sınıfı ve kısa sembol (renk körü dostu). */
+/** durum (good/ok/bad/none) → CSS sınıfı ve kısa sembol (renk körü dostu). */
 export const STATUS_SYMBOL = { good: '✓', ok: '~', bad: '✕', none: '?' };
 
-/** Basit "tost" bildirimi (ör. "Kopyalandı"). */
+/** basit "tost" bildirimi (ör. "kopyalandı"). */
 export function toast(message) {
   let el = document.getElementById('toast');
   if (!el) {

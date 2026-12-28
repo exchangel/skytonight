@@ -3,27 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SkyTonight</title>
+  <title>skytonight</title>
   <meta name="description" content="Konumuna göre bu gecenin gözlem koşulları (bulut, Ay, atmosfer, ışık kirliliği) ve teleskobunla görebileceğin gök cisimleri.">
-  <meta name="theme-color" content="#15161d">
-
-  <!-- iPhone'da "Ana Ekrana Ekle" ile uygulama gibi açılması için -->
+  <meta name="theme-color" content="#161c18">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="SkyTonight">
-  <!-- Logo yok: tarayıcı varsayılan simgeyi göstermesin diye boş bir favicon. -->
-  <link rel="icon" href="data:,">
+  <meta name="apple-mobile-web-app-title" content="skytonight">
+  <link rel="icon" href="css/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="css/icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
 
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
 
   <!--
-    Import map: core/ modülleri 'astronomy-engine' adıyla içe aktarır.
-    Tarayıcıda bu ad jsDelivr'daki sabit sürüme, Node'da (e-posta betiği) npm paketine çözülür.
-    Böylece aynı kod iki ortamda da değişmeden çalışır.
+    import map: core/ modülleri 'astronomy-engine' adıyla içe aktarır.
+    tarayıcıda bu ad jsDelivr'daki sabit sürüme, node'da (e-posta betiği) npm paketine çözülür.
+    böylece aynı kod iki ortamda da değişmeden çalışır.
   -->
   <script type="importmap">
     {
@@ -34,37 +32,59 @@
   </script>
   <script type="module" src="js/app.js"></script>
 </head>
-<body>
+<body data-page="tonight">
   <div class="progress" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="./">SkyTonight</a>
+  <header class="top">
+    <a class="logo" href="#tonight">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="25"/><path d="M36 16A17 17 0 1 0 48 38A14 14 0 0 1 36 16Z"/></svg>
+      skytonight
+    </a>
     <button class="location-btn" id="location-label" data-action="open-location" data-i18n-label="loc.choose" aria-label="Konum seç"></button>
-    <div class="topbar-actions">
-      <button class="icon-btn" data-action="toggle-red" aria-pressed="false" data-i18n-label="app.redMode" title="Kırmızı gece modu" aria-label="Kırmızı gece modu">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
-      </button>
-      <button class="icon-btn" data-action="open-settings" data-i18n-label="settings.title" title="Ayarlar" aria-label="Ayarlar">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-      </button>
+    <button class="icon-btn" data-action="toggle-red" aria-pressed="false" data-i18n-label="app.redMode" title="Kırmızı gece modu" aria-label="Kırmızı gece modu">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+    </button>
+    <div class="menu-bar">
+      <nav class="menu" data-i18n-label="menu.aria">
+        <a href="#tonight" data-menu="tonight">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5A6.5 6.5 0 0 0 19.5 14.5Z"/></svg>
+          <span data-i18n="menu.tonight"></span>
+        </a>
+        <a href="#week" data-menu="week">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10H20.5M8 3V6.5M16 3V6.5"/></svg>
+          <span data-i18n="menu.week"></span>
+        </a>
+        <a href="#objects" data-menu="objects">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M7.8 14.8C4.6 17 2.8 18.2 3.3 19C4 20.2 9.4 17.6 14.2 14.2S21.400 6.200 20.700 5C20.200 4.200 18.200 4.900 15 6.900"/></svg>
+          <span data-i18n="menu.objects"></span>
+        </a>
+        <a href="#events" data-menu="events">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L13.900 10.100L20.500 12L13.900 13.900L12 20.500L10.100 13.900L3.500 12L10.100 10.100Z"/></svg>
+          <span data-i18n="menu.events"></span>
+        </a>
+        <button data-action="open-settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H13M17 7H20M15 5V9M4 17H7M11 17H20M9 15V19"/></svg>
+          <span data-i18n="menu.settings"></span>
+        </button>
+      </nav>
     </div>
+    <span class="version">sn 1.0</span>
   </header>
 
-  <main class="page">
+  <main>
     <div id="banner"></div>
     <section id="tonight" aria-live="polite">
       <article class="card skeleton" data-i18n-label="app.loading" aria-label="Yükleniyor"><div class="sk-line w40"></div><div class="sk-line w70"></div><div class="sk-line w55"></div></article>
     </section>
-    <section id="timeline" class="section"></section>
-    <section id="week" class="section"></section>
-    <section id="picks" class="section"></section>
-    <section id="objects" class="section"></section>
-    <section id="events" class="section"></section>
+    <section id="timeline"></section>
+    <section id="week"></section>
+    <section id="picks"></section>
+    <section id="objects"></section>
+    <section id="events"></section>
   </main>
 
   <footer class="footer">
     <p data-i18n="footer.sources">Hava: Open-Meteo · Gökyüzü: Astronomy Engine · Katalog: OpenNGC (CC-BY-SA 4.0)</p>
-    <p data-i18n="footer.disclaimer">Tahminler kesin değildir; gökyüzüne bir de kendin bak.</p>
   </footer>
 
   <div id="sheet-root" class="sheet-root"></div>

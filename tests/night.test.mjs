@@ -1,4 +1,4 @@
-// Uçtan uca: bir gecenin değerlendirmesi, hedef listesi ve olaylar (sahte hava verisiyle).
+// uçtan uca: bir gecenin değerlendirmesi, hedef listesi ve olaylar (sahte hava verisiyle).
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,7 +36,7 @@ test('Açık bir gecede durum yeşil ve gerekçeler var', () => {
   assert.equal(night.status, 'good');
   assert.ok(night.planet.score >= 70);
   assert.ok(night.reasons.length >= 3);
-  // 20 Ekim 2026: Ay %70 civarı ve akşam gökyüzünde → derin uzay gezegenlerden kötü olmalı.
+  // 20 ekim 2026: ay %70 civarı ve akşam gökyüzünde → derin uzay gezegenlerden kötü olmalı.
   assert.ok(night.deepSky.score < night.planet.score);
 });
 
@@ -63,7 +63,7 @@ test('Hedef listesi: Satürn ve Ay kolay, M31 görünür, Omega Centauri İstanb
   assert.notEqual(byId.M31.level, 'invisible');
   assert.equal(byId.NGC5139.level, 'invisible');
   assert.ok(byId['planet:Saturn'].now, 'gece içindeki "şimdi" konumu hesaplanmalı');
-  // 2026 sonbaharında Satürn, Balıklar–Balina sınırında (IAU sınırlarına göre Balina).
+  // 2026 sonbaharında satürn, balıklar–balina sınırında (IAU sınırlarına göre balina).
   assert.ok(['Psc', 'Cet'].includes(byId['planet:Saturn'].constellation));
 
   const picks = topPicks(results);

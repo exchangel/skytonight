@@ -1,21 +1,21 @@
 /**
- * equipment.js — Gözlem ekipmanı ön ayarları ve optik hesaplar.
+ * gözlem ekipmanı ön ayarları ve optik hesaplar.
  *
- * Temel formüller:
- *  - Büyütme            = teleskop odak uzunluğu / göz merceği odak uzunluğu
- *  - Gerçek görüş alanı = mercek görünür alanı (AFOV) / büyütme
- *  - Çıkış göz bebeği   = açıklık / büyütme (mm)
- *  - Dawes limiti       = 116 / açıklık(mm)  [yay saniyesi] → ayırabileceği en yakın çift yıldız
- *  - Maks. faydalı büyütme ≈ 2 × açıklık(mm)  (pratikte atmosfer çoğu gece 150×'i sınırlar)
- *  - Limit kadir kazancı ≈ 5·log10(D / 7mm)  (göz bebeği ~7 mm'ye göre topladığı ışık)
+ * temel formüller:
+ *  - büyütme            = teleskop odak uzunluğu / göz merceği odak uzunluğu
+ *  - gerçek görüş alanı = mercek görünür alanı (AFOV) / büyütme
+ *  - çıkış göz bebeği   = açıklık / büyütme (mm)
+ *  - dawes limiti       = 116 / açıklık(mm)  [yay saniyesi] → ayırabileceği en yakın çift yıldız
+ *  - maks. faydalı büyütme ≈ 2 × açıklık(mm)  (pratikte atmosfer çoğu gece 150×'i sınırlar)
+ *  - limit kadir kazancı ≈ 5·log10(D / 7mm)  (göz bebeği ~7 mm'ye göre topladığı ışık)
  */
 
 import { t } from './i18n.js';
 import { formatNumber } from './format.js';
 
 /**
- * Hazır ekipmanlar. `omegon130` varsayılandır (yaygın bir başlangıç teleskobu).
- * `name` bir getter: seçili dile göre okunur ("Çıplak göz" / "Naked eye").
+ * hazır ekipmanlar. `omegon130` varsayılandır (yaygın bir başlangıç teleskobu).
+ * `name` bir getter: seçili dile göre okunur ("çıplak göz" / "naked eye").
  */
 export const EQUIPMENT_PRESETS = [
   {
@@ -66,11 +66,11 @@ export const EQUIPMENT_PRESETS = [
 
 export const DEFAULT_EQUIPMENT_ID = 'omegon130';
 
-/** Set merceklerinin çoğu Plössl/Kellner türüdür: görünür alan ~52°. */
+/** set merceklerinin çoğu plössl/kellner türüdür: görünür alan ~52°. */
 export const EYEPIECE_AFOV = 52;
 
 /**
- * Kimliğe göre ekipmanı bulur. 'custom' için kullanıcı ayarlarındaki değerler kullanılır.
+ * kimliğe göre ekipmanı bulur. 'custom' için kullanıcı ayarlarındaki değerler kullanılır.
  * @param {string} id
  * @param {{aperture:number, focalLength:number, eyepieces:number[]}} [custom]
  */
@@ -94,8 +94,8 @@ export function isTelescope(eq) {
 }
 
 /**
- * Çıplak göze göre kaç kadir daha sönük yıldız gösterebilir?
- * Ayna/mercek kayıpları ve Newton'daki ikincil ayna gölgesi için küçük bir düşüş uygulanır.
+ * çıplak göze göre kaç kadir daha sönük yıldız gösterebilir?
+ * ayna/mercek kayıpları ve newton'daki ikincil ayna gölgesi için küçük bir düşüş uygulanır.
  */
 export function limitingMagnitudeGain(eq) {
   if (eq.kind === 'eye') return 0;
@@ -104,7 +104,7 @@ export function limitingMagnitudeGain(eq) {
 }
 
 /**
- * Ayırma gücü (yay saniyesi). Çıplak göz için ~60" (keskin göz). Dürbünde büyütme düşük
+ * ayırma gücü (yay saniyesi). çıplak göz için ~60" (keskin göz). dürbünde büyütme düşük
  * olduğundan pratik sınır göz/büyütme ile belirlenir.
  */
 export function resolutionLimitArcsec(eq) {
@@ -118,7 +118,7 @@ export function maxUsefulMagnification(eq) {
 }
 
 /**
- * Teleskobun her göz merceğiyle verdiği görüntü.
+ * teleskobun her göz merceğiyle verdiği görüntü.
  * @returns {Array<{eyepiece:number, magnification:number, fovDeg:number, exitPupil:number}>}
  *          düşük büyütmeden yükseğe sıralı
  */
@@ -140,7 +140,7 @@ export function eyepieceViews(eq) {
 const HIGH_POWER_KINDS = new Set(['planet', 'moon', 'double', 'planetary']);
 
 /**
- * Cisim için göz merceği önerisi metni üretir.
+ * cisim için göz merceği önerisi metni üretir.
  * @param {object} eq ekipman
  * @param {{kind:string, size?:number[]}} target  size: [büyük eksen, küçük eksen] yay dakikası
  * @returns {{text:string, fits:boolean}|null}

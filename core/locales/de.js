@@ -1,9 +1,9 @@
-/** Deutsch. Schlüssel wie in tr.js (Ausgangssprache). Anrede: du. */
+/** deutsch. schlüssel wie in tr.js (ausgangssprache). anrede: du. */
 
 const NBSP = ' ';
 
 export default {
-  // --- Formate --------------------------------------------------------------------
+  // --- formate --------------------------------------------------------------------
   'time.at': ({ time }) => `Um ${time}:`,
   duration: ({ h, m }) => (h === 0 ? `${m}${NBSP}Min.` : m === 0 ? `${h}${NBSP}Std.` : `${h}${NBSP}Std. ${m}${NBSP}Min.`),
   percent: ({ n }) => `${n}${NBSP}%`,
@@ -13,7 +13,7 @@ export default {
   'unit.mag': ({ mag }) => `${mag}${NBSP}mag`,
   'unit.millionKm': ({ n }) => `${n} Millionen km`,
 
-  // --- Himmelsrichtungen ----------------------------------------------------------
+  // --- himmelsrichtungen ----------------------------------------------------------
   compass: [
     { short: 'N', name: 'Norden', toward: 'nach Norden' },
     { short: 'NO', name: 'Nordosten', toward: 'nach Nordosten' },
@@ -33,7 +33,7 @@ export default {
   'point.instruction': ({ toward, az, alt, fists }) => `Dreh dich ${toward} (${az}°) und schau ${alt}° über den Horizont (≈${fists} Fäuste).`,
   'point.overhead': ({ alt, toward }) => `Es steht fast genau im Zenit (${alt}°) – leg den Kopf in den Nacken und schau leicht ${toward}.`,
 
-  // --- Himmelskörper --------------------------------------------------------------
+  // --- himmelskörper --------------------------------------------------------------
   'body.Sun': 'Sonne',
   'body.Moon': 'Mond',
   'body.Mercury': 'Merkur',
@@ -83,7 +83,7 @@ export default {
   'cat.star': 'Helle Sterne',
   'cat.constellation': 'Sternbilder',
 
-  // --- Bewertung --------------------------------------------------------------------
+  // --- bewertung --------------------------------------------------------------------
   'status.good': 'Beobachtungsnacht',
   'status.ok': 'Geht so',
   'status.bad': 'Heute Pause',
@@ -109,7 +109,7 @@ export default {
   'reason.clear': 'Der Himmel sieht klar aus.',
   'reason.partly': ({ pct }) => `Teils bewölkt (${pct}${NBSP}%): zwischen den Wolken kann man beobachten.`,
   'reason.cloudy': ({ pct }) => `Bewölkt (${pct}${NBSP}%).`,
-  'reason.rain': ({ pct }) => `Regenwahrscheinlichkeit ${pct}${NBSP}%: lass das Teleskop nicht draußen stehen.`,
+  'reason.rain': ({ pct }) => `Regenwahrscheinlichkeit ${pct}${NBSP}%.`,
   'reason.moonBright': ({ pct }) => `Ein heller Mond (${pct}${NBSP}%) steht fast die ganze Nacht am Himmel: schwache Galaxien werden schwierig, für den Mond selbst und die Planeten kein Problem.`,
   'reason.moonDark': 'Wenig Mondlicht; schön dunkel für Deep Sky.',
   'reason.moonPart': ({ pct }) => `Der Mond (${pct}${NBSP}%) steht einen Teil der Nacht am Himmel; wechsle zu Galaxien, sobald er untergeht.`,
@@ -125,9 +125,9 @@ export default {
   'reason.transparent': 'Klare, transparente Luft.',
   'reason.noAstroDark': 'Heute Nacht wird es nicht ganz (astronomisch) dunkel.',
   'reason.lightPollution': ({ bortle }) => `Starke Lichtverschmutzung (Bortle ${bortle}): konzentrier dich auf Mond, Planeten, Doppelsterne und helle Sternhaufen.`,
-  'reason.cold': ({ temp }) => `Kalt (${temp}${NBSP}°C): zieh dich warm an und stell das Teleskop 30 Minuten vorher raus, damit es auskühlt.`,
+  'reason.cold': ({ temp }) => `Kalt (${temp}${NBSP}°C): stell das Teleskop 30 Minuten vorher raus, damit es auskühlt.`,
 
-  // --- Sichtbarkeit -----------------------------------------------------------------
+  // --- sichtbarkeit -----------------------------------------------------------------
   'bortle.1.name': 'Exzellenter Dunkelhimmel',
   'bortle.1.hint': 'Die Milchstraße ist so hell, dass sie Schatten wirft. Sehr selten.',
   'bortle.2.name': 'Sehr dunkler Himmel',
@@ -170,7 +170,7 @@ export default {
   'vis.notRising': 'Steigt heute Nacht (in deinen Beobachtungsstunden) nicht über den Horizont.',
   'vis.grazing': 'Bleibt knapp über dem Horizont; praktisch nicht zu sehen.',
 
-  // --- Ausrüstung ---------------------------------------------------------------------
+  // --- ausrüstung ---------------------------------------------------------------------
   'eq.eye': 'Bloßes Auge',
   'eq.eye.short': 'Auge',
   'eq.bino': 'Fernglas 10×50',
@@ -185,7 +185,7 @@ export default {
   'ep.highPower': ({ low, high, barlow }) => `Erst mit dem ${low} finden und mittig einstellen, dann zum ${high} wechseln.${barlow ? ` Mit einer 2×-Barlowlinse kannst du ${barlow}× versuchen (nur bei sehr ruhiger Luft).` : ''}`,
   'ep.lowPower': ({ low, high }) => `Am besten das ${low}: großes Feld und helles Bild. Für feine Details das ${high} probieren.`,
 
-  // --- Ereignisse ----------------------------------------------------------------------
+  // --- ereignisse ----------------------------------------------------------------------
   'ev.moon.0.title': 'Neumond',
   'ev.moon.0.text': 'Kein Mondlicht: die dunkelsten Nächte des Monats für Galaxien und Nebel beginnen.',
   'ev.moon.1.title': 'Erstes Viertel',
@@ -229,11 +229,18 @@ export default {
   'ev.conj.sameField': 'Bei kleiner Vergrößerung passen beide ins selbe Gesichtsfeld.',
   'ev.conj.eye': 'Ein schöner Anblick mit bloßem Auge und im Fernglas.',
 
-  // --- Allgemeine Oberfläche -------------------------------------------------------------
+  // --- allgemeine oberfläche -------------------------------------------------------------
+  'menu.aria': 'Seiten',
+  'menu.tonight': 'heute',
+  'menu.week': 'woche',
+  'menu.objects': 'objekte',
+  'menu.events': 'termine',
+  'menu.settings': 'optionen',
+  'tonight.back': 'zurück zu heute',
+  'tonight.moreReasons': ({ n }) => `${n} weitere ${n === 1 ? 'Notiz' : 'Notizen'}`,
   'meta.title': 'SkyTonight — lohnt sich das Beobachten heute Nacht?',
   'meta.description': 'Die Beobachtungsbedingungen der Nacht für deinen Standort (Wolken, Mond, Seeing, Lichtverschmutzung) und was du mit deinem Teleskop sehen kannst.',
   'footer.sources': 'Wetter: Open-Meteo · Himmel: Astronomy Engine · Katalog: OpenNGC (CC-BY-SA 4.0)',
-  'footer.disclaimer': 'Vorhersagen sind nie sicher; wirf auch selbst einen Blick nach oben.',
   'common.back': 'Zurück',
   'common.close': 'Schließen',
   'common.retry': 'Erneut versuchen',
@@ -247,7 +254,7 @@ export default {
   'app.objectNotFound': 'Objekt nicht gefunden.',
   'app.reminderRemoved': 'Erinnerung entfernt.',
   'welcome.title': 'Lohnt sich das Beobachten heute Nacht?',
-  'welcome.text': 'SkyTonight berechnet für dich Wolken, Feuchte, Wind, Seeing, Mond und Lichtverschmutzung und zeigt auf einen Blick <span class="tone-good">Grün</span>, <span class="tone-ok">Gelb</span> oder <span class="tone-bad">Rot</span>. Danach siehst du, was du mit deiner Ausrüstung wann und in welcher Richtung beobachten kannst.',
+  'welcome.text': 'Aus Wolken, Wind, Luft, Mond und Lichtverschmutzung an deinem Ort wird eine Note von 0 bis 100 für die Nacht. Danach siehst du, was du mit deiner Ausrüstung wann und in welcher Richtung beobachten kannst.',
   'welcome.privacy': 'Dein Standort wird nur für die Berechnung verwendet und nur in diesem Browser gespeichert.',
 
   'tonight.tonight': 'Heute Nacht',
@@ -273,8 +280,6 @@ export default {
   'tonight.sub.deepSkyHint': 'Wolken, Mondlicht, Transparenz, Lichtverschmutzung',
   'tonight.sub.photo': 'Handyfotos',
   'tonight.sub.photoHint': 'Mond/Planeten, durchs Okular fotografiert',
-  'tonight.darkTotal': ({ dur }) => `Astronomische Dunkelheit insgesamt: ${dur}`,
-  'tonight.darkTotalNautical': ({ dur }) => `Nautische Dunkelheit insgesamt: ${dur}`,
 
   'timeline.heading': 'Stunde für Stunde',
   'timeline.good': 'gut',
@@ -293,7 +298,7 @@ export default {
   'week.noneGood': 'In den nächsten Tagen ist keine klar gute Nacht in Sicht.',
   'week.aria': 'Nacht wählen',
   'week.moonTitle': ({ pct }) => `Mond ${pct}`,
-  'week.lowConfidence': 'Blasse Karten liegen 3+ Tage voraus: unsichere Vorhersage.',
+  'week.lowConfidence': 'Ab 3 Tagen im Voraus können sich die Wolken noch ändern.',
 
   'picks.heading': 'Heute Nacht anschauen',
   'picks.note': ({ eq }) => `Die besten Ziele für ${eq}`,
@@ -410,7 +415,7 @@ export default {
   'settings.hours': 'Meine Beobachtungszeit',
   'settings.until': 'Bis wann beobachtest du normalerweise?',
   'settings.untilMorning': 'Bis zum Morgen',
-  'settings.untilHint': 'Wert und „beste Stunden“ zählen nur bis zu dieser Uhrzeit; ein tolles Fenster um 5 Uhr morgens soll dich nicht wecken.',
+  'settings.untilHint': 'Wert und „beste Stunden“ zählen nur bis zu dieser Uhrzeit.',
   'settings.mail.title': 'E-Mail',
   'settings.mail.name': 'Dein Name',
   'settings.mail.defaultName': 'Ich',
@@ -424,7 +429,7 @@ export default {
   'settings.aboutSources': 'Wetter: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Himmelsberechnung: <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> · Katalog: <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> (CC-BY-SA 4.0) · Ortsnamen: BigDataCloud, Open-Meteo Geocoding.',
   'settings.privacy': 'Deine Einstellungen werden nur in diesem Browser gespeichert.',
 
-  // --- E-Mail -----------------------------------------------------------------------------
+  // --- E-mail -----------------------------------------------------------------------------
   'mail.subjectGreat': ({ score }) => `Heute ist Beobachtungsnacht (${score}/100)`,
   'mail.subjectEvent': ({ event, score }) => `Heute Nacht: ${event} (${score}/100)`,
   'mail.subjectReminder': ({ event, score }) => `Erinnerung: ${event} · heute Nacht ${score}/100`,
@@ -454,7 +459,7 @@ export default {
   'mail.footer': ({ threshold }) => `SkyTonight · Schwelle ${threshold}/100`,
   'mail.unsubscribe': 'Abbestellen',
 
-  // --- Polarlicht (Kp) ----------------------------------------------------------
+  // --- polarlicht (kp) ----------------------------------------------------------
   'aurora.title': 'Polarlicht',
   'aurora.need': ({ kp }) => `Kp ≥ ${kp}`,
   'aurora.needAny': 'bei jedem Kp',

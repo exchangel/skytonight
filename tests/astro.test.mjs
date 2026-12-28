@@ -1,6 +1,6 @@
-// Astronomi hesaplarını bağımsız kaynaklarla karşılaştırır.
-// Referanslar:
-//  - NASA JPL Horizons (ssd.jpl.nasa.gov), gözlemci İstanbul 41.01K 28.97D, 40 m,
+// astronomi hesaplarını bağımsız kaynaklarla karşılaştırır.
+// referanslar:
+//  - NASA JPL horizons (ssd.jpl.nasa.gov), gözlemci istanbul 41.01K 28.97D, 40 m,
 //    kırılma dahil görünür azimut/irtifa, 2026-10-20 20:00 UTC.
 //  - USNO (aa.usno.navy.mil) aynı konum, 2026-10-20: gün batımı 18:16, sivil alacakaranlık sonu 18:44.
 

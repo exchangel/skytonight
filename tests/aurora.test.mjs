@@ -1,4 +1,4 @@
-// Kutup ışığı: jeomanyetik enlem, gereken Kp, NOAA verisinin okunması ve gece değerlendirmesi.
+// kutup ışığı: jeomanyetik enlem, gereken kp, NOAA verisinin okunması ve gece değerlendirmesi.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -96,7 +96,7 @@ const series = (kps) => kps.map((kp, i) => ({
 test('Gece değerlendirmesi: yalnızca karanlık saatlerdeki Kp sayılır', () => {
   const sub = { name: 'T', place: 'Berlin', ...BERLIN, bortle: 4 };
   const night = evaluateNight({ key: '2026-11-29', location: sub, timeZone: 'Europe/Berlin', weather: { ...weather, timezone: 'Europe/Berlin' }, bortle: 4 });
-  // 29 Kasım 12:00–15:00 UTC (gündüz) Kp 8, gece boyunca Kp 6.67.
+  // 29 kasım 12:00–15:00 UTC (gündüz) kp 8, gece boyunca kp 6.67.
   const kps = new Array(24).fill(1);
   kps[4] = 8;
   kps[7] = 6.67;
@@ -127,7 +127,7 @@ test('Akşam kontrolü: Kp abonenin seviyesine yaklaşmıyorsa hava tahmini çek
   const s = series(new Array(24).fill(3));
   const sub = { ...BERLIN, email: 'a@b.c' };
   assert.equal(auroraPossibleSoon(sub, s, now), false);
-  s[8].kp = 5; // 24:00–03:00 UTC: Berlin için fotoğraf seviyesi, göz değil
+  s[8].kp = 5; // 24:00–03:00 UTC: berlin için fotoğraf seviyesi, göz değil
   assert.equal(auroraPossibleSoon(sub, s, now), false);
   assert.equal(auroraPossibleSoon({ ...sub, aurora: 'camera' }, s, now), true);
   assert.equal(auroraPossibleSoon({ ...sub, aurora: 'off' }, s, now), false);

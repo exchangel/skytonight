@@ -1,7 +1,7 @@
 /**
- * objects.js — "Bu gece neler görebilirim?" listesini üretir.
+ * "bu gece neler görebilirim?" listesini üretir.
  *
- * Her hedef (Ay, gezegen, galaksi, küme, çift yıldız, takımyıldız) için gece boyunca
+ * her hedef (ay, gezegen, galaksi, küme, çift yıldız, takımyıldız) için gece boyunca
  * 10 dakikada bir konum hesaplanır ve şunlar bulunur:
  *   - en iyi gözlem anı (görünürlük payı en yüksek, bulutsuz ve yüksekte olduğu an)
  *   - o andaki yön/irtifa ve zorluk derecesi (visibility.js)
@@ -15,21 +15,21 @@ import { t } from './i18n.js';
 import { suggestEyepiece } from './equipment.js';
 import { averageSeeing } from './night.js';
 
-/** Cisim türünün seçili dildeki adı: 'galaxy' → "Galaksi". */
+/** cisim türünün seçili dildeki adı: 'galaxy' → "galaksi". */
 export function kindLabel(kind) {
   return t(`kind.${kind}`);
 }
 
-/** Liste filtreleri; etiketler kindLabel gibi çeviriden gelir (t(`cat.${id}`)). */
+/** liste filtreleri; etiketler kindLabel gibi çeviriden gelir (t(`cat.${id}`)). */
 export const CATEGORY_IDS = ['all', 'solar', 'deepsky', 'double', 'star', 'constellation'];
 
 const DEEP_SKY_KINDS = new Set(['galaxy', 'globular', 'open', 'planetary', 'nebula', 'snr', 'asterism']);
 
-/** Telefonla göz merceğinden (afokal) çekilebilecek parlak cisimler. */
+/** telefonla göz merceğinden (afokal) çekilebilecek parlak cisimler. */
 const PHOTO_BODIES = new Set(['Moon', 'Venus', 'Mars', 'Jupiter', 'Saturn']);
 
 /**
- * Veri dosyalarından tek tip hedef listesi kurar.
+ * veri dosyalarından tek tip hedef listesi kurar.
  * @param {{catalog:object, planets:object, constellations:object}} data
  */
 export function buildTargets({ catalog, planets, constellations }) {
@@ -38,7 +38,7 @@ export function buildTargets({ catalog, planets, constellations }) {
   targets.push({ id: 'moon', body: 'Moon', kind: 'moon', category: 'solar', featured: true, ...planets.Moon });
 
   for (const body of PLANET_BODIES) {
-    // Uranüs ve Neptün yıldız gibi göründüğü için "öne çıkan" sayılmaz.
+    // uranüs ve neptün yıldız gibi göründüğü için "öne çıkan" sayılmaz.
     const featured = body !== 'Uranus' && body !== 'Neptune';
     targets.push({ id: `planet:${body}`, body, kind: 'planet', category: 'solar', featured, ...planets[body] });
   }
@@ -56,7 +56,7 @@ export function buildTargets({ catalog, planets, constellations }) {
 }
 
 /**
- * Bütün hedefleri bu gece için değerlendirir.
+ * bütün hedefleri bu gece için değerlendirir.
  * @param {object} p
  * @param {object} p.night evaluateNight() çıktısı
  * @param {Array<object>} p.targets buildTargets() çıktısı
@@ -70,7 +70,7 @@ export function evaluateTargets({ night, targets, equipment, now = new Date(), s
   const moonIllum = night.moon.illumination;
   const seeing = averageSeeing(night);
 
-  // Her örnek an için ortak hesaplar (Güneş, Ay, dönüşüm matrisi, bulut çarpanı).
+  // her örnek an için ortak hesaplar (güneş, ay, dönüşüm matrisi, bulut çarpanı).
   const samples = times.map((t) => {
     const hour = nearestHour(night.hours, t);
     return {
@@ -79,7 +79,7 @@ export function evaluateTargets({ night, targets, equipment, now = new Date(), s
       sunAlt: sunAltitude(t, observer),
       moon: bodyPosition('Moon', t, observer),
       cloud: hour && hour.scores ? hour.scores.factors.cloud * hour.scores.factors.precip : 1,
-      // Kullanıcının "en geç" saatinden sonrası en iyi an seçiminde dikkate alınmaz.
+      // kullanıcının "en geç" saatinden sonrası en iyi an seçiminde dikkate alınmaz.
       inEval: t <= night.evalEnd,
     };
   });
@@ -95,7 +95,7 @@ export function evaluateTargets({ night, targets, equipment, now = new Date(), s
       ? bodyTracks[target.body]
       : samples.map((s) => fixedPosition(s.frame, target.ra, target.dec));
 
-    // Gezegenlerin parlaklığı/boyutu geceden geceye değişir: gece ortası değerleri.
+    // gezegenlerin parlaklığı/boyutu geceden geceye değişir: gece ortası değerleri.
     const details = target.body ? bodyDetails(target.body, samples[Math.floor(samples.length / 2)].t) : null;
     const rated = details ? { ...target, mag: details.mag, size: details.angularDiameter ? [details.angularDiameter / 60] : target.size } : target;
 
@@ -110,7 +110,7 @@ export function evaluateTargets({ night, targets, equipment, now = new Date(), s
       seeing,
     });
 
-    // En iyi an: görünürlük payı + küçük irtifa bonusu − bulut cezası.
+    // en iyi an: görünürlük payı + küçük irtifa bonusu − bulut cezası.
     let bestIndex = -1;
     let bestObjective = -Infinity;
     const margins = new Array(samples.length);
@@ -135,7 +135,7 @@ export function evaluateTargets({ night, targets, equipment, now = new Date(), s
       }
     }
 
-    // Görülebilir zaman aralığı: en iyi anın çevresinde payın ≥ 0 olduğu ardışık örnekler.
+    // görülebilir zaman aralığı: en iyi anın çevresinde payın ≥ 0 olduğu ardışık örnekler.
     let visibleWindow = null;
     if (best && rating.level !== 'invisible') {
       let a = bestIndex;
@@ -204,13 +204,13 @@ function constellationOfBody(body, date, observer) {
 }
 
 /**
- * Sıralama: önce görünürlük derecesi, sonra (öne çıkan cisim) ve irtifa.
+ * sıralama: önce görünürlük derecesi, sonra (öne çıkan cisim) ve irtifa.
  * @param {'best'|'time'|'mag'} mode
  */
 export function sortResults(results, mode = 'best') {
   const copy = [...results];
   if (mode === 'time') {
-    // Görülemeyenlerin "en iyi anı" yok; listenin sonuna gider. (Infinity − Infinity = NaN
+    // görülemeyenlerin "en iyi anı" yok; listenin sonuna gider. (Infinity − Infinity = NaN
     // olacağı için doğrudan çıkarma yapılmaz.)
     const key = (r) => (r.best ? r.best.time.getTime() : Number.MAX_SAFE_INTEGER);
     return copy.sort((a, b) => key(a) - key(b));
@@ -229,8 +229,8 @@ function pickScore(r) {
 }
 
 /**
- * Bu gecenin en iyi hedefleri (ana sayfadaki "Bu gece bak" ve e-postalar için).
- * Takımyıldızlar hariç; en az "Orta" zorlukta olanlar.
+ * bu gecenin en iyi hedefleri (ana sayfadaki "bu gece bak" ve e-postalar için).
+ * takımyıldızlar hariç; en az "orta" zorlukta olanlar.
  */
 export function topPicks(results, count = 5) {
   return sortResults(results.filter((r) => r.rank >= 2 && r.target.category !== 'constellation' && r.target.category !== 'star'), 'best')

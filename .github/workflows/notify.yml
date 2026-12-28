@@ -1,11 +1,11 @@
-# Her gün öğleden sonra bu gecenin koşullarını hesaplar; eşiği aşan, önemli bir olayı olan
-# ya da o gün için hatırlatıcı kurmuş abonelere e-posta gönderir. Ayrıntılar: notifier/run.mjs
+# her gün öğleden sonra bu gecenin koşullarını hesaplar; eşiği aşan, önemli bir olayı olan
+# ya da o gün için hatırlatıcı kurmuş abonelere e-posta gönderir. ayrıntılar: notifier/run.mjs
 #
-# Akşam üç kez daha yalnızca kutup ışığına (Kp) bakar: Kp tahmini 3 saatlik dilimlerle
-# güncellenir, fırtına öğleden sonra görünmüyor olabilir. Kp düşükse bu çalışmalar
+# akşam üç kez daha yalnızca kutup ışığına (kp) bakar: kp tahmini 3 saatlik dilimlerle
+# güncellenir, fırtına öğleden sonra görünmüyor olabilir. kp düşükse bu çalışmalar
 # birkaç saniyede biter; uyarı gece başına bir kez gider.
 #
-# Elle test: Actions sekmesi → "Gece e-postası" → Run workflow
+# elle test: actions sekmesi → "gece e-postası" → run workflow
 #   dry_run     = true → hiçbir şey göndermez, e-postaları logda gösterir
 #   force       = true → eşiği yok sayar (kurulumun çalıştığını görmek için)
 #   aurora_only = true → yalnızca kutup ışığı kontrolü
@@ -14,9 +14,9 @@ name: Gece e-postası
 
 on:
   schedule:
-    # 13:00 UTC = 14:00 Orta Avrupa (kış). GitHub zamanlanmış işleri birkaç dakika–1 saat gecikmeli başlatabilir.
+    # 13:00 UTC = 14:00 orta avrupa (kış). GitHub zamanlanmış işleri birkaç dakika–1 saat gecikmeli başlatabilir.
     - cron: "0 13 * * *"
-    # Kutup ışığı: 17, 20, 23 UTC = 18:00, 21:00, 00:00 Orta Avrupa (kış).
+    # kutup ışığı: 17, 20, 23 UTC = 18:00, 21:00, 00:00 orta avrupa (kış).
     - cron: "0 17,20,23 * * *"
   workflow_dispatch:
     inputs:
@@ -37,7 +37,7 @@ permissions:
   contents: read
   actions: write # canlı tutma adımı ve önbellek için (aşağıda)
 
-# Çalışmalar üst üste binmesin; yoksa aynı uyarı iki kez gidebilir.
+# çalışmalar üst üste binmesin; yoksa aynı uyarı iki kez gidebilir.
 concurrency:
   group: notify
   cancel-in-progress: false
@@ -54,7 +54,7 @@ jobs:
           cache: npm
       - run: npm ci
 
-      # Bu gece hangi kutup ışığı uyarılarının gittiği: önceki çalışmadan al.
+      # bu gece hangi kutup ışığı uyarılarının gittiği: önceki çalışmadan al.
       - name: Kutup ışığı durumunu geri yükle
         uses: actions/cache/restore@v6
         with:
@@ -78,7 +78,7 @@ jobs:
           AURORA_ONLY: ${{ (inputs.aurora_only || (github.event_name == 'schedule' && github.event.schedule != '0 13 * * *')) && 'true' || 'false' }}
         run: node notifier/run.mjs
 
-      # Yalnızca yeni uyarı gittiyse kaydet; önbellekte her çalışmada yeni kopya birikmesin.
+      # yalnızca yeni uyarı gittiyse kaydet; önbellekte her çalışmada yeni kopya birikmesin.
       - name: Kutup ışığı durumunu kaydet
         if: always() && hashFiles('.aurora-state.json') != '' && hashFiles('.aurora-state.json') != steps.before.outputs.hash
         uses: actions/cache/save@v6
@@ -86,9 +86,9 @@ jobs:
           path: .aurora-state.json
           key: aurora-state-${{ github.run_id }}
 
-      # Public repolarda 60 gün hiç commit olmazsa GitHub zamanlanmış işleri durdurur.
-      # İş akışını API ile yeniden "etkin" işaretlemek bunu önlemeye yöneliktir; yine de
-      # durdurulursa Actions sekmesinden "Enable workflow" ile tekrar açılabilir.
+      # public repolarda 60 gün hiç commit olmazsa GitHub zamanlanmış işleri durdurur.
+      # iş akışını API ile yeniden "etkin" işaretlemek bunu önlemeye yöneliktir; yine de
+      # durdurulursa actions sekmesinden "enable workflow" ile tekrar açılabilir.
       - name: Zamanlanmış işi canlı tut
         if: github.event_name == 'schedule'
         continue-on-error: true
