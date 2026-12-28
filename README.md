@@ -8,6 +8,15 @@ when and in which direction.
 
 **Open it:** https://exchangel.github.io/skytonight/
 
+| | |
+| --- | --- |
+| **What it is for** | Decide if it is worth carrying the telescope outside tonight |
+| **Made with** | Plain JavaScript, Node, Astronomy Engine, GitHub Actions, Google Apps Script |
+| **How it works** | Clouds, wind, humidity, moonlight and the jet stream each become a factor from 0 to 1. Clouds and rain can pull the whole score to zero, the others only lower it. For every object it compares its brightness with the sky and the telescope. The site and the daily email use the same code |
+| **Hardest part** | A night can be great for Saturn and useless for galaxies. So planets and deep sky have their own scores, because moonlight only ruins one of them |
+| **Tests** | Positions of Saturn and the Moon have to be within 0.1° of NASA JPL Horizons, night times within 2 minutes of the US Naval Observatory. Other tests cover the scores, the visibility of known objects, daylight saving time and the emails |
+| **Status** | Online, works offline. English, German and Turkish |
+
 ## What it shows
 
 - **Tonight:** the score and the reasons for it, hour by hour
@@ -17,7 +26,6 @@ when and in which direction.
 - **Events:** eclipses, meteor showers and planets that meet
 - Emails on good nights, for events and when the aurora could be visible
 - A red mode that keeps your eyes used to the dark
-- English, German and Turkish. It opens offline too.
 
 ## Run it
 
