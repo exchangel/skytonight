@@ -106,6 +106,15 @@ p {
     margin-left: 0;
   }
 }
+/* an upright iPad has no room for the place and the menu icons */
+@media (min-width: 820px) and (max-width: 1023px) {
+  .menu .icon {
+    display: none;
+  }
+  .menu > * {
+    padding: 0 12px;
+  }
+}
 
 /* pages: only the sections of the open one show */
 
